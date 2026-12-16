@@ -1,0 +1,629 @@
+import React, { useState, useEffect } from 'react';
+import {
+  ArrowLeft,
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  MapPin,
+  Thermometer,
+  Car,
+  Bike,
+  Wifi,
+  DollarSign,
+  Utensils,
+  Home,
+  Compass,
+  ExternalLink,
+  ShieldCheck,
+  CheckCircle2,
+  Share2,
+} from 'lucide-react';
+import type { RouteOption, OriginPoint, TransportMode } from '../types/trip';
+
+interface DestinationDetailViewProps {
+  route: RouteOption;
+  origin: OriginPoint;
+  setOrigin: (origin: OriginPoint) => void;
+  transportMode: TransportMode;
+  setTransportMode: (mode: TransportMode) => void;
+  onBack: () => void;
+  onNextRoute: () => void;
+  onPrevRoute: () => void;
+  currentIndex: number;
+  totalRoutes: number;
+}
+
+export const DestinationDetailView: React.FC<DestinationDetailViewProps> = ({
+  route,
+  origin,
+  setOrigin,
+  transportMode,
+  setTransportMode,
+  onBack,
+  onNextRoute,
+  onPrevRoute,
+  currentIndex,
+  totalRoutes,
+}) => {
+  const [activeTab, setActiveTab] = useState<'highlights' | 'lodging' | 'gastronomy' | 'budget' | 'motoCar'>('highlights');
+
+  // Keyboard navigation
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onBack();
+      } else if (e.key === 'ArrowRight') {
+        onNextRoute();
+      } else if (e.key === 'ArrowLeft') {
+        onPrevRoute();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [onBack, onNextRoute, onPrevRoute]);
+
+  // Dynamic Logistics according to origin
+  const isCocoyoc = origin === 'cocoyoc';
+  const isInterlomas = origin === 'interlomas';
+
+  const logistics = isCocoyoc
+    ? route.logistics.cocoyoc
+    : isInterlomas
+    ? route.logistics.interlomas
+    : {
+        distanceKm: Math.round((route.logistics.interlomas.distanceKm + route.logistics.cocoyoc.distanceKm) / 2),
+        drivingTime: `${route.logistics.interlomas.drivingTime} (CDMX) / ${route.logistics.cocoyoc.drivingTime} (Cocoyoc)`,
+        routeSummary: `Convergencia: ${route.logistics.dualConvergencia.meetingPointName} (${route.logistics.dualConvergencia.estimatedHour})`,
+        tollsOneWayCar: Math.round((route.logistics.interlomas.tollsOneWayCar + route.logistics.cocoyoc.tollsOneWayCar) / 2),
+        tollsOneWayMoto: Math.round((route.logistics.interlomas.tollsOneWayMoto + route.logistics.cocoyoc.tollsOneWayMoto) / 2),
+        fuelRoundtripCar: Math.round((route.logistics.interlomas.fuelRoundtripCar + route.logistics.cocoyoc.fuelRoundtripCar) / 2),
+        fuelRoundtripMoto: Math.round((route.logistics.interlomas.fuelRoundtripMoto + route.logistics.cocoyoc.fuelRoundtripMoto) / 2),
+      };
+
+  const tollsRoundtrip =
+    (transportMode === 'moto' ? logistics.tollsOneWayMoto : logistics.tollsOneWayCar) * 2;
+
+  const fuelRoundtrip =
+    transportMode === 'moto' ? logistics.fuelRoundtripMoto : logistics.fuelRoundtripCar;
+
+  const totalTransportation = tollsRoundtrip + fuelRoundtrip;
+  const transportationPerPerson = Math.round(totalTransportation / 3);
+
+  const totalPerPerson =
+    route.costBaseline.hotel2NightsAvgPerPerson +
+    route.costBaseline.food3DaysPerPerson +
+    route.costBaseline.activitiesAvgPerPerson +
+    transportationPerPerson;
+
+  const groupTotal = totalPerPerson * 3;
+  const recommendedMode = route.motoVsCar.recommendedMode;
+
+  return (
+    <div className="min-h-screen bg-[#fbfbfa] text-stone-900 pb-20 animate-in fade-in duration-300">
+      {/* Top Sticky Bar */}
+      <div className="sticky top-0 z-40 bg-[#fbfbfa]/95 backdrop-blur-md border-b border-stone-200/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+          {/* Back Button */}
+          <button
+            onClick={onBack}
+            className="flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-white hover:bg-stone-100 border border-stone-200 text-stone-900 text-xs font-bold transition-all shadow-xs cursor-pointer group"
+          >
+            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
+            <span className="hidden xs:inline">Volver a los</span>
+            <span>5 Destinos</span>
+            <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] bg-stone-100 text-stone-500 rounded border border-stone-200 ml-1">
+              ESC
+            </kbd>
+          </button>
+
+          {/* Destination Index & Title */}
+          <div className="flex items-center space-x-2 text-xs">
+            <span className="font-mono text-stone-400 font-bold hidden md:inline">
+              0{currentIndex + 1} / 0{totalRoutes}
+            </span>
+            <span className="font-extrabold text-stone-950 truncate max-w-[140px] sm:max-w-xs md:max-w-md">
+              {route.destination}
+            </span>
+          </div>
+
+          {/* Navigation Controls */}
+          <div className="flex items-center space-x-1.5">
+            <button
+              onClick={onPrevRoute}
+              className="p-2 rounded-xl bg-white hover:bg-stone-100 border border-stone-200 text-stone-700 transition-colors cursor-pointer"
+              title="Destino Anterior (Flecha Izquierda)"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+
+            <button
+              onClick={onNextRoute}
+              className="p-2 rounded-xl bg-white hover:bg-stone-100 border border-stone-200 text-stone-700 transition-colors cursor-pointer"
+              title="Siguiente Destino (Flecha Derecha)"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Destination Hero Banner */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        <div className="relative rounded-3xl overflow-hidden bg-stone-950 text-white min-h-[360px] sm:min-h-[420px] flex flex-col justify-between p-6 sm:p-10 shadow-2xl border border-stone-800">
+          <img
+            src={route.heroImage}
+            alt={route.destination}
+            className="absolute inset-0 w-full h-full object-cover object-center opacity-40 mix-blend-luminosity"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/60 to-transparent" />
+
+          {/* Top Pill Badges */}
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center space-x-2">
+              <span className="px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-stone-200 text-xs font-mono font-bold border border-white/15">
+                Ruta 0{route.number}
+              </span>
+              <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30">
+                {route.state}
+              </span>
+            </div>
+
+            {/* Quick Origin & Vehicle Switcher */}
+            <div className="flex items-center space-x-2 bg-stone-900/80 backdrop-blur-md p-1 rounded-xl border border-white/10 text-xs">
+              <button
+                onClick={() => setOrigin(origin === 'interlomas' ? 'cocoyoc' : 'interlomas')}
+                className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold transition-colors cursor-pointer flex items-center space-x-1.5"
+              >
+                <MapPin className="w-3.5 h-3.5 text-stone-300" />
+                <span>Desde {isCocoyoc ? 'Cocoyoc' : 'Interlomas'}</span>
+              </button>
+
+              <button
+                onClick={() => setTransportMode(transportMode === 'car' ? 'moto' : 'car')}
+                className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold transition-colors cursor-pointer flex items-center space-x-1.5"
+              >
+                {transportMode === 'moto' ? <Bike className="w-3.5 h-3.5" /> : <Car className="w-3.5 h-3.5" />}
+                <span className="capitalize">{transportMode === 'moto' ? 'Moto' : 'Coche'}</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Main Hero Content */}
+          <div className="relative z-10 space-y-3 max-w-3xl pt-12">
+            <p className="text-xs sm:text-sm uppercase tracking-widest text-emerald-400 font-bold">
+              {route.subtitle}
+            </p>
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight">
+              {route.destination}
+            </h1>
+            <p className="text-sm sm:text-base text-stone-300 leading-relaxed font-normal">
+              {route.tagline}
+            </p>
+          </div>
+
+          {/* Bottom Stats Grid */}
+          <div className="relative z-10 pt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs border-t border-white/10 mt-6">
+            <div className="p-3 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10">
+              <span className="text-[10px] uppercase font-bold text-stone-400 block">Tiempo de Traslado</span>
+              <span className="font-extrabold text-white text-sm sm:text-base">{logistics.drivingTime}</span>
+              <span className="text-[10px] text-stone-400 block">{logistics.distanceKm} km por autopista</span>
+            </div>
+
+            <div className="p-3 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10">
+              <span className="text-[10px] uppercase font-bold text-stone-400 block">Casetas + Gasolina I/V</span>
+              <span className="font-extrabold text-white text-sm sm:text-base">${totalTransportation.toLocaleString()} MXN</span>
+              <span className="text-[10px] text-stone-400 block">${transportationPerPerson.toLocaleString()} / persona</span>
+            </div>
+
+            <div className="p-3 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10">
+              <span className="text-[10px] uppercase font-bold text-stone-400 block">Wi-Fi Matutino</span>
+              <span className="font-extrabold text-white text-sm sm:text-base">{route.workFriendlySummary.speedMbps}</span>
+              <span className="text-[10px] text-emerald-300 block">
+                {route.workFriendlySummary.hasStarlink ? '⚡ Starlink disponible' : 'Apto para trabajo'}
+              </span>
+            </div>
+
+            <div className="p-3 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10">
+              <span className="text-[10px] uppercase font-bold text-stone-400 block">Presupuesto Estimado</span>
+              <span className="font-extrabold text-emerald-400 text-sm sm:text-base">${totalPerPerson.toLocaleString()} MXN</span>
+              <span className="text-[10px] text-stone-400 block">Total grupo: ${groupTotal.toLocaleString()}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Tabs Navigation */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+        <div className="flex items-center space-x-2 border-b border-stone-200 overflow-x-auto pb-3">
+          {[
+            { id: 'highlights', label: 'Qué Hacer', icon: Compass, count: route.options.mustDoHighlights.length },
+            { id: 'lodging', label: 'Dónde Dormir & Wi-Fi', icon: Home, count: route.options.lodgings.length },
+            { id: 'gastronomy', label: 'Qué Comer', icon: Utensils, count: route.options.gastronomy.length },
+            { id: 'budget', label: 'Cotización Real MXN', icon: DollarSign },
+            { id: 'motoCar', label: 'Coche vs Moto', icon: recommendedMode === 'moto' ? Bike : Car },
+          ].map((tab) => {
+            const Icon = tab.icon;
+            const isActive = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id as any)}
+                className={`flex items-center space-x-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all cursor-pointer ${
+                  isActive
+                    ? 'bg-stone-950 text-white shadow-md'
+                    : 'bg-white hover:bg-stone-100 text-stone-600 border border-stone-200/80'
+                }`}
+              >
+                <Icon className={`w-4 h-4 ${isActive ? 'text-emerald-400' : 'text-stone-500'}`} />
+                <span>{tab.label}</span>
+                {tab.count !== undefined && (
+                  <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${isActive ? 'bg-stone-800 text-stone-300' : 'bg-stone-100 text-stone-600'}`}>
+                    {tab.count}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Active Tab Content */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+        {/* TAB 1: HIGHLIGHTS */}
+        {activeTab === 'highlights' && (
+          <div className="space-y-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="text-xl font-extrabold text-stone-950 tracking-tight">
+                  Opciones Principales en {route.destination}
+                </h3>
+                <p className="text-xs text-stone-500">
+                  Elige las que más se acomoden al ritmo del grupo. Sin horarios forzados.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {route.options.mustDoHighlights.map((hl) => (
+                <div
+                  key={hl.id}
+                  className="rounded-3xl bg-white border border-stone-200/90 shadow-xs hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col justify-between"
+                >
+                  <div className="relative h-48 w-full overflow-hidden bg-stone-900">
+                    <img
+                      src={hl.image}
+                      alt={hl.title}
+                      className="w-full h-full object-cover object-center"
+                      loading="lazy"
+                    />
+                    <div className="absolute top-3 left-3">
+                      <span className="px-2.5 py-1 rounded-full bg-stone-950/80 backdrop-blur-md text-white text-[11px] font-semibold border border-white/10">
+                        {hl.category}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between text-xs text-stone-500 font-medium">
+                        <span className="flex items-center space-x-1">
+                          <Clock className="w-3.5 h-3.5 text-stone-400" />
+                          <span>{hl.duration}</span>
+                        </span>
+                        <span className="font-extrabold text-stone-900">
+                          {hl.costEstimate === 0 ? 'Gratuito / Acceso Libre' : `$${hl.costEstimate} MXN`}
+                        </span>
+                      </div>
+
+                      <h4 className="font-extrabold text-base text-stone-950 leading-snug">
+                        {hl.title}
+                      </h4>
+                      <p className="text-xs text-stone-600 leading-relaxed">
+                        {hl.description}
+                      </p>
+                    </div>
+
+                    {hl.highlightNote && (
+                      <div className="p-3 rounded-xl bg-stone-50 border border-stone-200/60 text-[11px] text-stone-700">
+                        <span className="font-bold text-stone-900">Tip: </span>
+                        <span>{hl.highlightNote}</span>
+                      </div>
+                    )}
+
+                    <div className="pt-3 border-t border-stone-100 flex items-center justify-end">
+                      <a
+                        href={hl.googleMapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center space-x-1 text-xs font-bold text-stone-800 hover:text-emerald-700 transition-colors"
+                      >
+                        <span>Ubicación en Maps</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* TAB 2: LODGING & WI-FI */}
+        {activeTab === 'lodging' && (
+          <div className="space-y-6">
+            <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 flex items-start space-x-3">
+              <Wifi className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+              <div>
+                <span className="font-bold">Ventana de trabajo remoto de Patricio (8:30 AM – 1:30 PM): </span>
+                <span>{route.workFriendlySummary.scheduleFitNote}</span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {route.options.lodgings.map((lodging) => (
+                <div
+                  key={lodging.id}
+                  className="rounded-3xl bg-white border border-stone-200/90 shadow-sm hover:shadow-xl transition-all overflow-hidden flex flex-col justify-between"
+                >
+                  <div className="relative h-56 w-full overflow-hidden bg-stone-900">
+                    <img
+                      src={lodging.image}
+                      alt={lodging.name}
+                      className="w-full h-full object-cover object-center"
+                      loading="lazy"
+                    />
+                    <div className="absolute top-3 left-3 flex items-center space-x-2">
+                      <span className="px-2.5 py-1 rounded-full bg-stone-950/80 backdrop-blur-md text-white text-[11px] font-semibold border border-white/10">
+                        {lodging.type}
+                      </span>
+                      {lodging.hasStarlink && (
+                        <span className="px-2.5 py-1 rounded-full bg-emerald-500 text-white text-[10px] font-black uppercase tracking-wider shadow-sm">
+                          ⚡ Starlink
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-stone-950/80 backdrop-blur-md text-white text-xs font-bold">
+                      ${lodging.pricePerNightTotal.toLocaleString()} MXN / noche
+                    </div>
+                  </div>
+
+                  <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between">
+                        <h4 className="font-extrabold text-lg text-stone-950">{lodging.name}</h4>
+                        <span className="text-xs font-extrabold text-stone-700">
+                          ${lodging.pricePerPersonTotal.toLocaleString()} MXN / pers (2 noches)
+                        </span>
+                      </div>
+                      <p className="text-xs text-stone-600 leading-relaxed">
+                        {lodging.description}
+                      </p>
+                    </div>
+
+                    <div className="p-3 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-1.5 text-xs">
+                      <div className="flex items-center space-x-2 font-bold text-stone-900">
+                        <Wifi className="w-3.5 h-3.5 text-emerald-600" />
+                        <span>Conectividad comprobada: {lodging.wifiSpeed}</span>
+                      </div>
+                      <p className="text-[11px] text-stone-600 font-normal">
+                        <strong>Recomendación de reserva:</strong> {lodging.bookingTip}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap gap-1.5 pt-2">
+                      {lodging.amenities.map((am, i) => (
+                        <span
+                          key={i}
+                          className="text-[10px] px-2 py-0.5 rounded-md bg-stone-100 text-stone-700 font-medium"
+                        >
+                          ✓ {am}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* TAB 3: GASTRONOMY */}
+        {activeTab === 'gastronomy' && (
+          <div className="space-y-6">
+            <div>
+              <h3 className="text-xl font-extrabold text-stone-950 tracking-tight">
+                Dónde y Qué Comer
+              </h3>
+              <p className="text-xs text-stone-500">
+                Selección de gastronomía auténtica regional y lugares recomendados.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {route.options.gastronomy.map((g, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-3xl bg-white border border-stone-200/90 shadow-sm overflow-hidden flex flex-col justify-between"
+                >
+                  <div className="relative h-44 w-full bg-stone-900">
+                    <img
+                      src={g.image}
+                      alt={g.name}
+                      className="w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                    <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white">
+                      <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-stone-950/80 backdrop-blur-md">
+                        {g.spot}
+                      </span>
+                      <span className="text-xs font-extrabold px-2 py-1 rounded-lg bg-emerald-500 text-white">
+                        ~${g.avgPriceMXN} MXN
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="p-5 space-y-2">
+                    <h4 className="font-extrabold text-base text-stone-950">{g.name}</h4>
+                    <p className="text-xs text-stone-600 leading-relaxed">{g.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* TAB 4: BUDGET REAL */}
+        {activeTab === 'budget' && (
+          <div className="space-y-6 max-w-4xl mx-auto">
+            <div className="p-6 rounded-3xl bg-white border border-stone-200/90 shadow-sm space-y-6">
+              <div>
+                <h3 className="text-xl font-extrabold text-stone-950 tracking-tight">
+                  Cotización Real en Pesos Mexicanos (MXN)
+                </h3>
+                <p className="text-xs text-stone-500 mt-1">
+                  Cálculo basado en tarifas oficiales CAPUFE 2026 y combustible promedio de $24.80/L.
+                </p>
+              </div>
+
+              <div className="divide-y divide-stone-100 text-xs sm:text-sm">
+                <div className="py-3 flex items-center justify-between">
+                  <span className="text-stone-600">Casetas de cuota (Ida y Vuelta):</span>
+                  <span className="font-bold text-stone-950">${tollsRoundtrip.toLocaleString()} MXN</span>
+                </div>
+
+                <div className="py-3 flex items-center justify-between">
+                  <span className="text-stone-600">Combustible estimado (Ida y Vuelta):</span>
+                  <span className="font-bold text-stone-950">${fuelRoundtrip.toLocaleString()} MXN</span>
+                </div>
+
+                <div className="py-3 flex items-center justify-between">
+                  <span className="text-stone-600">Hospedaje promedio (2 noches x persona):</span>
+                  <span className="font-bold text-stone-950">${route.costBaseline.hotel2NightsAvgPerPerson.toLocaleString()} MXN</span>
+                </div>
+
+                <div className="py-3 flex items-center justify-between">
+                  <span className="text-stone-600">Alimentos y bebidas (3 días x persona):</span>
+                  <span className="font-bold text-stone-950">${route.costBaseline.food3DaysPerPerson.toLocaleString()} MXN</span>
+                </div>
+
+                <div className="py-3 flex items-center justify-between">
+                  <span className="text-stone-600">Actividades y accesos turísticos (x persona):</span>
+                  <span className="font-bold text-stone-950">${route.costBaseline.activitiesAvgPerPerson.toLocaleString()} MXN</span>
+                </div>
+
+                <div className="pt-5 flex items-center justify-between text-base sm:text-lg font-black text-stone-950">
+                  <span>Total Estimado Por Persona:</span>
+                  <span className="text-emerald-700">${totalPerPerson.toLocaleString()} MXN</span>
+                </div>
+
+                <div className="pt-2 flex items-center justify-between text-xs text-stone-500">
+                  <span>Total consolidado para el grupo de 3 viajeros:</span>
+                  <span className="font-extrabold text-stone-800">${groupTotal.toLocaleString()} MXN</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 5: MOTO VS CAR TECHNICAL VERDICT */}
+        {activeTab === 'motoCar' && (
+          <div className="space-y-6 max-w-4xl mx-auto">
+            <div className="p-6 sm:p-8 rounded-3xl bg-white border border-stone-200/90 shadow-sm space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-100">
+                <div>
+                  <h3 className="text-xl font-extrabold text-stone-950 tracking-tight">
+                    Análisis Técnico: ¿Coche o Moto?
+                  </h3>
+                  <p className="text-xs text-stone-500 mt-0.5">
+                    Evaluación de asfalto, curvas, terracería y seguridad para el equipaje de cómputo.
+                  </p>
+                </div>
+
+                <div className="flex items-center space-x-3">
+                  <div className="text-center px-4 py-2 rounded-2xl bg-stone-50 border border-stone-200">
+                    <span className="text-[10px] text-stone-400 uppercase font-bold block">Score Moto</span>
+                    <span className="text-lg font-black text-stone-900">{route.motoVsCar.motoScore}/100</span>
+                  </div>
+                  <div className="text-center px-4 py-2 rounded-2xl bg-stone-50 border border-stone-200">
+                    <span className="text-[10px] text-stone-400 uppercase font-bold block">Score Coche</span>
+                    <span className="text-lg font-black text-stone-900">{route.motoVsCar.carScore}/100</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Verdict Summary Box */}
+              <div className="p-4 rounded-2xl bg-stone-900 text-white text-xs sm:text-sm leading-relaxed">
+                <span className="font-bold text-emerald-400">Veredicto Oficial: </span>
+                <span>{route.motoVsCar.verdictSummary}</span>
+              </div>
+
+              {/* Asphalt & Technical Specs */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-2">
+                  <span className="font-bold text-stone-900 text-sm block">Estado del Asfalto</span>
+                  <p className="text-stone-600 leading-relaxed">
+                    {route.motoVsCar.asphaltCondition.description}
+                  </p>
+                  {route.motoVsCar.asphaltCondition.unpavedKm > 0 && (
+                    <p className="font-bold text-amber-700 bg-amber-50 p-2 rounded-lg border border-amber-200">
+                      ⚠️ Alerta: {route.motoVsCar.asphaltCondition.unpavedKm} km de terracería con piedra suelta.
+                    </p>
+                  )}
+                </div>
+
+                <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-2">
+                  <span className="font-bold text-stone-900 text-sm block">Curvas y Trazado</span>
+                  <p className="text-stone-600 leading-relaxed">
+                    Nivel: <strong>{route.motoVsCar.curvesAndTechnicality.level}</strong>. {route.motoVsCar.curvesAndTechnicality.description}
+                  </p>
+                  <p className="text-stone-500">
+                    Riesgo de niebla: <strong>{route.motoVsCar.curvesAndTechnicality.fogRisk}</strong>
+                  </p>
+                </div>
+              </div>
+
+              {/* Pros & Cons */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 text-xs">
+                <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/70 space-y-2">
+                  <span className="font-extrabold text-emerald-900 text-sm block">Ventajas en Moto</span>
+                  <ul className="space-y-1 text-emerald-800">
+                    {route.motoVsCar.prosMoto.map((pro, idx) => (
+                      <li key={idx} className="flex items-start space-x-1.5">
+                        <span className="text-emerald-600 font-bold">✓</span>
+                        <span>{pro}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="p-4 rounded-2xl bg-stone-100 border border-stone-200 space-y-2">
+                  <span className="font-extrabold text-stone-900 text-sm block">Ventajas en Coche / SUV</span>
+                  <ul className="space-y-1 text-stone-700">
+                    {route.motoVsCar.prosCar.map((pro, idx) => (
+                      <li key={idx} className="flex items-start space-x-1.5">
+                        <span className="text-stone-900 font-bold">✓</span>
+                        <span>{pro}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Bottom Sticky Floating Nav */}
+      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-30">
+        <button
+          onClick={onBack}
+          className="flex items-center space-x-2 px-6 py-3 rounded-full bg-stone-950 hover:bg-stone-800 text-stone-50 text-xs sm:text-sm font-bold shadow-2xl border border-stone-800 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer group"
+        >
+          <ArrowLeft className="w-4 h-4 text-stone-300 group-hover:-translate-x-0.5 transition-transform" />
+          <span>Volver al Catálogo de Destinos</span>
+        </button>
+      </div>
+    </div>
+  );
+};

@@ -1,39 +1,35 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import confetti from 'canvas-confetti';
 import { ROUTES_DATA } from './data/routesData';
-import type { TransportMode, OriginPoint } from './types/trip';
+import type { TransportMode, OriginPoint, RouteOption } from './types/trip';
 
-// High-end Editorial Components
+// Components
 import { Header } from './components/Header';
 import { EditorialHero } from './components/EditorialHero';
-import { DestinationDossier } from './components/DestinationDossier';
+import { DestinationCard } from './components/DestinationCard';
+import { DestinationDetailView } from './components/DestinationDetailView';
 import { CostLogisticsMatrix } from './components/CostLogisticsMatrix';
 
 import {
-  Compass,
-  MapPin,
-  Calendar,
-  Users,
-  ShieldCheck,
-  Bike,
-  Car,
   Layers,
-  ArrowUp,
-  Share2,
   CheckCircle2,
+  MapPin,
+  Sparkles,
+  Compass,
 } from 'lucide-react';
 
 export const App: React.FC = () => {
-  // Primary Origin: 'interlomas' | 'cocoyoc' | 'dual'
+  // Origin & Transport State
   const [origin, setOrigin] = useState<OriginPoint>('interlomas');
-
-  // Transport Mode: 'car' | 'moto'
   const [transportMode, setTransportMode] = useState<TransportMode>('car');
 
-  // Filter Pill
+  // Selected Destination ID (null = Main Grid Hub, string = Detail View)
+  const [selectedRouteId, setSelectedRouteId] = useState<string | null>(null);
+
+  // Filter Pill for Main Grid
   const [activeFilter, setActiveFilter] = useState<string>('all');
 
-  // Modal State
+  // Matrix Modal State
   const [isMatrixOpen, setIsMatrixOpen] = useState<boolean>(false);
 
   // Toast Notification
@@ -44,9 +40,37 @@ export const App: React.FC = () => {
     setTimeout(() => setToastMessage(null), 3500);
   };
 
+  // Sync with URL Hash on Mount & Popstate
+  useEffect(() => {
+    const syncFromHash = () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash && ROUTES_DATA.some((r) => r.id === hash)) {
+        setSelectedRouteId(hash);
+      } else if (!hash) {
+        setSelectedRouteId(null);
+      }
+    };
+
+    syncFromHash();
+    window.addEventListener('popstate', syncFromHash);
+    return () => window.removeEventListener('popstate', syncFromHash);
+  }, []);
+
+  const handleSelectRoute = (routeId: string) => {
+    setSelectedRouteId(routeId);
+    window.location.hash = routeId;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleBackToGrid = () => {
+    setSelectedRouteId(null);
+    window.history.pushState(null, '', window.location.pathname);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleShare = () => {
     confetti({
-      particleCount: 65,
+      particleCount: 60,
       spread: 70,
       origin: { y: 0.15 },
     });
@@ -58,7 +82,7 @@ export const App: React.FC = () => {
     }
   };
 
-  // Filter routes based on filter pill
+  // Filter routes for main grid
   const filteredRoutes = useMemo(() => {
     return ROUTES_DATA.filter((route) => {
       if (activeFilter === 'all') return true;
@@ -70,11 +94,25 @@ export const App: React.FC = () => {
     });
   }, [activeFilter]);
 
-  const scrollToRoute = (routeId: string) => {
-    const el = document.getElementById(routeId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+  // Current selected route object & index for Next/Prev
+  const currentRoute = useMemo(() => {
+    return ROUTES_DATA.find((r) => r.id === selectedRouteId) || null;
+  }, [selectedRouteId]);
+
+  const currentIndex = useMemo(() => {
+    return ROUTES_DATA.findIndex((r) => r.id === selectedRouteId);
+  }, [selectedRouteId]);
+
+  const handleNextRoute = () => {
+    if (currentIndex === -1) return;
+    const nextIdx = (currentIndex + 1) % ROUTES_DATA.length;
+    handleSelectRoute(ROUTES_DATA[nextIdx].id);
+  };
+
+  const handlePrevRoute = () => {
+    if (currentIndex === -1) return;
+    const prevIdx = (currentIndex - 1 + ROUTES_DATA.length) % ROUTES_DATA.length;
+    handleSelectRoute(ROUTES_DATA[prevIdx].id);
   };
 
   return (
@@ -87,102 +125,123 @@ export const App: React.FC = () => {
         </div>
       )}
 
-      {/* Global Minimalist Header */}
-      <Header
-        origin={origin}
-        setOrigin={setOrigin}
-        transportMode={transportMode}
-        setTransportMode={setTransportMode}
-        onOpenMatrix={() => setIsMatrixOpen(true)}
-        onShare={handleShare}
-      />
-
-      {/* Main Content Area */}
-      <main className="flex-1">
-        {/* Editorial Hero & Origin Evaluator */}
-        <EditorialHero
+      {/* Main View Router: Detail View vs Hub Grid */}
+      {currentRoute ? (
+        <DestinationDetailView
+          route={currentRoute}
           origin={origin}
           setOrigin={setOrigin}
           transportMode={transportMode}
-          activeFilter={activeFilter}
-          setActiveFilter={setActiveFilter}
-          onOpenMatrix={() => setIsMatrixOpen(true)}
+          setTransportMode={setTransportMode}
+          onBack={handleBackToGrid}
+          onNextRoute={handleNextRoute}
+          onPrevRoute={handlePrevRoute}
+          currentIndex={currentIndex}
+          totalRoutes={ROUTES_DATA.length}
         />
+      ) : (
+        <>
+          {/* Global Sticky Header */}
+          <Header
+            origin={origin}
+            setOrigin={setOrigin}
+            transportMode={transportMode}
+            setTransportMode={setTransportMode}
+            onOpenMatrix={() => setIsMatrixOpen(true)}
+            onShare={handleShare}
+          />
 
-        {/* Dossiers of Options: The 5 Destinations */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
-          <div className="flex items-center justify-between border-b border-stone-200/80 pb-4">
-            <div>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-stone-950 tracking-tight">
-                Expedientes & Opciones Curadas
-              </h2>
-              <p className="text-xs sm:text-sm text-stone-500 font-normal">
-                Explora cada destino según sus actividades, hospedajes con Wi-Fi mañanero, comida y costo real.
-              </p>
-            </div>
+          {/* Minimalist Editorial Hero with Origin Evaluator */}
+          <main className="flex-1">
+            <EditorialHero
+              origin={origin}
+              setOrigin={setOrigin}
+              transportMode={transportMode}
+              activeFilter={activeFilter}
+              setActiveFilter={setActiveFilter}
+              onOpenMatrix={() => setIsMatrixOpen(true)}
+            />
 
-            <div className="text-xs font-semibold text-stone-500 hidden sm:flex items-center space-x-2">
-              <span>Mostrando {filteredRoutes.length} de {ROUTES_DATA.length} destinos</span>
-            </div>
-          </div>
+            {/* The 5 Destinations Grid (Showcase Principal) */}
+            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-stone-200/80 pb-4">
+                <div>
+                  <div className="flex items-center space-x-2 text-xs font-bold text-emerald-700 uppercase tracking-wider mb-1">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>Catálogo de Expedición</span>
+                  </div>
+                  <h2 className="text-2xl sm:text-3xl font-black text-stone-950 tracking-tight">
+                    Los 5 Destinos Candidatos
+                  </h2>
+                  <p className="text-xs sm:text-sm text-stone-500 mt-1">
+                    Haz clic en cualquiera para entrar a su expediente con opciones de hospedaje, comida, Wi-Fi y costos reales.
+                  </p>
+                </div>
 
-          <div className="space-y-10">
-            {filteredRoutes.map((route) => (
-              <div key={route.id} id={route.id}>
-                <DestinationDossier
-                  route={route}
-                  origin={origin}
-                  transportMode={transportMode}
-                />
+                <div className="text-xs font-semibold text-stone-500">
+                  Mostrando {filteredRoutes.length} de {ROUTES_DATA.length} opciones
+                </div>
               </div>
-            ))}
-          </div>
-        </div>
 
-        {/* Floating Quick Action: Open Executive Matrix */}
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-30">
-          <button
-            onClick={() => setIsMatrixOpen(true)}
-            className="flex items-center space-x-2 px-5 py-3 rounded-full bg-stone-950 hover:bg-stone-800 text-stone-50 text-xs sm:text-sm font-bold shadow-xl border border-stone-800 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer group"
-          >
-            <Layers className="w-4 h-4 text-emerald-400 group-hover:rotate-6 transition-transform" />
-            <span>Ver Matriz Comparativa (5 Rutas)</span>
-          </button>
-        </div>
-      </main>
+              {/* Grid of Cards */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {filteredRoutes.map((route) => (
+                  <DestinationCard
+                    key={route.id}
+                    route={route}
+                    origin={origin}
+                    transportMode={transportMode}
+                    onSelect={() => handleSelectRoute(route.id)}
+                  />
+                ))}
+              </div>
+            </section>
+
+            {/* Floating Quick Action: Open Executive Matrix */}
+            <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-30">
+              <button
+                onClick={() => setIsMatrixOpen(true)}
+                className="flex items-center space-x-2 px-5 py-3 rounded-full bg-stone-950 hover:bg-stone-800 text-stone-50 text-xs sm:text-sm font-bold shadow-2xl border border-stone-800 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer group"
+              >
+                <Layers className="w-4 h-4 text-emerald-400 group-hover:rotate-6 transition-transform" />
+                <span>Ver Matriz Comparativa (5 Rutas)</span>
+              </button>
+            </div>
+          </main>
+
+          {/* Footer */}
+          <footer className="border-t border-stone-200 bg-white/70 py-12 text-stone-600 text-xs mt-16">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+              <div className="flex items-center space-x-3">
+                <span className="w-7 h-7 rounded-lg bg-stone-900 text-stone-50 flex items-center justify-center font-bold text-xs">
+                  28
+                </span>
+                <div>
+                  <p className="font-bold text-stone-900 text-sm">Travesía 28 · 30</p>
+                  <p className="text-stone-500 text-[11px]">Expedición de Fin de Año · Huixquilucan / Cocoyoc / México</p>
+                </div>
+              </div>
+
+              <div className="text-center md:text-right text-[11px] text-stone-500 space-y-1">
+                <p>Cotizaciones basadas en tarifas oficiales CAPUFE 2026 y combustible promedio de $24.80/L.</p>
+                <p>Conectividad validada para Patricio: 8:30 AM a 1:30 PM.</p>
+              </div>
+            </div>
+          </footer>
+        </>
+      )}
 
       {/* Side-by-Side Comparison Modal */}
       <CostLogisticsMatrix
         routes={ROUTES_DATA}
         isOpen={isMatrixOpen}
         onClose={() => setIsMatrixOpen(false)}
-        onSelectRoute={scrollToRoute}
+        onSelectRoute={handleSelectRoute}
         currentOrigin={origin}
         currentTransport={transportMode}
       />
-
-      {/* Editorial Footer */}
-      <footer className="border-t border-stone-200 bg-white/70 py-12 text-stone-600 text-xs mt-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center space-x-3">
-            <span className="w-7 h-7 rounded-lg bg-stone-900 text-stone-50 flex items-center justify-center font-bold text-xs">
-              28
-            </span>
-            <div>
-              <p className="font-bold text-stone-900 text-sm">Travesía 28 · 30</p>
-              <p className="text-stone-500 text-[11px]">Expedición de Fin de Año · Huixquilucan / Cocoyoc / México</p>
-            </div>
-          </div>
-
-          <div className="text-center md:text-right text-[11px] text-stone-500 space-y-1">
-            <p>Cotizaciones basadas en tarifas oficiales CAPUFE 2026 y combustible promedio de $24.80/L.</p>
-            <p>Verificación de conectividad: Patricio (8:30 AM – 1:30 PM).</p>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 };
 
 export default App;
-
