@@ -10,9 +10,13 @@ export interface HighlightOption {
   category: 'Naturaleza' | 'Aventura' | 'Cultura / Pueblo' | 'Mirador' | 'Aguas Termales';
   description: string;
   image: string;
+  gallery?: string[];
   duration: string;
   costEstimate: number;
   highlightNote?: string;
+  whatToExpect?: string;
+  bestTime?: string;
+  gearNeeded?: string;
   googleMapsUrl: string;
 }
 
@@ -23,12 +27,15 @@ export interface LodgingOption {
   pricePerNightTotal: number;
   pricePerPersonTotal: number;
   image: string;
+  gallery?: string[];
   wifiSpeed: string;
   hasStarlink: boolean;
   workFriendlyRating: number; // 1-5
   description: string;
   amenities: string[];
   bookingTip: string;
+  roomType?: string;
+  exactLocationNote?: string;
 }
 
 export interface GastronomyOption {
@@ -36,7 +43,9 @@ export interface GastronomyOption {
   spot: string;
   description: string;
   image: string;
+  gallery?: string[];
   avgPriceMXN: number;
+  specialties?: string[];
 }
 
 export interface MotoVsCarComparison {
