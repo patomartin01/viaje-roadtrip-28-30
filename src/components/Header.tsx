@@ -1,116 +1,136 @@
 import React from 'react';
-import { Sparkles, Calendar, Users, Bike, Car, Share2, Layers } from 'lucide-react';
-import type { TransportMode } from '../types/trip';
+import { Compass, Car, Bike, MapPin, Layers, Share2, Check } from 'lucide-react';
+import type { TransportMode, OriginPoint } from '../types/trip';
 
 interface HeaderProps {
+  origin: OriginPoint;
+  setOrigin: (origin: OriginPoint) => void;
   transportMode: TransportMode;
   setTransportMode: (mode: TransportMode) => void;
-  onOpenComparison: () => void;
+  onOpenMatrix: () => void;
   onShare: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
+  origin,
+  setOrigin,
   transportMode,
   setTransportMode,
-  onOpenComparison,
+  onOpenMatrix,
   onShare,
 }) => {
   return (
-    <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-gray-100 transition-all">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        {/* Brand */}
-        <div className="flex items-center space-x-3">
-          <div className="w-9 h-9 rounded-xl bg-black flex items-center justify-center text-white shadow-sm">
-            <Sparkles className="w-5 h-5" />
+    <header className="sticky top-0 z-40 bg-[#fbfbfa]/95 backdrop-blur-md border-b border-stone-200/80 transition-all">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-3">
+        {/* Brand / Title */}
+        <div className="flex items-center space-x-3.5">
+          <div className="w-9 h-9 rounded-xl bg-stone-900 text-stone-50 flex items-center justify-center shadow-xs font-black tracking-tighter text-sm">
+            28
           </div>
           <div>
-            <div className="flex items-center space-x-1.5">
-              <span className="font-extrabold text-lg tracking-tight text-gray-950">mindtrip</span>
-              <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200/60">
-                Roadtrip 28-30
+            <div className="flex items-center space-x-2">
+              <span className="font-extrabold text-base tracking-tight text-stone-950 uppercase font-sans">
+                Travesía
+              </span>
+              <span className="text-[11px] px-2 py-0.5 rounded-md bg-stone-100 text-stone-700 font-semibold border border-stone-200">
+                28 · 30 Dic/Ene
               </span>
             </div>
-            <p className="text-[11px] text-gray-400 font-medium hidden sm:block">
-              Patricio (Cocoyoc) & Mich + Diego (Interlomas)
+            <p className="text-[11px] text-stone-500 font-medium hidden sm:block">
+              Expedición de Fin de Año · Patricio, Mich & Diego
             </p>
           </div>
         </div>
 
-        {/* Center Pill Filters (Mindtrip Style) */}
-        <div className="hidden md:flex items-center space-x-1 bg-gray-100/80 p-1 rounded-full border border-gray-200/60 text-xs font-medium text-gray-700">
-          <div className="flex items-center space-x-1.5 px-3 py-1 rounded-full bg-white shadow-2xs text-gray-900 font-semibold">
-            <Calendar className="w-3.5 h-3.5 text-emerald-600" />
-            <span>28 – 30 Ene / Dic</span>
+        {/* Center: Origin & Transport Switches */}
+        <div className="flex items-center space-x-2">
+          {/* Origin Selector */}
+          <div className="flex items-center bg-stone-100 p-1 rounded-xl border border-stone-200/70 text-xs font-semibold text-stone-600">
+            <button
+              onClick={() => setOrigin('interlomas')}
+              className={`flex items-center space-x-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+                origin === 'interlomas'
+                  ? 'bg-white text-stone-950 shadow-2xs font-bold'
+                  : 'hover:text-stone-900 text-stone-500'
+              }`}
+              title="Salida desde Interlomas, Huixquilucan / CDMX"
+            >
+              <MapPin className="w-3.5 h-3.5 text-stone-700" />
+              <span className="hidden xs:inline">Desde</span>
+              <span>Interlomas</span>
+            </button>
+
+            <button
+              onClick={() => setOrigin('cocoyoc')}
+              className={`flex items-center space-x-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+                origin === 'cocoyoc'
+                  ? 'bg-white text-stone-950 shadow-2xs font-bold'
+                  : 'hover:text-stone-900 text-stone-500'
+              }`}
+              title="Salida desde Hacienda Cocoyoc, Morelos"
+            >
+              <MapPin className="w-3.5 h-3.5 text-stone-700" />
+              <span className="hidden xs:inline">Desde</span>
+              <span>Cocoyoc</span>
+            </button>
+
+            <button
+              onClick={() => setOrigin('dual')}
+              className={`flex items-center space-x-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+                origin === 'dual'
+                  ? 'bg-white text-stone-950 shadow-2xs font-bold'
+                  : 'hover:text-stone-900 text-stone-500'
+              }`}
+              title="Salida Bipunto con punto de encuentro"
+            >
+              <span className="text-xs">⇄</span>
+              <span>Bipunto</span>
+            </button>
           </div>
 
-          <div className="flex items-center space-x-1.5 px-3 py-1 rounded-full text-gray-600 hover:text-gray-900 transition-colors">
-            <Users className="w-3.5 h-3.5 text-gray-400" />
-            <span>3 Viajeros</span>
-          </div>
-
-          {/* Transport Mode Toggle */}
-          <div className="flex items-center space-x-1 pl-2 border-l border-gray-200">
+          {/* Transport Mode Switch (Car vs Moto) */}
+          <div className="flex items-center bg-stone-100 p-1 rounded-xl border border-stone-200/70 text-xs font-semibold text-stone-600">
             <button
               onClick={() => setTransportMode('car')}
-              className={`flex items-center space-x-1 px-2.5 py-1 rounded-full transition-all ${
+              className={`flex items-center space-x-1 px-2.5 py-1.5 rounded-lg transition-all cursor-pointer ${
                 transportMode === 'car'
-                  ? 'bg-black text-white shadow-xs'
-                  : 'text-gray-500 hover:text-gray-900'
+                  ? 'bg-white text-stone-950 shadow-2xs font-bold'
+                  : 'text-stone-400 hover:text-stone-700'
               }`}
-              title="Modo Coche / Camioneta"
+              title="Coche / Camioneta"
             >
-              <Car className="w-3.5 h-3.5" />
-              <span>Coche</span>
+              <Car className="w-3.5 h-3.5 text-stone-800" />
+              <span className="hidden md:inline">Coche</span>
             </button>
             <button
               onClick={() => setTransportMode('moto')}
-              className={`flex items-center space-x-1 px-2.5 py-1 rounded-full transition-all ${
+              className={`flex items-center space-x-1 px-2.5 py-1.5 rounded-lg transition-all cursor-pointer ${
                 transportMode === 'moto'
-                  ? 'bg-emerald-600 text-white shadow-xs'
-                  : 'text-gray-500 hover:text-gray-900'
+                  ? 'bg-white text-stone-950 shadow-2xs font-bold'
+                  : 'text-stone-400 hover:text-stone-700'
               }`}
-              title="Modo Moto"
+              title="Motocicleta (50% descuento en casetas)"
             >
-              <Bike className="w-3.5 h-3.5" />
-              <span>Moto</span>
+              <Bike className="w-3.5 h-3.5 text-stone-800" />
+              <span className="hidden md:inline">Moto</span>
             </button>
           </div>
         </div>
 
         {/* Right Actions */}
         <div className="flex items-center space-x-2">
-          {/* Mobile Transport Toggle */}
-          <div className="flex md:hidden items-center bg-gray-100 p-0.5 rounded-full border border-gray-200 text-xs">
-            <button
-              onClick={() => setTransportMode('car')}
-              className={`p-1.5 rounded-full ${
-                transportMode === 'car' ? 'bg-black text-white' : 'text-gray-500'
-              }`}
-            >
-              <Car className="w-3.5 h-3.5" />
-            </button>
-            <button
-              onClick={() => setTransportMode('moto')}
-              className={`p-1.5 rounded-full ${
-                transportMode === 'moto' ? 'bg-emerald-600 text-white' : 'text-gray-500'
-              }`}
-            >
-              <Bike className="w-3.5 h-3.5" />
-            </button>
-          </div>
-
           <button
-            onClick={onOpenComparison}
-            className="flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-gray-50 text-gray-800 text-xs font-semibold border border-gray-200 shadow-2xs transition-all"
+            onClick={onOpenMatrix}
+            className="hidden sm:inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-semibold shadow-xs transition-all cursor-pointer"
           >
-            <Layers className="w-3.5 h-3.5 text-gray-500" />
-            <span className="hidden sm:inline">Matriz Comparativa</span>
+            <Layers className="w-3.5 h-3.5 text-stone-300" />
+            <span>Matriz de Costos</span>
           </button>
 
           <button
             onClick={onShare}
-            className="p-2 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 transition-colors"
-            title="Compartir ruta o enlace"
+            className="p-2 rounded-xl bg-white hover:bg-stone-50 border border-stone-200 text-stone-700 transition-all cursor-pointer shadow-2xs"
+            title="Compartir"
           >
             <Share2 className="w-4 h-4" />
           </button>

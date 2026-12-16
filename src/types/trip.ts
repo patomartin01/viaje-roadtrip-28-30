@@ -1,30 +1,25 @@
 export type TransportMode = 'moto' | 'car';
 
+export type OriginPoint = 'interlomas' | 'cocoyoc' | 'dual';
+
 export type LodgingTier = 'camping' | 'hotel' | 'glamping';
 
-export interface RouteWaypoint {
+export interface HighlightOption {
   id: string;
-  day: number;
-  time: string;
   title: string;
+  category: 'Naturaleza' | 'Aventura' | 'Cultura / Pueblo' | 'Mirador' | 'Aguas Termales';
   description: string;
-  location: string;
-  coordinates: { lat: number; lng: number };
   image: string;
   duration: string;
-  distanceFromPrev?: string;
-  driveTimeFromPrev?: string;
-  tags: string[];
+  costEstimate: number;
+  highlightNote?: string;
   googleMapsUrl: string;
-  workFriendly?: boolean;
-  costEstimate?: number;
-  tips?: string[];
 }
 
 export interface LodgingOption {
   id: string;
   name: string;
-  type: 'Camping / Glamping' | 'Cabaña Alpina' | 'Hotel Boutique' | 'Ecolodge';
+  type: 'Hotel Boutique' | 'Cabaña Alpina' | 'Ecolodge' | 'Glamping' | 'Camping';
   pricePerNightTotal: number;
   pricePerPersonTotal: number;
   image: string;
@@ -34,6 +29,14 @@ export interface LodgingOption {
   description: string;
   amenities: string[];
   bookingTip: string;
+}
+
+export interface GastronomyOption {
+  name: string;
+  spot: string;
+  description: string;
+  image: string;
+  avgPriceMXN: number;
 }
 
 export interface MotoVsCarComparison {
@@ -83,19 +86,6 @@ export interface MotoVsCarComparison {
   consCar: string[];
 }
 
-export interface BudgetBreakdown {
-  tolls: { car: number; moto: number };
-  fuelEstimate: { car: number; moto: number };
-  lodgingPerPerson2Nights: {
-    camping: number;
-    hotel: number;
-    glamping: number;
-  };
-  foodEstimatePerPerson: number;
-  activitiesPerPerson: number;
-  emergencyFundPerPerson: number;
-}
-
 export interface RouteOption {
   id: string;
   number: number;
@@ -115,50 +105,61 @@ export interface RouteOption {
   };
   
   logistics: {
-    patricioOrigin: {
-      location: 'Hacienda Cocoyoc, Morelos';
+    interlomas: {
       distanceKm: number;
       drivingTime: string;
       routeSummary: string;
+      tollsOneWayCar: number;
+      tollsOneWayMoto: number;
+      fuelRoundtripCar: number;
+      fuelRoundtripMoto: number;
     };
-    michDiegoOrigin: {
-      location: 'Interlomas, CDMX';
+    cocoyoc: {
       distanceKm: number;
       drivingTime: string;
       routeSummary: string;
+      tollsOneWayCar: number;
+      tollsOneWayMoto: number;
+      fuelRoundtripCar: number;
+      fuelRoundtripMoto: number;
     };
-    meetingPoint: {
-      name: string;
-      time: string;
-      locationDesc: string;
-      coordinates: { lat: number; lng: number };
+    dualConvergencia: {
+      meetingPointName: string;
+      meetingPointDesc: string;
+      kmPatricio: number;
+      kmMichDiego: number;
+      estimatedHour: string;
       googleMapsUrl: string;
     };
   };
 
   motoVsCar: MotoVsCarComparison;
-  budget: BudgetBreakdown;
-  lodgings: LodgingOption[];
-  itinerary: RouteWaypoint[];
   
-  gastronomyHighlights: {
-    name: string;
-    spot: string;
-    description: string;
-    image: string;
-    avgPriceMXN: number;
-  }[];
+  // Real Cost Baselines (calculated for 3 travelers over 3 days / 2 nights)
+  costBaseline: {
+    hotel2NightsAvgPerPerson: number;
+    camping2NightsAvgPerPerson: number;
+    food3DaysPerPerson: number;
+    activitiesAvgPerPerson: number;
+  };
 
-  workPlaces: {
-    name: string;
-    spotType: string;
-    wifiDesc: string;
-    openHours: string;
-    whyGood: string;
-  }[];
+  // Curated Options (KISS - no rigid schedule)
+  options: {
+    mustDoHighlights: HighlightOption[];
+    lodgings: LodgingOption[];
+    gastronomy: GastronomyOption[];
+  };
 
-  packingChecklist: {
-    category: string;
-    items: string[];
-  }[];
+  workFriendlySummary: {
+    hasStarlink: boolean;
+    bestSpot: string;
+    speedMbps: string;
+    scheduleFitNote: string;
+  };
+
+  packingItems: {
+    motoEssentials: string[];
+    carEssentials: string[];
+    general: string[];
+  };
 }

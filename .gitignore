@@ -28,3 +28,5 @@ full_routes_readable.txt
 *.njsproj
 *.sln
 *.sw?
+
+.vercel
