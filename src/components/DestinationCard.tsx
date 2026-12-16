@@ -1,13 +1,12 @@
 import React from 'react';
-import type { RouteOption, OriginPoint, TransportMode, Participant } from '../types/trip';
-import { Clock, MapPin, Bike, Car, Wifi, ArrowUpRight, Thermometer, Check } from 'lucide-react';
+import type { RouteOption, OriginPoint, TransportMode } from '../types/trip';
+import { Clock, MapPin, Bike, Car, Wifi, ArrowUpRight, Thermometer } from 'lucide-react';
 
 interface DestinationCardProps {
   route: RouteOption;
   origin: OriginPoint;
   transportMode: TransportMode;
   onSelect: () => void;
-  voters?: Participant[];
 }
 
 export const DestinationCard: React.FC<DestinationCardProps> = ({
@@ -15,7 +14,6 @@ export const DestinationCard: React.FC<DestinationCardProps> = ({
   origin,
   transportMode,
   onSelect,
-  voters = [],
 }) => {
   const isCocoyoc = origin === 'cocoyoc';
   const isInterlomas = origin === 'interlomas';
@@ -75,12 +73,6 @@ export const DestinationCard: React.FC<DestinationCardProps> = ({
           </div>
 
           <div className="flex items-center space-x-1.5">
-            {voters.length > 0 && (
-              <span className="flex items-center space-x-1 px-2.5 py-1 rounded-full bg-emerald-500 text-stone-950 text-[10px] font-bold shadow-md">
-                <Check className="w-3 h-3 stroke-[3]" />
-                <span>{voters.join(', ')}</span>
-              </span>
-            )}
             <div className="flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-stone-950/70 backdrop-blur-md text-white text-[11px] font-mono border border-white/10">
               <Thermometer className="w-3.5 h-3.5 text-stone-300" strokeWidth={1.5} />
               <span>{route.weatherSummary.dayTemp.split('–')[0].trim()}</span>

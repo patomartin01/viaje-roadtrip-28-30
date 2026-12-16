@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import confetti from 'canvas-confetti';
 import { ROUTES_DATA } from './data/routesData';
-import type { TransportMode, OriginPoint, Participant, TeamVotes } from './types/trip';
+import type { TransportMode, OriginPoint } from './types/trip';
 
 // Components
 import { Header } from './components/Header';
@@ -10,7 +10,6 @@ import { DestinationCard } from './components/DestinationCard';
 import { DestinationFanDeck } from './components/DestinationFanDeck';
 import { DestinationDetailView } from './components/DestinationDetailView';
 import { CostLogisticsMatrix } from './components/CostLogisticsMatrix';
-import { TeamVotingWidget, INITIAL_VOTES } from './components/TeamVotingWidget';
 
 import {
   Layers,
@@ -20,36 +19,10 @@ import {
   Disc3,
 } from 'lucide-react';
 
-const VOTES_STORAGE_KEY = 'travesia_team_votes_2026';
-
 export const App: React.FC = () => {
   // Origin & Transport State (persistent and sticky at top)
   const [origin, setOrigin] = useState<OriginPoint>('interlomas');
   const [transportMode, setTransportMode] = useState<TransportMode>('car');
-
-  // Participant & Voting State
-  const [activeParticipant, setActiveParticipant] = useState<Participant>('Patricio');
-  const [votes, setVotes] = useState<TeamVotes>(() => {
-    try {
-      const saved = localStorage.getItem(VOTES_STORAGE_KEY);
-      if (saved) return JSON.parse(saved);
-    } catch {
-      // fallback
-    }
-    return INITIAL_VOTES;
-  });
-
-  const handleCastVote = (participant: Participant, routeId: string) => {
-    const updated = { ...votes, [participant]: routeId };
-    setVotes(updated);
-    try {
-      localStorage.setItem(VOTES_STORAGE_KEY, JSON.stringify(updated));
-    } catch {
-      // ignore
-    }
-    const rName = ROUTES_DATA.find((r) => r.id === routeId)?.destination || 'esta ruta';
-    showToast(`¡Voto de ${participant} registrado para ${rName}!`);
-  };
 
   // Selected Destination ID (null = Main Hub, string = Detail View)
   const [selectedRouteId, setSelectedRouteId] = useState<string | null>(null);
@@ -181,10 +154,6 @@ export const App: React.FC = () => {
           onPrevRoute={handlePrevRoute}
           currentIndex={currentIndex}
           totalRoutes={ROUTES_DATA.length}
-          voters={(Object.keys(votes) as Participant[]).filter((p) => votes[p] === currentRoute.id)}
-          activeParticipant={activeParticipant}
-          onCastVote={handleCastVote}
-          isVotedByActive={votes[activeParticipant] === currentRoute.id}
         />
       ) : (
         <>
@@ -198,18 +167,6 @@ export const App: React.FC = () => {
               setActiveFilter={setActiveFilter}
               onOpenMatrix={() => setIsMatrixOpen(true)}
             />
-
-            {/* Team Consensus & Voting Section */}
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-              <TeamVotingWidget
-                routes={ROUTES_DATA}
-                onSelectRoute={handleSelectRoute}
-                activeParticipant={activeParticipant}
-                setActiveParticipant={setActiveParticipant}
-                votes={votes}
-                onCastVote={handleCastVote}
-              />
-            </div>
 
             {/* The 5 Destinations Showcase Section */}
             <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
@@ -278,7 +235,6 @@ export const App: React.FC = () => {
                       origin={origin}
                       transportMode={transportMode}
                       onSelect={() => handleSelectRoute(route.id)}
-                      voters={(Object.keys(votes) as Participant[]).filter((p) => votes[p] === route.id)}
                     />
                   ))}
                 </div>
