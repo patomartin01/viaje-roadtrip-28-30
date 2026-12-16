@@ -102,9 +102,9 @@ export const DestinationDetailView: React.FC<DestinationDetailViewProps> = ({
 
   return (
     <div className="min-h-screen bg-[#fbfbfa] text-stone-900 pb-20 animate-in fade-in duration-300">
-      {/* Top Sticky Bar */}
-      <div className="sticky top-0 z-40 bg-[#fbfbfa]/95 backdrop-blur-md border-b border-stone-200/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      {/* Sub-Navigation Bar docked right below sticky header */}
+      <div className="sticky top-16 z-30 bg-[#fbfbfa]/95 backdrop-blur-md border-b border-stone-200/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-between gap-3">
           {/* Back Button */}
           <button
             onClick={onBack}

@@ -150,6 +150,28 @@ export const ROUTES_DATA: RouteOption[] = [
           costEstimate: 95,
           highlightNote: 'A solo 15 minutos del centro; camino totalmente pavimentado.',
           googleMapsUrl: 'https://maps.google.com/?q=Zona+Arqueologica+de+Yohualichan'
+        },
+        {
+          id: 'c-4',
+          title: 'Cascada Las Brisas y Cañón del Río Cuichat',
+          category: 'Naturaleza',
+          description: 'Hermosa cascada de 17 metros con poza de agua esmeralda apta para nadar y acantilados de roca caliza ideales para senderismo.',
+          image: 'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=800&q=80',
+          duration: '2h 30m',
+          costEstimate: 50,
+          highlightNote: 'Cuenta con andador de piedra y escalones; se llega en 10 min desde el centro.',
+          googleMapsUrl: 'https://maps.google.com/?q=Cascada+Las+Brisas+Cuetzalan'
+        },
+        {
+          id: 'c-5',
+          title: 'Taller Textil y Tianguis Dominical Nahua',
+          category: 'Cultura / Pueblo',
+          description: 'Muestra viva de telar de cintura con hilos teñidos con tintes vegetales y mercado tradicional donde los artesanos bajan de las comunidades.',
+          image: 'https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=800&q=80',
+          duration: '2h 00m',
+          costEstimate: 80,
+          highlightNote: 'El tianguis es los domingos, pero los talleres textiles abren toda la semana.',
+          googleMapsUrl: 'https://maps.google.com/?q=Zocalo+de+Cuetzalan'
         }
       ],
       lodgings: [
@@ -180,6 +202,34 @@ export const ROUTES_DATA: RouteOption[] = [
           description: 'Casona colonial restaurada a 2 cuadras de la Parroquia. Patio central con arcadas de cantera y mesas de trabajo con enchufes.',
           amenities: ['Wi-Fi en toda la habitación', 'Cafetería de altura', 'Estacionamiento techado', 'Agua caliente presurizada'],
           bookingTip: 'Excelente para salir caminando de noche a cenar tlayoyos al zócalo.'
+        },
+        {
+          id: 'meson-de-la-sacristia',
+          name: 'Mesón de la Sacristía Cuetzalan',
+          type: 'Hotel Boutique',
+          pricePerNightTotal: 1450,
+          pricePerPersonTotal: 966,
+          image: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80',
+          wifiSpeed: '50 Mbps Fibra Óptica',
+          hasStarlink: false,
+          workFriendlyRating: 5,
+          description: 'Arquitectura vernácula con muros de adobe y vigas de cedro, balcones de herrería con vista panorámica a los tejados y la parroquia de San Francisco.',
+          amenities: ['Balcón privado', 'Escritorio de trabajo', 'Café de cortesía 24h', 'Estacionamiento con valet'],
+          bookingTip: 'Elegir las habitaciones del piso superior para vistas de la neblina matutina.'
+        },
+        {
+          id: 'cabanas-reserva-bosque',
+          name: 'Cabañas Reserva El Bosque de Niebla',
+          type: 'Cabaña Alpina',
+          pricePerNightTotal: 1600,
+          pricePerPersonTotal: 1066,
+          image: 'https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=800&q=80',
+          wifiSpeed: '160 Mbps (Starlink Satelital)',
+          hasStarlink: true,
+          workFriendlyRating: 5,
+          description: 'Alojamiento privado inmerso en bosque de helechos gigantes con antena Starlink propia, terraza privada, fogatero y cocina equipada para 3 personas.',
+          amenities: ['Starlink 160 Mbps', 'Cocina integral', 'Fogatero privado', 'Terraza panorámica', 'Portón de seguridad'],
+          bookingTip: 'La opción ideal si buscan conectividad satelital de alta velocidad sin ruido citadino.'
         }
       ],
       gastronomy: [
@@ -203,6 +253,13 @@ export const ROUTES_DATA: RouteOption[] = [
           description: 'Licor tradicional prehispánico elaborado con hierbas silvestres de la sierra, aguardiente de caña y miel de abeja melipona.',
           image: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=600&q=80',
           avgPriceMXN: 70
+        },
+        {
+          name: 'Café de Especialidad Typica & Pan de Plátano',
+          spot: 'Café de la Niebla & Tostador',
+          description: 'Extracción en prensa francesa de grano arábica cosechado a 1,100 msnm, acompañado de pan artesanal horneado con piloncillo serrano.',
+          image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80',
+          avgPriceMXN: 110
         }
       ]
     },
@@ -367,6 +424,28 @@ export const ROUTES_DATA: RouteOption[] = [
           costEstimate: 120,
           highlightNote: 'Imperdible llevar café en grano recién tostado a casa.',
           googleMapsUrl: 'https://maps.google.com/?q=Fincas+de+Cafe+Xicotepec'
+        },
+        {
+          id: 'x-4',
+          title: 'Mirador Cerro del Tabacal y Cruz Monumental',
+          category: 'Mirador',
+          description: 'Cresta panorámica con la escultura monumental de la Virgen de Guadalupe más alta del mundo al aire libre y vista de 360° al cañón.',
+          image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80',
+          duration: '1h 30m',
+          costEstimate: 30,
+          highlightNote: 'Vistas impresionantes hacia las nubes que entran por el Golfo de México.',
+          googleMapsUrl: 'https://maps.google.com/?q=Monumento+Virgen+Guadalupe+Xicotepec'
+        },
+        {
+          id: 'x-5',
+          title: 'Cascada de San Pedro Tlapehuala y Poza Escondida',
+          category: 'Naturaleza',
+          description: 'Caída de agua cristalina encañonada en vegetación subtropical húmeda ideal para un chapuzón revitalizante.',
+          image: 'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=800&q=80',
+          duration: '2h 45m',
+          costEstimate: 80,
+          highlightNote: 'Ruta corta de senderismo; llevar ropa de cambio y calzado con agarre.',
+          googleMapsUrl: 'https://maps.google.com/?q=Cascadas+Xicotepec'
         }
       ],
       lodgings: [
@@ -397,6 +476,34 @@ export const ROUTES_DATA: RouteOption[] = [
           description: 'Cabañas de madera frente al espejo de agua de la presa de Necaxa con fogatero privado nocturno.',
           amenities: ['Vista directa al lago', 'Starlink verificado', 'Muelle privado', 'Fogata con bombones'],
           bookingTip: 'Llevar sudadera abrigadora para la noche junto al fuego.'
+        },
+        {
+          id: 'casa-del-cafe-xicotepec',
+          name: 'Hotel Boutique Casa del Café',
+          type: 'Hotel Boutique',
+          pricePerNightTotal: 1350,
+          pricePerPersonTotal: 900,
+          image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80',
+          wifiSpeed: '65 Mbps Fibra Óptica Dedicada',
+          hasStarlink: false,
+          workFriendlyRating: 5,
+          description: 'Casona señorial en el centro histórico con patio con jardín interior y cafetería de especialidad con mesas ergonómicas para laptop.',
+          amenities: ['Wi-Fi alta velocidad', 'Desayuno huasteco incluido', 'Estacionamiento techado', 'Aire acondicionado'],
+          bookingTip: 'Excelente relación costo-beneficio y máxima comodidad para trabajo matutino.'
+        },
+        {
+          id: 'villa-panoramica-necaxa',
+          name: 'Villa Panorámica Cañón de Necaxa',
+          type: 'Cabaña Alpina',
+          pricePerNightTotal: 1550,
+          pricePerPersonTotal: 1033,
+          image: 'https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=800&q=80',
+          wifiSpeed: '180 Mbps (Starlink V2 Satelital)',
+          hasStarlink: true,
+          workFriendlyRating: 5,
+          description: 'Chalet de montaña con ventanales de piso a techo sobre la presa de Necaxa, chimenea de piedra y terraza volada para reuniones al atardecer.',
+          amenities: ['Starlink 180 Mbps', 'Chimenea de leña', 'Terraza volada', 'Parrilla asador', 'Cochera para 2 autos/motos'],
+          bookingTip: 'Privacidad absoluta con vistas incomparables del bosque de niebla.'
         }
       ],
       gastronomy: [
@@ -413,6 +520,20 @@ export const ROUTES_DATA: RouteOption[] = [
           description: 'Croquetas crujientes de plátano macho dorado rellenas de queso fresco doble crema y bañadas en frijoles y crema ácida.',
           image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=600&q=80',
           avgPriceMXN: 80
+        },
+        {
+          name: 'Chiltepín & Carne Asada a la Leña',
+          spot: 'Restaurante Los Portales',
+          description: 'Corte de arrachera serrana marinada con naranja agria y orégano de monte, asada a las brasas con cebollitas cambray.',
+          image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80',
+          avgPriceMXN: 190
+        },
+        {
+          name: 'Pan Fino de Maíz con Chocolate Caliente de Metate',
+          spot: 'Panadería Artesanal La Tradición',
+          description: 'Bizcocho esponjoso de elote dulce recién horneado servido con chocolate espumado con molinillo de madera de cedro.',
+          image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80',
+          avgPriceMXN: 75
         }
       ]
     },
@@ -565,6 +686,28 @@ export const ROUTES_DATA: RouteOption[] = [
           costEstimate: 140,
           highlightNote: 'Súper relajante para la tarde después de chambear.',
           googleMapsUrl: 'https://maps.google.com/?q=Aguas+Termales+Carrizal+Apazapan'
+        },
+        {
+          id: 'j-3',
+          title: 'Circuito de Tirolesas Cañón de La Bruja',
+          category: 'Aventura',
+          description: 'Líneas de tirolesa sobre el dosel de la selva tropical y cañones del río con puentes tibetanos colgantes.',
+          image: 'https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=800&q=80',
+          duration: '2h 30m',
+          costEstimate: 320,
+          highlightNote: 'Vistas panorámicas del cañón desde plataformas elevadas.',
+          googleMapsUrl: 'https://maps.google.com/?q=Tirolesas+Jalcomulco'
+        },
+        {
+          id: 'j-4',
+          title: 'Sendero del Puente Colgante y Huertas de Mango',
+          category: 'Naturaleza',
+          description: 'Caminata escénica cruzando el puente colgante sobre el Río La Antigua con avistamiento de tucanes y orquídeas silvestres.',
+          image: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80',
+          duration: '1h 30m',
+          costEstimate: 40,
+          highlightNote: 'Ruta llana y muy agradable para hacer al amanecer antes de conectar la laptop.',
+          googleMapsUrl: 'https://maps.google.com/?q=Puente+Colgante+Jalcomulco'
         }
       ],
       lodgings: [
@@ -581,6 +724,48 @@ export const ROUTES_DATA: RouteOption[] = [
           description: 'Ecolodge de diseño con alberca al aire libre, tirolesa, bar junto al río y cabañas de adobe y palma con aire acondicionado.',
           amenities: ['Alberca', 'Starlink 60 Mbps', 'Bar de cócteles', 'Restaurante con mariscos frescos', 'Aire acondicionado'],
           bookingTip: 'La mejor infraestructura de trabajo remoto de todo Jalcomulco.'
+        },
+        {
+          id: 'rio-sol-glamping',
+          name: 'Río Sol Safari Glamping & Tents',
+          type: 'Glamping',
+          pricePerNightTotal: 1100,
+          pricePerPersonTotal: 733,
+          image: 'https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=800&q=80',
+          wifiSpeed: '120 Mbps (Starlink V2 Satelital)',
+          hasStarlink: true,
+          workFriendlyRating: 5,
+          description: 'Carpas safari de lujo sobre plataformas de teca frente al río con baño privado, camas queen size y terraza de trabajo con vista al agua.',
+          amenities: ['Starlink 120 Mbps', 'Terraza privada', 'Muelle al río', 'Alberca de manantial', 'Desayuno continental'],
+          bookingTip: 'El sonido del río de fondo es inmejorable para relajarse y concentrarse.'
+        },
+        {
+          id: 'hotel-carrizal-spa',
+          name: 'Hotel Boutique & Spa Aguas Termales Carrizal',
+          type: 'Hotel Boutique',
+          pricePerNightTotal: 1250,
+          pricePerPersonTotal: 833,
+          image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80',
+          wifiSpeed: '45 Mbps Fibra Óptica',
+          hasStarlink: false,
+          workFriendlyRating: 4,
+          description: 'Complejo con acceso ilimitado a albercas de agua termal templada a 38°C, rodeado de palmeras y jardines subtropicales.',
+          amenities: ['Acceso a termas 24h', 'Wi-Fi en habitaciones y palapas', 'Restaurante veracruzano', 'Estacionamiento privado'],
+          bookingTip: 'Ideal para quienes quieren terminar la jornada de trabajo directo en aguas termales.'
+        },
+        {
+          id: 'cabanas-aventura-jalcomulco',
+          name: 'Cabañas Aventura Riverside',
+          type: 'Cabaña Alpina',
+          pricePerNightTotal: 950,
+          pricePerPersonTotal: 633,
+          image: 'https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=800&q=80',
+          wifiSpeed: '35 Mbps Wi-Fi',
+          hasStarlink: false,
+          workFriendlyRating: 4,
+          description: 'Cabañas de mampostería y teja tradicional con porche con hamacas frente al jardín central y zona de asador.',
+          amenities: ['Hamacas en terraza', 'Estacionamiento cerrado', 'Asadores exteriores', 'Agua caliente presurizada'],
+          bookingTip: 'Excelente opción económica para grupo de 3 personas que prioriza aventura al aire libre.'
         }
       ],
       gastronomy: [
@@ -597,6 +782,20 @@ export const ROUTES_DATA: RouteOption[] = [
           description: 'Robalo fresco guisado con jitomate criollo, alcaparras, aceitunas y chile güero.',
           image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=600&q=80',
           avgPriceMXN: 180
+        },
+        {
+          name: 'Tamales de Flor de Izote & Cecina de La Huasteca',
+          spot: 'Fonda Doña Lucha en el Zócalo',
+          description: 'Tamal tierno envuelto en hoja de plátano con flor de izote tierna, salsa de jitomate de milpa y cecina frita.',
+          image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80',
+          avgPriceMXN: 95
+        },
+        {
+          name: 'Torito Veracruzano de Cacahuate & Café con Hielo',
+          spot: 'La Terraza del Río',
+          description: 'Bebida veracruzana tradicional cremosa a base de leche evaporada, cacahuate tostado y licor de caña artesanal.',
+          image: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=600&q=80',
+          avgPriceMXN: 70
         }
       ]
     },
@@ -749,6 +948,28 @@ export const ROUTES_DATA: RouteOption[] = [
           costEstimate: 80,
           highlightNote: 'Fácil acceso sobre la carretera principal a San Joaquín.',
           googleMapsUrl: 'https://maps.google.com/?q=Grutas+de+los+Herrera+San+Joaquin'
+        },
+        {
+          id: 'b-3',
+          title: 'Zona Arqueológica Ranas y Mirador de la Cumbre',
+          category: 'Cultura / Pueblo',
+          description: 'Antigua ciudadela minera chichimeca y huasteca construida sobre el filo de una montaña con 3 juegos de pelota ceremoniales.',
+          image: 'https://images.unsplash.com/photo-1518638150340-f706e86654de?auto=format&fit=crop&w=800&q=80',
+          duration: '2h 15m',
+          costEstimate: 90,
+          highlightNote: 'Caminata fresca entre coníferas con miradores a los valles profundos de la sierra.',
+          googleMapsUrl: 'https://maps.google.com/?q=Zona+Arqueologica+Ranas+San+Joaquin'
+        },
+        {
+          id: 'b-4',
+          title: 'Mirador de Cuatro Palos (Mar de Niebla)',
+          category: 'Mirador',
+          description: 'Cresta rocosa icónica de la Sierra Gorda donde se contempla el amanecer sobre un mar de nubes y el Cerro de la Media Luna.',
+          image: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80',
+          duration: '2h 30m',
+          costEstimate: 80,
+          highlightNote: 'Llegar 6:30 AM para apreciar el espectáculo visual del amanecer.',
+          googleMapsUrl: 'https://maps.google.com/?q=Mirador+Cuatro+Palos+Queretaro'
         }
       ],
       lodgings: [
@@ -765,6 +986,48 @@ export const ROUTES_DATA: RouteOption[] = [
           description: 'Cabañas rústicas de piedra y madera entre el bosque de coníferas con chimenea de tiro natural y área de asador.',
           amenities: ['Chimenea con leña incluida', 'Starlink verificado', 'Estacionamiento junto a cabaña', 'Parrilla para asados'],
           bookingTip: 'Llevar bombones, vino tinto y chamarra caliente para las noches.'
+        },
+        {
+          id: 'bucareli-extremo-glamping',
+          name: 'Bucareli Extremo Eco-Camp & Cabañas',
+          type: 'Glamping',
+          pricePerNightTotal: 1200,
+          pricePerPersonTotal: 800,
+          image: 'https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=800&q=80',
+          wifiSpeed: '120 Mbps (Starlink Satelital)',
+          hasStarlink: true,
+          workFriendlyRating: 5,
+          description: 'Emplazamiento en el fondo del cañón del río Extoraz junto a la misión franciscana con alberca rústica y vistas a paredes verticales de roca.',
+          amenities: ['Starlink 120 Mbps', 'Alberca de agua de manantial', 'Restaurante de campo', 'Área de fogatas'],
+          bookingTip: 'La temperatura en el cañón es 10°C más templada que en San Joaquín centro.'
+        },
+        {
+          id: 'hotel-casona-san-joaquin',
+          name: 'Hotel Casona Colonial San Joaquín',
+          type: 'Hotel Boutique',
+          pricePerNightTotal: 1100,
+          pricePerPersonTotal: 733,
+          image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80',
+          wifiSpeed: '40 Mbps Fibra Óptica',
+          hasStarlink: false,
+          workFriendlyRating: 4,
+          description: 'Hotel céntrico con muros de piedra y cantera rosa, techos de vigas de madera y patio interior protegido del frío serrano.',
+          amenities: ['Calefacción en habitaciones', 'Wi-Fi en patio y cuartos', 'Cafetería tradicional', 'Estacionamiento techado'],
+          bookingTip: 'Ideal para quienes quieren cenar y pasear a pie por el zócalo en la noche.'
+        },
+        {
+          id: 'posada-del-minero-chalets',
+          name: 'Posada del Minero & Chalets Alpinos',
+          type: 'Cabaña Alpina',
+          pricePerNightTotal: 1400,
+          pricePerPersonTotal: 933,
+          image: 'https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=800&q=80',
+          wifiSpeed: '150 Mbps (Starlink V2 Satelital)',
+          hasStarlink: true,
+          workFriendlyRating: 5,
+          description: 'Chalets alpinos con chimeneas de cantera, amplios escritorios de madera maciza, ventanales al bosque y cocina completa.',
+          amenities: ['Starlink 150 Mbps', 'Chimenea de leña', 'Cocina equipada', 'Terraza panorámica', 'Portón privado'],
+          bookingTip: 'Excelente distribución y espacio cómodo para 3 adultos trabajando con laptops.'
         }
       ],
       gastronomy: [
@@ -781,6 +1044,20 @@ export const ROUTES_DATA: RouteOption[] = [
           description: 'Masa de maíz quebrado frita en comal rellena de asiento de manteca con queso y salsa molcajeteada.',
           image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=600&q=80',
           avgPriceMXN: 85
+        },
+        {
+          name: 'Cecina Serrana con Enchiladas Queretanas y Nopal Asado',
+          spot: 'Restaurante La Cabaña Serrana',
+          description: 'Carne magra de res curada artesanalmente acompañada de enchiladas en mole rojo de xoconostle y queso de rancho.',
+          image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80',
+          avgPriceMXN: 155
+        },
+        {
+          name: 'Licor de Manzana de San Joaquín & Atez de Guayaba',
+          spot: 'Parador Ecoturístico Campo Alegre',
+          description: 'Destilado tradicional de manzana perón de huertos serranos, perfecto como digestivo junto a la fogata nocturna.',
+          image: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=600&q=80',
+          avgPriceMXN: 65
         }
       ]
     },
@@ -934,6 +1211,28 @@ export const ROUTES_DATA: RouteOption[] = [
           costEstimate: 120,
           highlightNote: 'A solo 30 min de Pachuca; aire puro alpino.',
           googleMapsUrl: 'https://maps.google.com/?q=Mineral+del+Chico+Parque+Nacional'
+        },
+        {
+          id: 'k-3',
+          title: 'Mirador Peña del Cuervo & Formaciones Los Monjes',
+          category: 'Mirador',
+          description: 'Mirador circular de cantera en la cima de una peña de 2,770 msnm con vista de 360° al bosque y las rocas monolíticas.',
+          image: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80',
+          duration: '2h 00m',
+          costEstimate: 50,
+          highlightNote: 'Acceso fácil en auto hasta la base y 10 minutos de escalones de piedra.',
+          googleMapsUrl: 'https://maps.google.com/?q=Pena+del+Cuervo+Mineral+del+Chico'
+        },
+        {
+          id: 'k-4',
+          title: 'Vía Ferrata y Cañonismo en La Tanda',
+          category: 'Aventura',
+          description: 'Ruta de escalada asistida con peldaños de acero y puentes tibetanos suspendidos a 200 metros de altura sobre el valle.',
+          image: 'https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=800&q=80',
+          duration: '3h 30m',
+          costEstimate: 480,
+          highlightNote: 'Experiencia épica para amantes de la adrenalina con equipo y arnés de seguridad homologado.',
+          googleMapsUrl: 'https://maps.google.com/?q=Via+Ferrata+Mineral+del+Chico'
         }
       ],
       lodgings: [
@@ -950,6 +1249,48 @@ export const ROUTES_DATA: RouteOption[] = [
           description: 'Cabañas rodeadas de oyameles a 5 minutos del pueblo mágico. Chimenea de leña, café de olla matutino y conexión estable.',
           amenities: ['Chimenea', 'Starlink verificado', 'Estacionamiento privado', 'Restaurante con trucha fresca'],
           bookingTip: 'Dormir aquí permite trabajar por la mañana con calma y visitar Kinjua o las peñas al mediodía.'
+        },
+        {
+          id: 'cabanas-los-oyameles',
+          name: 'Cabañas Campestres Los Oyameles',
+          type: 'Cabaña Alpina',
+          pricePerNightTotal: 1350,
+          pricePerPersonTotal: 900,
+          image: 'https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=800&q=80',
+          wifiSpeed: '160 Mbps (Starlink V2 Satelital)',
+          hasStarlink: true,
+          workFriendlyRating: 5,
+          description: 'Chalet de madera maciza con estufa de leña tipo salamandra, ventanales con vista a las peñas y mesa de trabajo para 3 personas.',
+          amenities: ['Starlink 160 Mbps', 'Estufa de leña', 'Asador campestre', 'Cocina con cafetera', 'Cochera privada'],
+          bookingTip: 'Excelente velocidad y estabilidad garantizada para llamadas simultáneas.'
+        },
+        {
+          id: 'hotel-paraiso-real-del-monte',
+          name: 'Hotel Colonial Paraíso Real del Monte',
+          type: 'Hotel Boutique',
+          pricePerNightTotal: 1200,
+          pricePerPersonTotal: 800,
+          image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80',
+          wifiSpeed: '50 Mbps Fibra Óptica',
+          hasStarlink: false,
+          workFriendlyRating: 5,
+          description: 'Elegante hotel boutique de estilo inglés virreinal en el corazón de Real del Monte con patio techado y calefacción central.',
+          amenities: ['Calefacción central', 'Fibra óptica 50 Mbps', 'Restaurante de cocina minera', 'Estacionamiento techado'],
+          bookingTip: 'A unos pasos de las mejores pastelerías y cafeterías históricas.'
+        },
+        {
+          id: 'glamping-nomada-del-chico',
+          name: 'Glamping Nómada del Chico Eco-Domes',
+          type: 'Glamping',
+          pricePerNightTotal: 1250,
+          pricePerPersonTotal: 833,
+          image: 'https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=800&q=80',
+          wifiSpeed: '100 Mbps (Starlink Satelital)',
+          hasStarlink: true,
+          workFriendlyRating: 4,
+          description: 'Domo geodésico transparente en medio del bosque con cama king size, telescopio para ver estrellas, estufa de leña y baño privado.',
+          amenities: ['Starlink 100 Mbps', 'Domo con vista a las estrellas', 'Calefacción de leña', 'Fogatero privado con leña'],
+          bookingTip: 'Una experiencia nocturna inolvidable bajo el cielo despejado de la sierra hidalguense.'
         }
       ],
       gastronomy: [
@@ -966,6 +1307,20 @@ export const ROUTES_DATA: RouteOption[] = [
           description: 'Borrego tierno marinado en pencas de maguey y cocinado bajo tierra durante 12 horas; servido con salsa borracha de pulque.',
           image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80',
           avgPriceMXN: 180
+        },
+        {
+          name: 'Trucha Fresca Empapelada a las Hierbas de Oyamel',
+          spot: 'Restaurante Campestre El Cedral',
+          description: 'Trucha arcoíris pescada al momento del lago, cocinada en hoja de plátano con epazote, mantequilla y chile serrano.',
+          image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80',
+          avgPriceMXN: 160
+        },
+        {
+          name: 'Café de Olla con Piloncillo & Pan de Pulque Caliente',
+          spot: 'Cafetería La Fonda de la Montaña',
+          description: 'Café infusionado en olla de barro con canela en raja y piloncillo negro, acompañado de pan artesanal fermentado con aguamiel de maguey.',
+          image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80',
+          avgPriceMXN: 60
         }
       ]
     },

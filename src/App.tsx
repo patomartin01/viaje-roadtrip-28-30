@@ -1,30 +1,34 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import confetti from 'canvas-confetti';
 import { ROUTES_DATA } from './data/routesData';
-import type { TransportMode, OriginPoint, RouteOption } from './types/trip';
+import type { TransportMode, OriginPoint } from './types/trip';
 
 // Components
 import { Header } from './components/Header';
 import { EditorialHero } from './components/EditorialHero';
 import { DestinationCard } from './components/DestinationCard';
+import { DestinationFanDeck } from './components/DestinationFanDeck';
 import { DestinationDetailView } from './components/DestinationDetailView';
 import { CostLogisticsMatrix } from './components/CostLogisticsMatrix';
 
 import {
   Layers,
   CheckCircle2,
-  MapPin,
   Sparkles,
-  Compass,
+  LayoutGrid,
+  Disc3,
 } from 'lucide-react';
 
 export const App: React.FC = () => {
-  // Origin & Transport State
+  // Origin & Transport State (persistent and sticky at top)
   const [origin, setOrigin] = useState<OriginPoint>('interlomas');
   const [transportMode, setTransportMode] = useState<TransportMode>('car');
 
-  // Selected Destination ID (null = Main Grid Hub, string = Detail View)
+  // Selected Destination ID (null = Main Hub, string = Detail View)
   const [selectedRouteId, setSelectedRouteId] = useState<string | null>(null);
+
+  // View Mode for Hub: Fan Deck vs Classic Grid
+  const [hubViewMode, setHubViewMode] = useState<'fan' | 'grid'>('fan');
 
   // Filter Pill for Main Grid
   const [activeFilter, setActiveFilter] = useState<string>('all');
@@ -125,7 +129,19 @@ export const App: React.FC = () => {
         </div>
       )}
 
-      {/* Main View Router: Detail View vs Hub Grid */}
+      {/* Global Sticky Header with live controls (ALWAYS FIXED AT TOP) */}
+      <Header
+        origin={origin}
+        setOrigin={setOrigin}
+        transportMode={transportMode}
+        setTransportMode={setTransportMode}
+        onOpenMatrix={() => setIsMatrixOpen(true)}
+        onShare={handleShare}
+        selectedRouteId={selectedRouteId}
+        onBackToGrid={handleBackToGrid}
+      />
+
+      {/* Main View Router: Detail View vs Hub Catalog */}
       {currentRoute ? (
         <DestinationDetailView
           route={currentRoute}
@@ -141,16 +157,6 @@ export const App: React.FC = () => {
         />
       ) : (
         <>
-          {/* Global Sticky Header */}
-          <Header
-            origin={origin}
-            setOrigin={setOrigin}
-            transportMode={transportMode}
-            setTransportMode={setTransportMode}
-            onOpenMatrix={() => setIsMatrixOpen(true)}
-            onShare={handleShare}
-          />
-
           {/* Minimalist Editorial Hero with Origin Evaluator */}
           <main className="flex-1">
             <EditorialHero
@@ -162,9 +168,9 @@ export const App: React.FC = () => {
               onOpenMatrix={() => setIsMatrixOpen(true)}
             />
 
-            {/* The 5 Destinations Grid (Showcase Principal) */}
+            {/* The 5 Destinations Showcase Section */}
             <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-stone-200/80 pb-4">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-stone-200/80 pb-4">
                 <div>
                   <div className="flex items-center space-x-2 text-xs font-bold text-emerald-700 uppercase tracking-wider mb-1">
                     <Sparkles className="w-3.5 h-3.5" />
@@ -174,27 +180,65 @@ export const App: React.FC = () => {
                     Los 5 Destinos Candidatos
                   </h2>
                   <p className="text-xs sm:text-sm text-stone-500 mt-1">
-                    Haz clic en cualquiera para entrar a su expediente con opciones de hospedaje, comida, Wi-Fi y costos reales.
+                    {hubViewMode === 'fan'
+                      ? 'Pasa el cursor sobre cada tarjeta flotante para desplegar detalles en tiempo real o haz clic para entrar al expediente completo.'
+                      : 'Opciones directas con cálculo de ruta, opciones de hospedaje y lugares verificados para trabajar.'}
                   </p>
                 </div>
 
-                <div className="text-xs font-semibold text-stone-500">
-                  Mostrando {filteredRoutes.length} de {ROUTES_DATA.length} opciones
+                {/* Switcher: 3D Fan Deck vs Grid */}
+                <div className="flex items-center space-x-2 bg-stone-100 p-1 rounded-xl border border-stone-200 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setHubViewMode('fan')}
+                    className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                      hubViewMode === 'fan'
+                        ? 'bg-white text-stone-950 shadow-xs'
+                        : 'text-stone-500 hover:text-stone-900'
+                    }`}
+                  >
+                    <Disc3 className="w-3.5 h-3.5 text-emerald-600" />
+                    <span>Abanico 3D</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setHubViewMode('grid')}
+                    className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                      hubViewMode === 'grid'
+                        ? 'bg-white text-stone-950 shadow-xs'
+                        : 'text-stone-500 hover:text-stone-900'
+                    }`}
+                  >
+                    <LayoutGrid className="w-3.5 h-3.5 text-stone-600" />
+                    <span>Cuadrícula</span>
+                  </button>
                 </div>
               </div>
 
-              {/* Grid of Cards */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {filteredRoutes.map((route) => (
-                  <DestinationCard
-                    key={route.id}
-                    route={route}
+              {/* Conditional Display: 3D Fan Deck or Classic Grid */}
+              {hubViewMode === 'fan' ? (
+                <div className="py-4">
+                  <DestinationFanDeck
+                    routes={filteredRoutes}
                     origin={origin}
                     transportMode={transportMode}
-                    onSelect={() => handleSelectRoute(route.id)}
+                    onSelectRoute={handleSelectRoute}
                   />
-                ))}
-              </div>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                  {filteredRoutes.map((route) => (
+                    <DestinationCard
+                      key={route.id}
+                      route={route}
+                      origin={origin}
+                      transportMode={transportMode}
+                      onSelect={() => handleSelectRoute(route.id)}
+                    />
+                  ))}
+                </div>
+              )}
             </section>
 
             {/* Floating Quick Action: Open Executive Matrix */}
