@@ -63,11 +63,13 @@ export const CostLogisticsMatrix: React.FC<CostLogisticsMatrixProps> = ({
           {/* Subheader info bar */}
           <div className="bg-stone-100/90 border-b border-stone-200 px-6 py-2.5 text-xs text-stone-600 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center space-x-4">
-              <span>
-                📍 <strong>Interlomas:</strong> Huixquilucan / Poniente CDMX
+              <span className="flex items-center space-x-1.5">
+                <MapPin className="w-3.5 h-3.5 text-stone-700" strokeWidth={1.5} />
+                <span><strong>Interlomas:</strong> Huixquilucan / Poniente CDMX</span>
               </span>
-              <span>
-                📍 <strong>Cocoyoc:</strong> Yautepec / Morelos
+              <span className="flex items-center space-x-1.5">
+                <MapPin className="w-3.5 h-3.5 text-stone-700" strokeWidth={1.5} />
+                <span><strong>Cocoyoc:</strong> Yautepec / Morelos</span>
               </span>
             </div>
             <div className="text-[11px] text-stone-500">
@@ -176,7 +178,7 @@ export const CostLogisticsMatrix: React.FC<CostLogisticsMatrixProps> = ({
                               {recommendedLodging ? recommendedLodging.wifiSpeed : 'Estable'}
                             </span>
                             <span className="text-[10px] text-stone-500">
-                              {recommendedLodging?.hasStarlink ? '⚡ Starlink verificado' : 'Apto mañanas'}
+                              {recommendedLodging?.hasStarlink ? 'Starlink verificado' : 'Apto mañanas'}
                             </span>
                           </div>
                         </div>

@@ -280,7 +280,7 @@ export const ROUTES_DATA: RouteOption[] = [
       motoScore: 96,
       carScore: 90,
       recommendedMode: 'moto',
-      verdictSummary: '🏆 La ruta reina para moto. El 95% del trayecto transcurre por la Autopista 132D México-Tuxpan: asfalto con agarre impecable, peraltes de ensueño, túneles iluminados y el monumental Puente San Marcos. El acceso a Xicotepec es rápido y seguro.',
+      verdictSummary: 'Ruta óptima para motocicleta. El 95% del trayecto transcurre por la Autopista 132D México-Tuxpan: asfalto con agarre impecable, peraltes de alta velocidad, túneles iluminados y el monumental Puente San Marcos. El acceso a Xicotepec es rápido y seguro.',
       asphaltCondition: {
         score: 5,
         description: 'Pavimento nuevo de cuota de primer nivel. Señalización reflectiva y cero baches.',
@@ -490,7 +490,7 @@ export const ROUTES_DATA: RouteOption[] = [
       motoScore: 85,
       carScore: 86,
       recommendedMode: 'car',
-      verdictSummary: '☀️ La opción definitiva si quieren calor garantizado (28°C) y cero frío de montaña. Excelente tanto en coche como en moto. El descenso de Perote hacia Xalapa tiene curvas panorámicas de cuota excelentes.',
+      verdictSummary: 'La opción predilecta para clima cálido garantizado (28°C) y ausencia de frío de montaña. Excelente tanto en coche como en moto. El descenso de Perote hacia Xalapa tiene curvas panorámicas de cuota con excelente visibilidad.',
       asphaltCondition: {
         score: 4,
         description: 'Autopistas 140D de cuota muy buenas. El tramo final Coatepec a Jalcomulco es estatal con algunas curvas estrechas pero pavimentado.',
@@ -674,7 +674,7 @@ export const ROUTES_DATA: RouteOption[] = [
       motoScore: 72,
       carScore: 91,
       recommendedMode: 'car',
-      verdictSummary: '🚙 Mejor en coche o camioneta. Aunque el asfalto hasta San Joaquín es divertido, el descenso a la Misión de Bucareli tiene 14 km de terracería pedregosa con pendientes pronunciadas. En camioneta o SUV es una gozada; en moto de calle puede ser castigador.',
+      verdictSummary: 'Recomendado en camioneta o SUV. Aunque el asfalto hasta San Joaquín es fluido, el descenso a la Misión de Bucareli tiene 14 km de terracería pedregosa con pendientes pronunciadas. En camioneta es una travesía panorámica; en moto de calle puede ser castigador.',
       asphaltCondition: {
         score: 3,
         description: 'Autopista 57 y carretera 120 en buen estado. Bajada a Bucareli con terracería pedregosa.',
@@ -858,7 +858,7 @@ export const ROUTES_DATA: RouteOption[] = [
       motoScore: 60,
       carScore: 98,
       recommendedMode: 'car',
-      verdictSummary: '⛔ Indispensable Coche / Camioneta. Los 18 km de descenso a Manantiales Kinjua en la Barranca de Tolantongo son de terracería escarpada con piedras sueltas, grava profunda y cero cobertura celular. En camioneta es una ruta memorable y segura; en moto de calle es riesgosa.',
+      verdictSummary: 'Indispensable Coche o Camioneta. Los 18 km de descenso a Manantiales Kinjua en la Barranca de Tolantongo son de terracería escarpada con piedras sueltas, grava profunda y cero cobertura celular. En camioneta es una ruta memorable y segura; en moto de calle es riesgosa.',
       asphaltCondition: {
         score: 2,
         description: 'Autopistas a Pachuca impecables. El tramo a Kinjua es brecha de terracería severa de 18 km.',

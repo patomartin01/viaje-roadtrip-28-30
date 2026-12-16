@@ -1,5 +1,5 @@
 import React from 'react';
-import { Compass, Car, Bike, MapPin, Layers, Share2, Check } from 'lucide-react';
+import { Compass, Car, Bike, MapPin, Layers, Share2, Check, ArrowRightLeft } from 'lucide-react';
 import type { TransportMode, OriginPoint } from '../types/trip';
 
 interface HeaderProps {
@@ -20,119 +20,116 @@ export const Header: React.FC<HeaderProps> = ({
   onShare,
 }) => {
   return (
-    <header className="sticky top-0 z-40 bg-[#fbfbfa]/95 backdrop-blur-md border-b border-stone-200/80 transition-all">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-3">
-        {/* Brand / Title */}
-        <div className="flex items-center space-x-3.5">
-          <div className="w-9 h-9 rounded-xl bg-stone-900 text-stone-50 flex items-center justify-center shadow-xs font-black tracking-tighter text-sm">
+    <header className="sticky top-0 z-40 bg-[#fcfbf9]/90 backdrop-blur-xl border-b border-stone-200/70 transition-all">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+        {/* Brand */}
+        <div className="flex items-center space-x-3">
+          <div className="w-8 h-8 rounded-lg bg-stone-950 text-white flex items-center justify-center font-mono font-bold text-xs tracking-tight shadow-xs">
             28
           </div>
           <div>
             <div className="flex items-center space-x-2">
-              <span className="font-extrabold text-base tracking-tight text-stone-950 uppercase font-sans">
+              <span className="font-extrabold text-sm tracking-tight text-stone-950 uppercase font-sans">
                 Travesía
               </span>
-              <span className="text-[11px] px-2 py-0.5 rounded-md bg-stone-100 text-stone-700 font-semibold border border-stone-200">
-                28 · 30 Dic/Ene
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-stone-100 text-stone-700 font-mono font-semibold border border-stone-200/80">
+                28·30 DIC
               </span>
             </div>
-            <p className="text-[11px] text-stone-500 font-medium hidden sm:block">
-              Expedición de Fin de Año · Patricio, Mich & Diego
+            <p className="text-[10px] text-stone-500 font-medium hidden sm:block">
+              Patricio, Mich & Diego
             </p>
           </div>
         </div>
 
-        {/* Center: Origin & Transport Switches */}
+        {/* Center: Origin & Transport Controls */}
         <div className="flex items-center space-x-2">
-          {/* Origin Selector */}
-          <div className="flex items-center bg-stone-100 p-1 rounded-xl border border-stone-200/70 text-xs font-semibold text-stone-600">
+          {/* Origin Segmented Switcher */}
+          <div className="flex items-center bg-stone-100/80 p-0.5 rounded-lg border border-stone-200/80 text-[11px] font-semibold text-stone-600">
             <button
               onClick={() => setOrigin('interlomas')}
-              className={`flex items-center space-x-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+              className={`flex items-center space-x-1.5 px-2.5 py-1.5 rounded-md transition-all cursor-pointer ${
                 origin === 'interlomas'
                   ? 'bg-white text-stone-950 shadow-2xs font-bold'
                   : 'hover:text-stone-900 text-stone-500'
               }`}
-              title="Salida desde Interlomas, Huixquilucan / CDMX"
             >
-              <MapPin className="w-3.5 h-3.5 text-stone-700" />
-              <span className="hidden xs:inline">Desde</span>
+              <MapPin className="w-3 h-3 text-stone-600" />
               <span>Interlomas</span>
             </button>
 
             <button
               onClick={() => setOrigin('cocoyoc')}
-              className={`flex items-center space-x-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+              className={`flex items-center space-x-1.5 px-2.5 py-1.5 rounded-md transition-all cursor-pointer ${
                 origin === 'cocoyoc'
                   ? 'bg-white text-stone-950 shadow-2xs font-bold'
                   : 'hover:text-stone-900 text-stone-500'
               }`}
-              title="Salida desde Hacienda Cocoyoc, Morelos"
             >
-              <MapPin className="w-3.5 h-3.5 text-stone-700" />
-              <span className="hidden xs:inline">Desde</span>
+              <MapPin className="w-3 h-3 text-stone-600" />
               <span>Cocoyoc</span>
             </button>
 
             <button
               onClick={() => setOrigin('dual')}
-              className={`flex items-center space-x-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+              className={`flex items-center space-x-1 px-2.5 py-1.5 rounded-md transition-all cursor-pointer ${
                 origin === 'dual'
                   ? 'bg-white text-stone-950 shadow-2xs font-bold'
                   : 'hover:text-stone-900 text-stone-500'
               }`}
-              title="Salida Bipunto con punto de encuentro"
+              title="Punto medio de convergencia"
             >
-              <span className="text-xs">⇄</span>
-              <span>Bipunto</span>
+              <ArrowRightLeft className="w-3 h-3 text-stone-600" />
+              <span className="hidden xs:inline">Bipunto</span>
             </button>
           </div>
 
-          {/* Transport Mode Switch (Car vs Moto) */}
-          <div className="flex items-center bg-stone-100 p-1 rounded-xl border border-stone-200/70 text-xs font-semibold text-stone-600">
+          {/* Transport Mode Switcher */}
+          <div className="flex items-center bg-stone-100/80 p-0.5 rounded-lg border border-stone-200/80 text-[11px] font-semibold text-stone-600">
             <button
               onClick={() => setTransportMode('car')}
-              className={`flex items-center space-x-1 px-2.5 py-1.5 rounded-lg transition-all cursor-pointer ${
+              className={`flex items-center space-x-1 px-2.5 py-1.5 rounded-md transition-all cursor-pointer ${
                 transportMode === 'car'
                   ? 'bg-white text-stone-950 shadow-2xs font-bold'
                   : 'text-stone-400 hover:text-stone-700'
               }`}
-              title="Coche / Camioneta"
+              title="Coche o camioneta"
             >
-              <Car className="w-3.5 h-3.5 text-stone-800" />
+              <Car className="w-3 h-3 text-stone-700" />
               <span className="hidden md:inline">Coche</span>
             </button>
+
             <button
               onClick={() => setTransportMode('moto')}
-              className={`flex items-center space-x-1 px-2.5 py-1.5 rounded-lg transition-all cursor-pointer ${
+              className={`flex items-center space-x-1 px-2.5 py-1.5 rounded-md transition-all cursor-pointer ${
                 transportMode === 'moto'
                   ? 'bg-white text-stone-950 shadow-2xs font-bold'
                   : 'text-stone-400 hover:text-stone-700'
               }`}
-              title="Motocicleta (50% descuento en casetas)"
+              title="Motocicleta (50% en casetas)"
             >
-              <Bike className="w-3.5 h-3.5 text-stone-800" />
+              <Bike className="w-3 h-3 text-stone-700" />
               <span className="hidden md:inline">Moto</span>
             </button>
           </div>
         </div>
 
-        {/* Right Actions */}
+        {/* Right Action Tools */}
         <div className="flex items-center space-x-2">
           <button
             onClick={onOpenMatrix}
-            className="hidden sm:inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-semibold shadow-xs transition-all cursor-pointer"
+            className="hidden sm:inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-stone-950 hover:bg-stone-800 text-white text-xs font-semibold shadow-2xs transition-all cursor-pointer"
           >
-            <Layers className="w-3.5 h-3.5 text-stone-300" />
-            <span>Matriz de Costos</span>
+            <Layers className="w-3 h-3 text-stone-300" />
+            <span>Matriz</span>
           </button>
 
           <button
             onClick={onShare}
-            className="p-2 rounded-xl bg-white hover:bg-stone-50 border border-stone-200 text-stone-700 transition-all cursor-pointer shadow-2xs"
-            title="Compartir"
+            className="p-1.5 rounded-lg bg-white hover:bg-stone-50 border border-stone-200 text-stone-700 transition-all cursor-pointer shadow-2xs"
+            title="Compartir enlace"
           >
-            <Share2 className="w-4 h-4" />
+            <Share2 className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>
