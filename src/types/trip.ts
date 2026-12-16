@@ -172,3 +172,11 @@ export interface RouteOption {
     general: string[];
   };
 }
+
+export type Participant = 'Patricio' | 'Mich' | 'Diego';
+
+export interface TeamVotes {
+  Patricio: string;
+  Mich: string;
+  Diego: string;
+}

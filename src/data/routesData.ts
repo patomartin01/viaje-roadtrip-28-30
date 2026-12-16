@@ -127,7 +127,7 @@ export const ROUTES_DATA: RouteOption[] = [
           gallery: [
             'https://commons.wikimedia.org/wiki/Special:FilePath/Cascada_coraz%C3%B3n_del_bosque,_Cuetzalan,_Puebla.jpg?width=1000',
             'https://commons.wikimedia.org/wiki/Special:FilePath/Cuetzalan_y_sus_profundidades.jpg?width=1000',
-            'https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=1000&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Cuetzalan_Puebla_with_moon.jpg?width=1000'
           ],
           duration: '3h 30m',
           costEstimate: 180,
@@ -142,9 +142,9 @@ export const ROUTES_DATA: RouteOption[] = [
           title: 'Pozas de Las Hamacas y Cañón del Río',
           category: 'Aguas Termales',
           description: 'Serie de pozas naturales escalonadas de agua verde esmeralda rodeadas de roca caliza y vegetación de selva de niebla.',
-          image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80',
+          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Cuetzalan%2C_Puebla.jpg?width=1000',
           gallery: [
-            'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80',
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Cuetzalan%2C_Puebla.jpg?width=1000',
             'https://commons.wikimedia.org/wiki/Special:FilePath/Cuetzalan_y_sus_profundidades.jpg?width=1000'
           ],
           duration: '3h 00m',
@@ -204,7 +204,7 @@ export const ROUTES_DATA: RouteOption[] = [
           image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Casa_antigua_en_Cuetzalan,_Puebla.jpg?width=1000',
           gallery: [
             'https://commons.wikimedia.org/wiki/Special:FilePath/Casa_antigua_en_Cuetzalan,_Puebla.jpg?width=1000',
-            'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Nighttime_Scene_-_Cuetzalan_del_Progreso_-_Puebla_-_Mexico_-_December_2024.jpg?width=1000'
           ],
           wifiSpeed: '120 Mbps (Fibra óptica Telmex)',
           hasStarlink: true,
@@ -224,7 +224,7 @@ export const ROUTES_DATA: RouteOption[] = [
           image: 'https://commons.wikimedia.org/wiki/Special:FilePath/CafeteriaTosepanCuetzalan20221230_ohs01.jpg?width=1000',
           gallery: [
             'https://commons.wikimedia.org/wiki/Special:FilePath/CafeteriaTosepanCuetzalan20221230_ohs01.jpg?width=1000',
-            'https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1000&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Sierra_Norte_de_Puebla_Tecoltemi.png?width=1000'
           ],
           wifiSpeed: '80 Mbps (Starlink Satelital)',
           hasStarlink: true,
@@ -241,9 +241,9 @@ export const ROUTES_DATA: RouteOption[] = [
           type: 'Hotel Boutique',
           pricePerNightTotal: 1100,
           pricePerPersonTotal: 733,
-          image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80',
+          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ciudad_de_Cuetzalan_-_Centro.jpg?width=1000',
           gallery: [
-            'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80',
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Ciudad_de_Cuetzalan_-_Centro.jpg?width=1000',
             'https://commons.wikimedia.org/wiki/Special:FilePath/Casa_antigua_en_Cuetzalan,_Puebla.jpg?width=1000'
           ],
           wifiSpeed: '60 Mbps',
@@ -261,9 +261,9 @@ export const ROUTES_DATA: RouteOption[] = [
           type: 'Glamping',
           pricePerNightTotal: 950,
           pricePerPersonTotal: 633,
-          image: 'https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=1000&q=80',
+          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Caba%C3%B1as_del_%C3%A1rbol%2C_Acaxochitl%C3%A1n%2C_Hidalgo.jpg?width=1000',
           gallery: [
-            'https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=1000&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Caba%C3%B1as_del_%C3%A1rbol%2C_Acaxochitl%C3%A1n%2C_Hidalgo.jpg?width=1000'
           ],
           wifiSpeed: '50 Mbps (Starlink)',
           hasStarlink: true,
@@ -280,9 +280,9 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Tlayoyos de Alberjón con Pipián y Queso Añejo',
           spot: 'Restaurante La Peña Real (Zócalo)',
           description: 'Masa de maíz azul rellena de alberjón sazonado con hoja de aguacate, fritos ligeramente en comal y bañados en pipián verde de pepita.',
-          image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80',
+          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mercado_de_Xochimilco_-_Tlacoyos.jpg?width=800',
           gallery: [
-            'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Mercado_de_Xochimilco_-_Tlacoyos.jpg?width=800'
           ],
           avgPriceMXN: 65,
           specialties: ['Tlayoyos de alberjón', 'Pipián verde de pepita', 'Queso fresco de rancho']
@@ -314,9 +314,9 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Cecina Ahumada con Enchiladas Verdes y Frijoles Criollos',
           spot: 'Restaurante El Patio Serrano',
           description: 'Carne de res tasajeada y ahumada con leña de encino, servida con enchiladas dobladitas en salsa de tomatillo y frijoles negros de olla.',
-          image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
+          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Enchiladas_verdes_caseras.jpg?width=800',
           gallery: [
-            'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Enchiladas_verdes_caseras.jpg?width=800'
           ],
           avgPriceMXN: 165,
           specialties: ['Cecina tasajeada ahumada', 'Enchiladas en salsa de tomatillo', 'Frijoles negros de olla']
@@ -533,9 +533,9 @@ export const ROUTES_DATA: RouteOption[] = [
           type: 'Hotel Boutique',
           pricePerNightTotal: 1150,
           pricePerPersonTotal: 766,
-          image: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=80',
+          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Vista_de_Xicotepec_de_Ju%C3%A1rez.jpg?width=1000',
           gallery: [
-            'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Vista_de_Xicotepec_de_Ju%C3%A1rez.jpg?width=1000'
           ],
           wifiSpeed: '100 Mbps (Fibra óptica simétrica)',
           hasStarlink: true,
@@ -552,9 +552,9 @@ export const ROUTES_DATA: RouteOption[] = [
           type: 'Cabaña Alpina',
           pricePerNightTotal: 1300,
           pricePerPersonTotal: 866,
-          image: 'https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1000&q=80',
+          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Caba%C3%B1as_los_Jilgueros.JPG?width=1000',
           gallery: [
-            'https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1000&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Caba%C3%B1as_los_Jilgueros.JPG?width=1000'
           ],
           wifiSpeed: '150 Mbps (Starlink Satelital)',
           hasStarlink: true,
@@ -571,9 +571,9 @@ export const ROUTES_DATA: RouteOption[] = [
           type: 'Hotel Boutique',
           pricePerNightTotal: 900,
           pricePerPersonTotal: 600,
-          image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80',
+          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/20260209_161105_Centro_del_pueblo_m%C3%A1gico_de_Xicotepec_de_Ju%C3%A1rez._Puebla_M%C3%A9xico.jpg?width=1000',
           gallery: [
-            'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/20260209_161105_Centro_del_pueblo_m%C3%A1gico_de_Xicotepec_de_Ju%C3%A1rez._Puebla_M%C3%A9xico.jpg?width=1000'
           ],
           wifiSpeed: '80 Mbps',
           hasStarlink: false,
@@ -590,9 +590,9 @@ export const ROUTES_DATA: RouteOption[] = [
           type: 'Glamping',
           pricePerNightTotal: 1100,
           pricePerPersonTotal: 733,
-          image: 'https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=1000&q=80',
+          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/NecaxaDam03.JPG?width=1000',
           gallery: [
-            'https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=1000&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/NecaxaDam03.JPG?width=1000'
           ],
           wifiSpeed: '70 Mbps (Starlink)',
           hasStarlink: true,
@@ -609,9 +609,9 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Acamayas de Río al Mojo de Ajo y Chile Guajillo',
           spot: 'Restaurante Las Acamayas de Necaxa',
           description: 'Langostinos de agua dulce frescos del río Necaxa cocinados a fuego lento con mantequilla de rancho, ajo dorado y tiras de chile guajillo.',
-          image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80',
+          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Camarones_de_rio.jpg?width=800',
           gallery: [
-            'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Camarones_de_rio.jpg?width=800'
           ],
           avgPriceMXN: 190,
           specialties: ['Acamayas de río al mojo de ajo', 'Arroz a la jardinera', 'Tortillas hechas a mano']
@@ -620,9 +620,9 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Molotes Serranos con Salsa Verde Martajada',
           spot: 'Antojitos Tradicionales El Kiosko',
           description: 'Empanaditas alargadas de masa de maíz frita rellenas de tinga de res con papa, coronadas con crema fresca, queso canasto y salsa verde cocida.',
-          image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80',
+          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Casa_Oaxaca_Sopes.jpg?width=800',
           gallery: [
-            'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Casa_Oaxaca_Sopes.jpg?width=800'
           ],
           avgPriceMXN: 60,
           specialties: ['Molotes de tinga de res', 'Salsa martajada de molcajete', 'Agua fresca de maracuyá']
@@ -631,9 +631,9 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Espresso Doble de Grano Typica & Galletas de Piloncillo',
           spot: 'Café Bunte de Especialidad',
           description: 'Café de micro-lote tostado artesanalmente en tostador de tambor con notas a chocolate amargo y frutos rojos, servido con galletas de piloncillo de trapiche.',
-          image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80',
+          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Caf%C3%A9_de_olla_en_un_negocio_poblano.jpg?width=800',
           gallery: [
-            'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Caf%C3%A9_de_olla_en_un_negocio_poblano.jpg?width=800'
           ],
           avgPriceMXN: 50,
           specialties: ['Espresso de micro-lote', 'Galletas de piloncillo de trapiche', 'Cold brew macerado 16 horas']
@@ -642,9 +642,9 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Chicarrón en Salsa de Chilmextle con Tortillas Bajadas del Comal',
           spot: 'Fonda Mi Tierra Serrana',
           description: 'Guiso tradicional de chicharrón prensado de cerdo en salsa espesa de chiles secos con epazote, frijoles negros y aguacate criollo.',
-          image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
+          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Gorditas_de_chicharr%C3%B3n.jpg?width=800',
           gallery: [
-            'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Gorditas_de_chicharr%C3%B3n.jpg?width=800'
           ],
           avgPriceMXN: 130,
           specialties: ['Chicharrón en salsa chilmextle', 'Frijol negro con epazote', 'Aguacate criollo']
@@ -858,9 +858,9 @@ export const ROUTES_DATA: RouteOption[] = [
           type: 'Hotel Boutique',
           pricePerNightTotal: 1350,
           pricePerPersonTotal: 900,
-          image: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=80',
+          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/View_over_Jalcomulco%2C_Veracruz.jpg?width=1000',
           gallery: [
-            'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/View_over_Jalcomulco%2C_Veracruz.jpg?width=1000'
           ],
           wifiSpeed: '120 Mbps (Starlink Satelital)',
           hasStarlink: true,
@@ -877,9 +877,9 @@ export const ROUTES_DATA: RouteOption[] = [
           type: 'Glamping',
           pricePerNightTotal: 1050,
           pricePerPersonTotal: 700,
-          image: 'https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1000&q=80',
+          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Abajo_del_puente_de_Jalcomulco.jpg?width=1000',
           gallery: [
-            'https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1000&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Abajo_del_puente_de_Jalcomulco.jpg?width=1000'
           ],
           wifiSpeed: '80 Mbps',
           hasStarlink: true,
@@ -896,9 +896,9 @@ export const ROUTES_DATA: RouteOption[] = [
           type: 'Hotel Boutique',
           pricePerNightTotal: 850,
           pricePerPersonTotal: 566,
-          image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80',
+          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Igles%C3%ADa_en_Jalcomulco%2C_Veracruz.jpg?width=1000',
           gallery: [
-            'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Igles%C3%ADa_en_Jalcomulco%2C_Veracruz.jpg?width=1000'
           ],
           wifiSpeed: '50 Mbps',
           hasStarlink: false,
@@ -915,9 +915,9 @@ export const ROUTES_DATA: RouteOption[] = [
           type: 'Glamping',
           pricePerNightTotal: 950,
           pricePerPersonTotal: 633,
-          image: 'https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=1000&q=80',
+          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Santo_fin_de_semana_en_Jalcomulco_Veracruz_(3486459337).jpg?width=1000',
           gallery: [
-            'https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=1000&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Santo_fin_de_semana_en_Jalcomulco_Veracruz_(3486459337).jpg?width=1000'
           ],
           wifiSpeed: '70 Mbps (Starlink)',
           hasStarlink: true,
@@ -934,9 +934,9 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Acamayas Enchipotladas al Estilo Río Pescados',
           spot: 'Restaurante Tío Yeyo a la Orilla del Río',
           description: 'Platillo estrella de Jalcomulco: langostinos de río bañados en salsa espesa de chipotle dulce, ajo tierno y epazote silvestre.',
-          image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80',
+          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Macrobrachium_carcinus.jpg?width=800',
           gallery: [
-            'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Macrobrachium_carcinus.jpg?width=800'
           ],
           avgPriceMXN: 210,
           specialties: ['Acamayas en salsa de chipotle dulce', 'Arroz blanco con plátano macho frito', 'Tortillas al comal']
@@ -945,9 +945,9 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Mojarra Frita al Ajo con Plátanos Machos y Ensalada',
           spot: 'Palapa Familiar La Ceiba',
           description: 'Pescado fresco frito al punto crujiente bañado en ajos confitados, servido con plátanos machos fritos y arroz costeño.',
-          image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
+          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pescado_frito.JPG?width=800',
           gallery: [
-            'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Pescado_frito.JPG?width=800'
           ],
           avgPriceMXN: 150,
           specialties: ['Mojarra frita al mojo de ajo', 'Plátano macho con crema', 'Frijol negro refrito']
@@ -956,9 +956,9 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Nieve Artesanal de Coco y Maracuyá de la Huasteca',
           spot: 'Nevería Artesanal Los Portales',
           description: 'Nieve de garrafa elaborada al momento con pulpa natural de maracuyá y coco tostado de la costa veracruzana.',
-          image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80',
+          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pl%C3%A1tano_macho_frito.jpg?width=800',
           gallery: [
-            'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Pl%C3%A1tano_macho_frito.jpg?width=800'
           ],
           avgPriceMXN: 40,
           specialties: ['Nieve de garrafa de maracuyá', 'Nieve de coco con ralladura', 'Torito de cacahuate']
@@ -967,9 +967,9 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Picaditas Jarochas con Salsa de Chiltpaya y Queso Fresco',
           spot: 'Antojitos Doña Mary',
           description: 'Tortillas gruesas con orilla pellizcada a mano sobre comal de barro, manteca ligera de cerdo, salsa verde de chile chiltpaya y cebolla picada.',
-          image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80',
+          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Casa_Oaxaca_Sopes.jpg?width=800',
           gallery: [
-            'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Casa_Oaxaca_Sopes.jpg?width=800'
           ],
           avgPriceMXN: 55,
           specialties: ['Picaditas con salsa de chile chiltpaya', 'Empanadas de minilla de pescado', 'Café lechero']
@@ -1187,9 +1187,9 @@ export const ROUTES_DATA: RouteOption[] = [
           type: 'Cabaña Alpina',
           pricePerNightTotal: 1200,
           pricePerPersonTotal: 800,
-          image: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=80',
+          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Vista_de_Pinal_de_Amoles%2C_Quer%C3%A9taro.jpg?width=1000',
           gallery: [
-            'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Vista_de_Pinal_de_Amoles%2C_Quer%C3%A9taro.jpg?width=1000'
           ],
           wifiSpeed: '100 Mbps (Starlink Satelital)',
           hasStarlink: true,
@@ -1206,9 +1206,9 @@ export const ROUTES_DATA: RouteOption[] = [
           type: 'Glamping',
           pricePerNightTotal: 1100,
           pricePerPersonTotal: 733,
-          image: 'https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1000&q=80',
+          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sierra_Gorda_de_Quer%C3%A9taro.jpg?width=1000',
           gallery: [
-            'https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1000&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Sierra_Gorda_de_Quer%C3%A9taro.jpg?width=1000'
           ],
           wifiSpeed: '150 Mbps (Starlink V2 Satelital)',
           hasStarlink: true,
@@ -1225,9 +1225,9 @@ export const ROUTES_DATA: RouteOption[] = [
           type: 'Hotel Boutique',
           pricePerNightTotal: 900,
           pricePerPersonTotal: 600,
-          image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80',
+          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Calles_de_Pinal_de_Amoles%2C_Quer%C3%A9taro.jpg?width=1000',
           gallery: [
-            'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Calles_de_Pinal_de_Amoles%2C_Quer%C3%A9taro.jpg?width=1000'
           ],
           wifiSpeed: '50 Mbps',
           hasStarlink: false,
@@ -1244,9 +1244,9 @@ export const ROUTES_DATA: RouteOption[] = [
           type: 'Glamping',
           pricePerNightTotal: 1000,
           pricePerPersonTotal: 666,
-          image: 'https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=1000&q=80',
+          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Atardecer_en_la_Sierra_Gorda_de_Quer%C3%A9taro%2C_MX.jpg?width=1000',
           gallery: [
-            'https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=1000&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Atardecer_en_la_Sierra_Gorda_de_Quer%C3%A9taro%2C_MX.jpg?width=1000'
           ],
           wifiSpeed: '60 Mbps (Starlink)',
           hasStarlink: true,
@@ -1263,9 +1263,9 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Cecina Serrana con Enchiladas Queretanas y Queso de Aro',
           spot: 'Restaurante La Casona Huasteca',
           description: 'Cecina deshidratada al sol y asada a las brasas, acompañada de enchiladas en salsa roja de chile guajillo espolvoreadas con queso fresco serrano.',
-          image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
+          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Enchiladas_verdes_con_pollo.jpg?width=800',
           gallery: [
-            'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Enchiladas_verdes_con_pollo.jpg?width=800'
           ],
           avgPriceMXN: 170,
           specialties: ['Cecina serrana asada a las brasas', 'Enchiladas queretanas al guajillo', 'Frijoles refritos con manteca']
@@ -1274,9 +1274,9 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Gorditas de Maíz Quebrado con Chicharrón y Migajas',
           spot: 'Gorditas Tradicionales Doña Chela',
           description: 'Masa de maíz criollo quebrado cocida al comal de barro rellena de migajas de carnitas crujientes, queso ranchero y nopales salteados.',
-          image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80',
+          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Gorditas_de_chicharr%C3%B3n.jpg?width=800',
           gallery: [
-            'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Gorditas_de_chicharr%C3%B3n.jpg?width=800'
           ],
           avgPriceMXN: 50,
           specialties: ['Gorditas de migajas de carnitas', 'Queso enchilado serrano', 'Salsa martajada en molcajete']
@@ -1285,9 +1285,9 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Licor Artesanal de Manzana Criolla de San Joaquín & Nieve',
           spot: 'Cava Tradicional El Manzanar',
           description: 'Destilado tradicional de manzana perón cultivada en los huertos de altura de San Joaquín, con sabor suave y aromático.',
-          image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80',
+          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Calles_de_Pinal_de_Amoles%2C_Quer%C3%A9taro.jpg?width=1000',
           gallery: [
-            'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Calles_de_Pinal_de_Amoles%2C_Quer%C3%A9taro.jpg?width=1000'
           ],
           avgPriceMXN: 45,
           specialties: ['Licor de manzana criolla', 'Ate de membrillo con queso', 'Nieve de garrafa de manzana']
@@ -1296,9 +1296,9 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Trucha al Horno con Hierbas Silvestres del Río Extoraz',
           spot: 'Comedor Campestre Bucareli',
           description: 'Trucha fresca criada en agua de manantial, cocinada con mantequilla, romero de monte y ajo confitado en cazuela de barro.',
-          image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80',
+          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sierra_Gorda_de_Quer%C3%A9taro.jpg?width=1000',
           gallery: [
-            'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Sierra_Gorda_de_Quer%C3%A9taro.jpg?width=1000'
           ],
           avgPriceMXN: 160,
           specialties: ['Trucha a las hierbas de monte', 'Arroz blanco campestre', 'Ensalada de aguacate']
@@ -1439,10 +1439,10 @@ export const ROUTES_DATA: RouteOption[] = [
           title: 'Manantiales Termales Kinjua (Pozas Turquesa)',
           category: 'Aguas Termales',
           description: 'Pozas naturales de agua termal azul turquesa a 32°C que brotan de la roca caliza en el fondo de una garganta semidesértica virgen.',
-          image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80',
+          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Tolantongo%2C_Hidalgo%2C_Mexico.jpg?width=1000',
           gallery: [
-            'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80',
-            'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Tolantongo%2C_Hidalgo%2C_Mexico.jpg?width=1000',
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Cascada_Grutas_de_Tolantongo%2C_Hidalgo.jpg?width=1000'
           ],
           duration: '4h 00m',
           costEstimate: 150,
@@ -1517,7 +1517,7 @@ export const ROUTES_DATA: RouteOption[] = [
           image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Calle_Principal_Mineral_del_Chico.JPG?width=1000',
           gallery: [
             'https://commons.wikimedia.org/wiki/Special:FilePath/Calle_Principal_Mineral_del_Chico.JPG?width=1000',
-            'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/El_Bosque_de_las_Truchas%2C_Huasca_de_Ocampo%2C_Hidalgo%2C_M%C3%A9xico_(4).jpg?width=1000'
           ],
           wifiSpeed: '40 Mbps (Fibra óptica en centro / Starlink en cabañas)',
           hasStarlink: true,
@@ -1534,9 +1534,9 @@ export const ROUTES_DATA: RouteOption[] = [
           type: 'Cabaña Alpina',
           pricePerNightTotal: 1350,
           pricePerPersonTotal: 900,
-          image: 'https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1000&q=80',
+          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/El_Bosque_de_las_Truchas%2C_Huasca_de_Ocampo%2C_Hidalgo%2C_M%C3%A9xico_(8).jpg?width=1000',
           gallery: [
-            'https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1000&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/El_Bosque_de_las_Truchas%2C_Huasca_de_Ocampo%2C_Hidalgo%2C_M%C3%A9xico_(8).jpg?width=1000'
           ],
           wifiSpeed: '160 Mbps (Starlink V2 Satelital)',
           hasStarlink: true,
@@ -1553,9 +1553,9 @@ export const ROUTES_DATA: RouteOption[] = [
           type: 'Hotel Boutique',
           pricePerNightTotal: 1200,
           pricePerPersonTotal: 800,
-          image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80',
+          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Calle_Principal_Mineral_del_Chico.JPG?width=1000',
           gallery: [
-            'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Calle_Principal_Mineral_del_Chico.JPG?width=1000'
           ],
           wifiSpeed: '50 Mbps Fibra Óptica',
           hasStarlink: false,
@@ -1572,9 +1572,9 @@ export const ROUTES_DATA: RouteOption[] = [
           type: 'Glamping',
           pricePerNightTotal: 1250,
           pricePerPersonTotal: 833,
-          image: 'https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=1000&q=80',
+          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Parque_nacional_El_Chico_(Mineral_del_chico_valley).jpg?width=1000',
           gallery: [
-            'https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=1000&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Parque_nacional_El_Chico_(Mineral_del_chico_valley).jpg?width=1000'
           ],
           wifiSpeed: '100 Mbps (Starlink Satelital)',
           hasStarlink: true,
@@ -1591,9 +1591,9 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Pastes Mineros Tradicionales de Papa con Carne y Frijol',
           spot: 'Pastes El Billar (Real del Monte / Mineral del Chico)',
           description: 'Empanadas de herencia córnico-inglesa con orilla trenzada gruesa, horneadas al momento con papa criolla, cebolla picada y pimienta negra.',
-          image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80',
+          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Museo_de_Paste_en_Mineral_del_Monte%2C_M%C3%A9xico._01.jpg?width=800',
           gallery: [
-            'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Museo_de_Paste_en_Mineral_del_Monte%2C_M%C3%A9xico._01.jpg?width=800'
           ],
           avgPriceMXN: 50,
           specialties: ['Paste de papa con carne de res', 'Paste de frijol con chorizo', 'Paste dulce de manzana con canela']
@@ -1614,9 +1614,9 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Trucha Fresca Empapelada a las Hierbas de Oyamel',
           spot: 'Restaurante Campestre Diego Mateo',
           description: 'Trucha arcoíris pescada al momento en las aguas frías de Diego Mateo, cocinada en papel con epazote, mantequilla y chile serrano.',
-          image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
+          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pescado_frito.JPG?width=800',
           gallery: [
-            'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Pescado_frito.JPG?width=800'
           ],
           avgPriceMXN: 160,
           specialties: ['Trucha empapelada al epazote', 'Trucha al mojo de ajo', 'Sopa de hongos silvestres']
@@ -1625,9 +1625,9 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Café de Olla con Piloncillo & Pan de Pulque Caliente',
           spot: 'Cafetería La Fonda de la Montaña',
           description: 'Café infusionado en olla de barro con canela en raja y piloncillo negro, acompañado de pan artesanal fermentado con aguamiel de maguey.',
-          image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80',
+          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Caf%C3%A9_de_olla_en_un_negocio_poblano.jpg?width=800',
           gallery: [
-            'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80'
+            'https://commons.wikimedia.org/wiki/Special:FilePath/Caf%C3%A9_de_olla_en_un_negocio_poblano.jpg?width=800'
           ],
           avgPriceMXN: 60,
           specialties: ['Café de olla en barro con piloncillo', 'Pan de pulque de anís', 'Atole de zarzamora silvestre']

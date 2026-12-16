@@ -22,7 +22,7 @@ import {
   Sun,
   Sparkles,
 } from 'lucide-react';
-import type { RouteOption, OriginPoint, TransportMode } from '../types/trip';
+import type { RouteOption, OriginPoint, TransportMode, Participant } from '../types/trip';
 import { InteractivePhotoCard } from './InteractivePhotoCard';
 
 interface DestinationDetailViewProps {
@@ -36,6 +36,10 @@ interface DestinationDetailViewProps {
   onPrevRoute: () => void;
   currentIndex: number;
   totalRoutes: number;
+  voters?: Participant[];
+  activeParticipant?: Participant;
+  onCastVote?: (participant: Participant, routeId: string) => void;
+  isVotedByActive?: boolean;
 }
 
 export const DestinationDetailView: React.FC<DestinationDetailViewProps> = ({
@@ -49,6 +53,10 @@ export const DestinationDetailView: React.FC<DestinationDetailViewProps> = ({
   onPrevRoute,
   currentIndex,
   totalRoutes,
+  voters = [],
+  activeParticipant,
+  onCastVote,
+  isVotedByActive = false,
 }) => {
   const [activeTab, setActiveTab] = useState<'highlights' | 'lodging' | 'gastronomy' | 'budget' | 'motoCar'>('highlights');
 
@@ -234,6 +242,51 @@ export const DestinationDetailView: React.FC<DestinationDetailViewProps> = ({
               <span className="font-extrabold text-emerald-400 text-sm sm:text-base">${totalPerPerson.toLocaleString()} MXN</span>
               <span className="text-[10px] text-stone-400 block">Total grupo: ${groupTotal.toLocaleString()}</span>
             </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Team Consensus & Live Voting Action Banner */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+        <div className="bg-stone-900 text-white rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 border border-stone-800 shadow-xl">
+          <div className="flex items-center space-x-3 text-center sm:text-left">
+            <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-500/30">
+              <Check className="w-5 h-5 stroke-[2.5]" />
+            </div>
+            <div>
+              <div className="flex items-center space-x-2">
+                <span className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider">Veredicto del Equipo</span>
+                {voters && voters.length > 0 && (
+                  <span className="text-[11px] bg-stone-800 text-emerald-300 font-bold px-2 py-0.5 rounded-full border border-emerald-500/30">
+                    {voters.join(', ')} {voters.length === 1 ? 'votó' : 'votaron'} por esta ruta
+                  </span>
+                )}
+              </div>
+              <p className="text-xs text-stone-300 mt-0.5">
+                {isVotedByActive
+                  ? `Tienes tu voto registrado en esta ruta como ${activeParticipant}.`
+                  : activeParticipant
+                  ? `¿Prefieres esta ruta para los 3? Registra tu voto como ${activeParticipant}.`
+                  : 'Vota tu ruta favorita para consensuar el destino del grupo.'}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center space-x-2.5 shrink-0">
+            {onCastVote && activeParticipant && (
+              <button
+                type="button"
+                onClick={() => onCastVote(activeParticipant, route.id)}
+                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center space-x-1.5 ${
+                  isVotedByActive
+                    ? 'bg-emerald-500 text-stone-950 font-black shadow-md'
+                    : 'bg-stone-800 hover:bg-stone-700 text-white border border-stone-700 hover:border-emerald-500/50'
+                }`}
+              >
+                <Check className="w-4 h-4" />
+                <span>{isVotedByActive ? 'Votado por ti' : `Votar como ${activeParticipant}`}</span>
+              </button>
+            )}
           </div>
         </div>
       </div>

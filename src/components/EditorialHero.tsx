@@ -49,11 +49,11 @@ export const EditorialHero: React.FC<EditorialHeroProps> = ({
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-3 max-w-2xl">
             <div className="flex items-center space-x-2 text-[11px] font-mono font-bold text-stone-500 uppercase tracking-widest">
-              <span>Ruta de Fin de Año</span>
+              <span>Expedición 2026</span>
               <span>/</span>
-              <span className="text-stone-900">28 al 30 de Diciembre</span>
+              <span className="text-stone-900">28 al 30 de Enero</span>
               <span>/</span>
-              <span className="text-stone-900">3 Viajeros</span>
+              <span className="text-stone-900">Patricio · Mich · Diego</span>
             </div>
 
             <h1 className="text-3xl sm:text-5xl font-black text-stone-950 tracking-[-0.03em] leading-[1.08]">

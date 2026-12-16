@@ -52,7 +52,7 @@ export const Header: React.FC<HeaderProps> = ({
                   Travesía
                 </span>
                 <span className="text-[10px] px-1.5 py-0.5 rounded bg-stone-100 text-stone-700 font-mono font-semibold border border-stone-200/80">
-                  28·30 DIC
+                  28·30 ENE
                 </span>
               </div>
               <p className="text-[10px] text-stone-500 font-medium hidden md:block">
