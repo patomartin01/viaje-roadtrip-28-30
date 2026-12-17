@@ -23,6 +23,7 @@ export const InteractivePhotoCard: React.FC<InteractivePhotoCardProps> = ({
 }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
   const safeImages = images && images.length > 0 ? images : ['/placeholder.jpg'];
   const total = safeImages.length;
@@ -37,6 +38,24 @@ export const InteractivePhotoCard: React.FC<InteractivePhotoCardProps> = ({
     setCurrentIndex((prev) => (prev + 1) % total);
   };
 
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setTouchStartX(e.touches[0].clientX);
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX === null) return;
+    const touchEndX = e.changedTouches[0].clientX;
+    const diff = touchStartX - touchEndX;
+    if (Math.abs(diff) > 35) {
+      if (diff > 0) {
+        setCurrentIndex((prev) => (prev + 1) % total);
+      } else {
+        setCurrentIndex((prev) => (prev - 1 + total) % total);
+      }
+    }
+    setTouchStartX(null);
+  };
+
   const handleOpenLightbox = (e: React.MouseEvent) => {
     e.stopPropagation();
     setIsLightboxOpen(true);
@@ -46,8 +65,10 @@ export const InteractivePhotoCard: React.FC<InteractivePhotoCardProps> = ({
     <>
       <div
         onClick={handleOpenLightbox}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
         className={`relative w-full ${heightClass} overflow-hidden bg-stone-950 group select-none cursor-pointer`}
-        title="Haz clic para ver foto en alta resolución"
+        title="Toca para ver foto en pantalla completa o desliza para navegar"
       >
         {/* Active Photo */}
         <img
@@ -73,10 +94,10 @@ export const InteractivePhotoCard: React.FC<InteractivePhotoCardProps> = ({
             <button
               type="button"
               onClick={handleOpenLightbox}
-              className="p-1 rounded-full bg-stone-950/60 hover:bg-stone-950/90 text-white/80 hover:text-white backdrop-blur-md border border-white/10 transition-colors shadow-xs"
+              className="p-1.5 rounded-full bg-stone-950/70 hover:bg-stone-950 text-white/90 hover:text-white backdrop-blur-md border border-white/15 transition-transform active:scale-90 shadow-xs"
               title="Expandir fotografía"
             >
-              <Maximize2 className="w-3 h-3" />
+              <Maximize2 className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
@@ -88,7 +109,7 @@ export const InteractivePhotoCard: React.FC<InteractivePhotoCardProps> = ({
               type="button"
               onClick={handlePrev}
               aria-label="Foto anterior"
-              className="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-stone-950/80 hover:bg-stone-900 text-white backdrop-blur-md border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer shadow-md active:scale-90 z-20"
+              className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-7 sm:h-7 rounded-full bg-stone-950/80 active:bg-stone-900 text-white backdrop-blur-md border border-white/20 flex items-center justify-center opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity cursor-pointer shadow-md active:scale-90 z-20"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -97,7 +118,7 @@ export const InteractivePhotoCard: React.FC<InteractivePhotoCardProps> = ({
               type="button"
               onClick={handleNext}
               aria-label="Foto siguiente"
-              className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-stone-950/80 hover:bg-stone-900 text-white backdrop-blur-md border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer shadow-md active:scale-90 z-20"
+              className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-7 sm:h-7 rounded-full bg-stone-950/80 active:bg-stone-900 text-white backdrop-blur-md border border-white/20 flex items-center justify-center opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity cursor-pointer shadow-md active:scale-90 z-20"
             >
               <ChevronRight className="w-4 h-4" />
             </button>

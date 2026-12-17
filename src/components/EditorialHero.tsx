@@ -200,8 +200,8 @@ export const EditorialHero: React.FC<EditorialHeroProps> = ({
           </div>
         )}
 
-        {/* Filter Pills with crisp SVG Icons (Zero Emojis) */}
-        <div className="flex items-center space-x-2 overflow-x-auto pb-1 pt-1">
+        {/* Filter Pills with crisp SVG Icons (Zero Emojis, smooth horizontal swipe on mobile) */}
+        <div className="flex items-center space-x-2 overflow-x-auto no-scrollbar pb-1.5 pt-1 -mx-4 px-4 sm:mx-0 sm:px-0">
           {FILTERS.map((f) => {
             const Icon = f.icon;
             const isSelected = activeFilter === f.id;
@@ -209,13 +209,13 @@ export const EditorialHero: React.FC<EditorialHeroProps> = ({
               <button
                 key={f.id}
                 onClick={() => setActiveFilter(f.id)}
-                className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
+                className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-transform active:scale-95 cursor-pointer shrink-0 ${
                   isSelected
-                    ? 'bg-stone-950 text-white shadow-2xs font-semibold'
+                    ? 'bg-stone-950 text-white shadow-2xs font-bold'
                     : 'bg-white hover:bg-stone-100 text-stone-600 border border-stone-200/80'
                 }`}
               >
-                <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-white' : 'text-stone-400'}`} />
+                <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-emerald-400' : 'text-stone-400'}`} />
                 <span>{f.label}</span>
               </button>
             );

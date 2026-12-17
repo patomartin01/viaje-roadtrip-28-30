@@ -103,6 +103,20 @@ export const DestinationDetailView: React.FC<DestinationDetailViewProps> = ({
   const groupTotal = totalPerPerson * 3;
   const recommendedMode = route.motoVsCar.recommendedMode;
 
+  const handleShareWhatsApp = () => {
+    const text = `*PROPUESTA DE EXPEDICIÓN: ${route.destination.toUpperCase()}* (${route.state})
+Fechas: 28 al 30 de Enero 2026 (Patricio, Mich & Diego)
+• Traslado: ${logistics.drivingTime} (${logistics.distanceKm} km desde ${isCocoyoc ? 'Cocoyoc' : 'Interlomas'})
+• Presupuesto estimado: $${totalPerPerson.toLocaleString()} MXN por persona ($${groupTotal.toLocaleString()} total grupo)
+• Conectividad / Wi-Fi: ${route.workFriendlySummary.speedMbps} (${route.workFriendlySummary.hasStarlink ? 'Starlink disponible' : 'Apto para trabajo matutino'})
+• Ver expediente fotográfico y opciones: ${window.location.origin}/#${route.id}`;
+
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text);
+    }
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+  };
+
   return (
     <div className="min-h-screen bg-[#fbfbfa] text-stone-900 pb-20 animate-in fade-in duration-300">
       {/* Sub-Navigation Bar docked right below sticky header */}
@@ -665,8 +679,8 @@ export const DestinationDetailView: React.FC<DestinationDetailViewProps> = ({
         )}
       </div>
 
-      {/* Bottom Sticky Floating Nav */}
-      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-30">
+      {/* Desktop Floating Back Nav Button (Hidden on mobile) */}
+      <div className="hidden md:flex fixed bottom-6 left-1/2 -translate-x-1/2 z-30">
         <button
           onClick={onBack}
           className="flex items-center space-x-2 px-6 py-3 rounded-full bg-stone-950 hover:bg-stone-800 text-stone-50 text-xs sm:text-sm font-bold shadow-2xl border border-stone-800 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer group"
@@ -674,6 +688,57 @@ export const DestinationDetailView: React.FC<DestinationDetailViewProps> = ({
           <ArrowLeft className="w-4 h-4 text-stone-300 group-hover:-translate-x-0.5 transition-transform" />
           <span>Volver al Catálogo de Destinos</span>
         </button>
+      </div>
+
+      {/* Mobile-Exclusive Floating Action Dock (Apple Style with WhatsApp & Fast Next/Prev) */}
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#fcfbf9]/95 backdrop-blur-xl border-t border-stone-200/90 p-3 pb-safe shadow-[0_-8px_30px_rgba(0,0,0,0.12)] flex items-center justify-between gap-2.5">
+        {/* Cost & Time Summary */}
+        <div className="flex flex-col">
+          <span className="text-[10px] uppercase font-bold text-stone-500 tracking-wider">
+            Costo estimado / pers
+          </span>
+          <div className="flex items-baseline space-x-1">
+            <span className="text-base font-black text-stone-950 font-mono">
+              ${totalPerPerson.toLocaleString()}
+            </span>
+            <span className="text-[10px] text-stone-500 font-medium">MXN</span>
+          </div>
+          <span className="text-[10px] text-emerald-700 font-semibold flex items-center space-x-1 truncate max-w-[140px]">
+            <Clock className="w-2.5 h-2.5 shrink-0" />
+            <span>{logistics.drivingTime} ({isCocoyoc ? 'Cocoyoc' : 'Interlomas'})</span>
+          </span>
+        </div>
+
+        {/* Action Buttons: WhatsApp Share & Next/Prev */}
+        <div className="flex items-center space-x-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={handleShareWhatsApp}
+            className="px-3.5 py-2.5 rounded-xl bg-emerald-600 active:bg-emerald-700 text-white font-bold text-xs flex items-center space-x-1.5 shadow-md active:scale-95 transition-transform"
+          >
+            <Share2 className="w-3.5 h-3.5" />
+            <span>Enviar WhatsApp</span>
+          </button>
+
+          <div className="flex items-center bg-stone-100 p-0.5 rounded-xl border border-stone-200">
+            <button
+              onClick={onPrevRoute}
+              className="p-2 rounded-lg text-stone-700 active:bg-stone-200 transition-colors"
+              aria-label="Destino anterior"
+              title="Destino anterior"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              onClick={onNextRoute}
+              className="p-2 rounded-lg text-stone-700 active:bg-stone-200 transition-colors"
+              aria-label="Siguiente destino"
+              title="Siguiente destino"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   );

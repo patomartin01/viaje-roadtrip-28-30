@@ -77,8 +77,8 @@ export const CostLogisticsMatrix: React.FC<CostLogisticsMatrixProps> = ({
             </div>
           </div>
 
-          {/* Table Container */}
-          <div className="flex-1 overflow-x-auto p-4 sm:p-6">
+          {/* Table Container (Desktop view) */}
+          <div className="hidden md:block flex-1 overflow-x-auto p-4 sm:p-6">
             <table className="w-full border-collapse text-left text-xs">
               <thead>
                 <tr className="border-b border-stone-300 text-stone-500 uppercase tracking-wider text-[11px] font-bold">
@@ -223,6 +223,98 @@ export const CostLogisticsMatrix: React.FC<CostLogisticsMatrixProps> = ({
                 })}
               </tbody>
             </table>
+          </div>
+
+          {/* Mobile-Exclusive Executive Cards (No Horizontal Scroll on Phones) */}
+          <div className="md:hidden flex-1 overflow-y-auto p-3.5 space-y-3.5">
+            {routes.map((r) => {
+              const isMotoRec = r.motoVsCar.recommendedMode === 'moto';
+              const tollsCarRound = r.logistics.interlomas.tollsOneWayCar * 2;
+              const fuelCar = r.logistics.interlomas.fuelRoundtripCar;
+              const recommendedLodging = r.options?.lodgings?.[0];
+
+              const totalEstPerPerson = Math.round(
+                r.costBaseline.hotel2NightsAvgPerPerson +
+                r.costBaseline.food3DaysPerPerson +
+                r.costBaseline.activitiesAvgPerPerson +
+                (tollsCarRound + fuelCar) / 3
+              );
+
+              return (
+                <div
+                  key={r.id}
+                  onClick={() => {
+                    onSelectRoute(r.id);
+                    onClose();
+                  }}
+                  className="p-4 rounded-2xl bg-white border border-stone-200 shadow-sm space-y-3 cursor-pointer active:scale-[0.98] transition-transform"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex items-center space-x-2">
+                      <span className="w-7 h-7 rounded-xl bg-stone-900 text-stone-50 flex items-center justify-center font-bold text-xs shrink-0 font-mono">
+                        0{r.number}
+                      </span>
+                      <div>
+                        <h3 className="font-extrabold text-sm text-stone-950 leading-tight">
+                          {r.destination}
+                        </h3>
+                        <p className="text-[11px] text-stone-500 font-medium">{r.state}</p>
+                      </div>
+                    </div>
+
+                    <span
+                      className={`inline-flex items-center space-x-1 px-2 py-0.5 rounded-md text-[10px] font-bold border shrink-0 ${
+                        isMotoRec
+                          ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                          : 'bg-stone-100 text-stone-800 border-stone-300'
+                      }`}
+                    >
+                      {isMotoRec ? <Bike className="w-3 h-3 text-amber-600" /> : <Car className="w-3 h-3 text-sky-600" />}
+                      <span>{isMotoRec ? 'Moto' : 'Coche'}</span>
+                    </span>
+                  </div>
+
+                  {/* Interlomas vs Cocoyoc Timings */}
+                  <div className="grid grid-cols-2 gap-2 text-xs bg-stone-50 p-2.5 rounded-xl border border-stone-100">
+                    <div>
+                      <span className="text-[10px] uppercase font-bold text-stone-400 block">Interlomas</span>
+                      <span className="font-bold text-stone-900">{r.logistics.interlomas.drivingTime}</span>
+                      <span className="text-[10px] text-stone-500 block">{r.logistics.interlomas.distanceKm} km</span>
+                    </div>
+
+                    <div>
+                      <span className="text-[10px] uppercase font-bold text-stone-400 block">Cocoyoc</span>
+                      <span className="font-bold text-stone-900">{r.logistics.cocoyoc.drivingTime}</span>
+                      <span className="text-[10px] text-stone-500 block">{r.logistics.cocoyoc.distanceKm} km</span>
+                    </div>
+                  </div>
+
+                  {/* Budget & Starlink */}
+                  <div className="flex items-center justify-between text-xs pt-1 border-t border-stone-100">
+                    <div>
+                      <span className="text-[10px] text-stone-400 block uppercase font-bold">Por persona</span>
+                      <span className="text-base font-black text-emerald-700 font-mono">
+                        ${totalEstPerPerson.toLocaleString()} MXN
+                      </span>
+                    </div>
+
+                    <div className="text-right">
+                      <span className="text-[10px] text-stone-400 block uppercase font-bold">Wi-Fi</span>
+                      <span className="text-xs font-semibold text-stone-800 flex items-center justify-end space-x-1">
+                        <Wifi className="w-3 h-3 text-emerald-600" />
+                        <span>{recommendedLodging?.hasStarlink ? 'Starlink 180M' : 'Apto'}</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* CTA Tap */}
+                  <div className="w-full py-2 px-3 rounded-xl bg-stone-950 active:bg-stone-800 text-white font-bold text-xs flex items-center justify-center space-x-1.5 shadow-xs">
+                    <span>Abrir Expediente Completo</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-emerald-400" />
+                  </div>
+                </div>
+              );
+            })}
           </div>
 
           {/* Footer note */}

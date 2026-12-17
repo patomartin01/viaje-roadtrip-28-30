@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import React, { useState, useEffect } from 'react';
+import { motion, useReducedMotion, type PanInfo } from 'framer-motion';
 import type { RouteOption, OriginPoint, TransportMode } from '../types/trip';
 import {
   Clock,
@@ -10,8 +10,8 @@ import {
   ChevronRight,
   ChevronLeft,
   ArrowRight,
-  ShieldCheck,
   Sparkles,
+  MoveHorizontal,
 } from 'lucide-react';
 
 interface DestinationFanDeckProps {
@@ -29,7 +29,18 @@ export const DestinationFanDeck: React.FC<DestinationFanDeckProps> = ({
 }) => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [selectedIndex, setSelectedIndex] = useState<number>(2); // Center card (Jalcomulco) by default
+  const [isMobile, setIsMobile] = useState<boolean>(false);
   const shouldReduceMotion = useReducedMotion();
+
+  // Detect mobile width for physical fan curvature
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 640);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   // The focused card is either currently hovered, or the selected card
   const activeIndex = hoveredIndex !== null ? hoveredIndex : selectedIndex;
@@ -44,12 +55,23 @@ export const DestinationFanDeck: React.FC<DestinationFanDeckProps> = ({
     setHoveredIndex(null);
   };
 
+  const handleDragEnd = (_: any, info: PanInfo) => {
+    const swipeThreshold = 35;
+    const velocityThreshold = 200;
+
+    if (info.offset.x > swipeThreshold || info.velocity.x > velocityThreshold) {
+      handlePrev();
+    } else if (info.offset.x < -swipeThreshold || info.velocity.x < -velocityThreshold) {
+      handleNext();
+    }
+  };
+
   return (
     <div className="w-full relative select-none">
       {/* Interactive Deck Container */}
-      <div className="relative w-full h-[520px] sm:h-[560px] md:h-[600px] flex items-center justify-center overflow-visible px-4">
+      <div className="relative w-full h-[510px] sm:h-[560px] md:h-[600px] flex items-center justify-center overflow-hidden sm:overflow-visible px-2 sm:px-4">
         {/* Ambient Subtle Backlight */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[500px] h-[300px] bg-stone-200/50 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[280px] sm:w-[500px] h-[280px] sm:h-[300px] bg-emerald-500/5 sm:bg-stone-200/50 rounded-full blur-3xl pointer-events-none" />
 
         {/* 3D Cards Deck */}
         <div className="relative w-full max-w-4xl h-full flex items-center justify-center">
@@ -58,20 +80,30 @@ export const DestinationFanDeck: React.FC<DestinationFanDeckProps> = ({
             const distance = idx - activeIndex;
 
             // Mathematical fan curvature parameters
-            // When not hovered, cards fan out along an arc
-            const baseRotations = [-14, -7, 0, 7, 14];
-            const baseXOffsets = [-240, -120, 0, 120, 240];
-            const baseYOffsets = [18, 6, 0, 6, 18];
+            // Mobile: tight, clean card stack with visible peeking wings
+            // Desktop: expansive sweeping arc
+            const baseRotations = isMobile
+              ? [-8, -4, 0, 4, 8]
+              : [-14, -7, 0, 7, 14];
+
+            const baseXOffsets = isMobile
+              ? [-52, -26, 0, 26, 52]
+              : [-240, -120, 0, 120, 240];
+
+            const baseYOffsets = isMobile
+              ? [8, 4, 0, 4, 8]
+              : [18, 6, 0, 6, 18];
 
             // Dynamic offsets relative to active card
             let targetRotate = isSelected ? 0 : baseRotations[idx] || 0;
             let targetX = baseXOffsets[idx] || 0;
-            let targetY = isSelected ? -24 : (baseYOffsets[idx] || 0);
-            let targetScale = isSelected ? 1.06 : 0.95;
+            let targetY = isSelected ? (isMobile ? -14 : -24) : (baseYOffsets[idx] || 0);
+            let targetScale = isSelected ? (isMobile ? 1.02 : 1.06) : (isMobile ? 0.92 : 0.95);
             let targetZ = isSelected ? 40 : 20 - Math.abs(distance) * 2;
+            let targetOpacity = isMobile && Math.abs(distance) > 1 ? 0.35 : 1;
 
-            // Push flank cards slightly further when a card is actively lifted
-            if (!isSelected) {
+            // Push flank cards slightly further when a card is actively lifted on desktop
+            if (!isSelected && !isMobile) {
               if (idx < activeIndex) {
                 targetX -= 25;
               } else if (idx > activeIndex) {
@@ -99,12 +131,16 @@ export const DestinationFanDeck: React.FC<DestinationFanDeckProps> = ({
             return (
               <motion.div
                 key={route.id}
+                drag="x"
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.25}
+                onDragEnd={handleDragEnd}
                 className="absolute top-1/2 left-1/2 cursor-pointer touch-pan-y"
                 style={{
-                  width: 'min(310px, 82vw)',
-                  height: '430px',
-                  marginLeft: 'max(-155px, -41vw)',
-                  marginTop: '-215px',
+                  width: isMobile ? 'min(315px, 86vw)' : 'min(310px, 82vw)',
+                  height: isMobile ? '440px' : '430px',
+                  marginLeft: isMobile ? 'max(-157px, -43vw)' : 'max(-155px, -41vw)',
+                  marginTop: isMobile ? '-220px' : '-215px',
                   zIndex: targetZ,
                 }}
                 animate={
@@ -116,16 +152,17 @@ export const DestinationFanDeck: React.FC<DestinationFanDeckProps> = ({
                         rotate: targetRotate,
                         scale: targetScale,
                         zIndex: targetZ,
+                        opacity: targetOpacity,
                       }
                 }
                 transition={{
                   type: 'spring',
-                  stiffness: 260,
-                  damping: 24,
+                  stiffness: isMobile ? 320 : 260,
+                  damping: isMobile ? 26 : 24,
                   mass: 0.8,
                 }}
-                onHoverStart={() => setHoveredIndex(idx)}
-                onHoverEnd={() => setHoveredIndex(null)}
+                onHoverStart={() => !isMobile && setHoveredIndex(idx)}
+                onHoverEnd={() => !isMobile && setHoveredIndex(null)}
                 onClick={() => {
                   if (isSelected) {
                     onSelectRoute(route.id);
@@ -136,12 +173,12 @@ export const DestinationFanDeck: React.FC<DestinationFanDeckProps> = ({
               >
                 {/* Floating Gentle Idle Physics wrapper */}
                 <motion.div
-                  className="w-full h-full rounded-2xl overflow-hidden bg-stone-900 text-stone-100 shadow-2xl border border-stone-800/80 group flex flex-col relative"
+                  className="w-full h-full rounded-3xl overflow-hidden bg-stone-900 text-stone-100 shadow-2xl border border-stone-800/80 group flex flex-col relative"
                   animate={
                     shouldReduceMotion
                       ? {}
                       : {
-                          y: isSelected ? [0, -6, 0] : [0, -3, 0],
+                          y: isSelected ? [0, -5, 0] : [0, -2, 0],
                         }
                   }
                   transition={{
@@ -149,6 +186,7 @@ export const DestinationFanDeck: React.FC<DestinationFanDeckProps> = ({
                     repeat: Infinity,
                     ease: 'easeInOut',
                   }}
+                  whileTap={{ scale: 0.98 }}
                 >
                   {/* Real Destination Photo with Vignette */}
                   <div className="absolute inset-0">
@@ -162,7 +200,7 @@ export const DestinationFanDeck: React.FC<DestinationFanDeckProps> = ({
                   </div>
 
                   {/* Top Badges */}
-                  <div className="relative z-10 p-4 flex items-center justify-between">
+                  <div className="relative z-10 p-3.5 sm:p-4 flex items-center justify-between">
                     <div className="flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-stone-950/80 backdrop-blur-md border border-stone-800 text-[11px] font-semibold tracking-wide text-stone-200">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                       <span>Ruta 0{idx + 1}</span>
@@ -170,7 +208,7 @@ export const DestinationFanDeck: React.FC<DestinationFanDeckProps> = ({
                       <span className="text-stone-300">{route.state}</span>
                     </div>
 
-                    <div className="flex items-center space-x-1 px-2 py-1 rounded-full bg-stone-900/80 backdrop-blur-md border border-stone-800 text-[11px] font-medium text-stone-300">
+                    <div className="flex items-center space-x-1 px-2.5 py-1 rounded-full bg-stone-900/80 backdrop-blur-md border border-stone-800 text-[11px] font-medium text-stone-300">
                       {route.motoVsCar.recommendedMode === 'moto' ? (
                         <>
                           <Bike className="w-3.5 h-3.5 text-amber-400" />
@@ -189,7 +227,7 @@ export const DestinationFanDeck: React.FC<DestinationFanDeckProps> = ({
                   <div className="flex-1" />
 
                   {/* Bottom Content Area */}
-                  <div className="relative z-10 p-4 space-y-3 bg-gradient-to-t from-stone-950 via-stone-950/90 to-transparent pt-6">
+                  <div className="relative z-10 p-4 space-y-2.5 bg-gradient-to-t from-stone-950 via-stone-950/95 to-transparent pt-6">
                     <div>
                       <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-400">
                         {route.tagline}
@@ -203,7 +241,7 @@ export const DestinationFanDeck: React.FC<DestinationFanDeckProps> = ({
                     </div>
 
                     {/* Live Logistics Row */}
-                    <div className="grid grid-cols-2 gap-2 text-[11px] bg-stone-900/80 backdrop-blur-sm p-2 rounded-xl border border-stone-800/80">
+                    <div className="grid grid-cols-2 gap-2 text-[11px] bg-stone-900/80 backdrop-blur-sm p-2 rounded-2xl border border-stone-800/80">
                       <div className="flex items-center space-x-1.5 text-stone-300">
                         <Clock className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                         <div>
@@ -239,9 +277,9 @@ export const DestinationFanDeck: React.FC<DestinationFanDeckProps> = ({
                         e.stopPropagation();
                         onSelectRoute(route.id);
                       }}
-                      className="w-full py-2.5 px-3 rounded-xl bg-stone-100 hover:bg-white text-stone-950 font-bold text-xs flex items-center justify-center space-x-1.5 shadow-lg hover:shadow-xl transition-all active:scale-[0.98] cursor-pointer"
+                      className="w-full py-2.5 px-3 rounded-xl bg-white hover:bg-stone-100 active:bg-stone-200 text-stone-950 font-bold text-xs flex items-center justify-center space-x-1.5 shadow-lg active:scale-[0.98] transition-transform cursor-pointer"
                     >
-                      <span>Abrir Expediente</span>
+                      <span>Abrir Ficha Completa</span>
                       <ArrowRight className="w-3.5 h-3.5 text-stone-900" />
                     </button>
                   </div>
@@ -256,7 +294,7 @@ export const DestinationFanDeck: React.FC<DestinationFanDeckProps> = ({
           type="button"
           onClick={handlePrev}
           aria-label="Destino anterior"
-          className="absolute left-2 sm:left-6 z-40 w-10 h-10 rounded-full bg-stone-950/80 hover:bg-stone-900 text-stone-100 backdrop-blur-md border border-stone-800 flex items-center justify-center shadow-xl hover:scale-105 active:scale-95 transition-all cursor-pointer"
+          className="absolute left-1 sm:left-6 z-40 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-stone-950/80 active:bg-stone-900 text-stone-100 backdrop-blur-md border border-stone-800 flex items-center justify-center shadow-xl active:scale-95 transition-transform cursor-pointer"
         >
           <ChevronLeft className="w-5 h-5" />
         </button>
@@ -265,14 +303,20 @@ export const DestinationFanDeck: React.FC<DestinationFanDeckProps> = ({
           type="button"
           onClick={handleNext}
           aria-label="Destino siguiente"
-          className="absolute right-2 sm:right-6 z-40 w-10 h-10 rounded-full bg-stone-950/80 hover:bg-stone-900 text-stone-100 backdrop-blur-md border border-stone-800 flex items-center justify-center shadow-xl hover:scale-105 active:scale-95 transition-all cursor-pointer"
+          className="absolute right-1 sm:right-6 z-40 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-stone-950/80 active:bg-stone-900 text-stone-100 backdrop-blur-md border border-stone-800 flex items-center justify-center shadow-xl active:scale-95 transition-transform cursor-pointer"
         >
           <ChevronRight className="w-5 h-5" />
         </button>
       </div>
 
+      {/* Mobile Swipe Hint */}
+      <div className="sm:hidden flex items-center justify-center space-x-1.5 text-[11px] text-stone-400 font-medium py-1">
+        <MoveHorizontal className="w-3.5 h-3.5 animate-pulse text-emerald-600" />
+        <span>Desliza para ver más destinos</span>
+      </div>
+
       {/* Selector Pills / Indicators */}
-      <div className="flex items-center justify-center gap-2 mt-2 px-4 flex-wrap">
+      <div className="flex items-center justify-center gap-1.5 sm:gap-2 mt-1 px-4 flex-wrap">
         {routes.map((route, idx) => {
           const isSelected = activeIndex === idx;
           return (
@@ -283,10 +327,10 @@ export const DestinationFanDeck: React.FC<DestinationFanDeckProps> = ({
                 setSelectedIndex(idx);
                 setHoveredIndex(null);
               }}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center space-x-1.5 border ${
+              className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center space-x-1.5 border active:scale-95 ${
                 isSelected
                   ? 'bg-stone-900 text-stone-50 border-stone-900 shadow-md scale-105'
-                  : 'bg-stone-100 hover:bg-stone-200/80 text-stone-600 border-stone-200/80'
+                  : 'bg-stone-100 active:bg-stone-200 text-stone-600 border-stone-200/80'
               }`}
             >
               <span
