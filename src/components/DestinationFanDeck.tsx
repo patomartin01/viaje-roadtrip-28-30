@@ -30,7 +30,8 @@ export const DestinationFanDeck: React.FC<DestinationFanDeckProps> = ({
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
   const [isMobile, setIsMobile] = useState<boolean>(false);
   const shouldReduceMotion = useReducedMotion();
-  const touchStartX = useRef<number>(0);
+  const isTransitioningRef = useRef<boolean>(false);
+  const hasDraggedRef = useRef<boolean>(false);
 
   // Detect mobile width for physical fan curvature
   useEffect(() => {
@@ -52,38 +53,41 @@ export const DestinationFanDeck: React.FC<DestinationFanDeckProps> = ({
   // The focused card is hovered (desktop) or actively selected
   const activeIndex = hoveredIndex !== null && !isMobile ? hoveredIndex : selectedIndex;
 
-  const handlePrev = () => {
-    setSelectedIndex((prev) => (prev - 1 + routes.length) % routes.length);
+  const triggerStep = (direction: 'next' | 'prev') => {
+    if (isTransitioningRef.current) return;
+    isTransitioningRef.current = true;
+
+    setSelectedIndex((prev) => {
+      if (direction === 'next') {
+        return (prev + 1) % routes.length;
+      } else {
+        return (prev - 1 + routes.length) % routes.length;
+      }
+    });
     setHoveredIndex(null);
+
+    setTimeout(() => {
+      isTransitioningRef.current = false;
+    }, 400);
   };
 
-  const handleNext = () => {
-    setSelectedIndex((prev) => (prev + 1) % routes.length);
-    setHoveredIndex(null);
-  };
+  const handlePrev = () => triggerStep('prev');
+  const handleNext = () => triggerStep('next');
 
   const handleDragEnd = (_: any, info: PanInfo) => {
-    const swipeThreshold = 35;
-    const velocityThreshold = 180;
+    // Intentional swipe thresholds: requires at least 35px displacement AND substantial velocity OR 65px displacement
+    const isQuickFlick = Math.abs(info.velocity.x) > 400 && Math.abs(info.offset.x) > 35;
+    const isSolidDrag = Math.abs(info.offset.x) > 65;
 
-    if (info.offset.x > swipeThreshold || info.velocity.x > velocityThreshold) {
+    if (info.offset.x > 0 && (isQuickFlick || isSolidDrag)) {
       handlePrev();
-    } else if (info.offset.x < -swipeThreshold || info.velocity.x < -velocityThreshold) {
+    } else if (info.offset.x < 0 && (isQuickFlick || isSolidDrag)) {
       handleNext();
     }
-  };
 
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    const diff = e.changedTouches[0].clientX - touchStartX.current;
-    if (diff > 45) {
-      handlePrev();
-    } else if (diff < -45) {
-      handleNext();
-    }
+    setTimeout(() => {
+      hasDraggedRef.current = false;
+    }, 150);
   };
 
   if (!routes || routes.length === 0) {
@@ -91,11 +95,7 @@ export const DestinationFanDeck: React.FC<DestinationFanDeckProps> = ({
   }
 
   return (
-    <div
-      className="w-full relative select-none"
-      onTouchStart={handleTouchStart}
-      onTouchEnd={handleTouchEnd}
-    >
+    <div className="w-full relative select-none">
       {/* Interactive Deck Container */}
       <div className="relative w-full h-[435px] sm:h-[540px] flex items-center justify-center overflow-hidden sm:overflow-visible px-2 sm:px-4">
         {/* Ambient Subtle Backlight */}
@@ -184,7 +184,10 @@ export const DestinationFanDeck: React.FC<DestinationFanDeckProps> = ({
                 key={route.id}
                 drag={isMobile && isSelected ? 'x' : false}
                 dragConstraints={{ left: 0, right: 0 }}
-                dragElastic={0.35}
+                dragElastic={0.3}
+                onDragStart={() => {
+                  hasDraggedRef.current = true;
+                }}
                 onDragEnd={handleDragEnd}
                 className="absolute top-1/2 left-1/2 cursor-pointer touch-pan-y"
                 style={{
@@ -209,13 +212,14 @@ export const DestinationFanDeck: React.FC<DestinationFanDeckProps> = ({
                 }
                 transition={{
                   type: 'spring',
-                  stiffness: isMobile ? 240 : 250,
-                  damping: isMobile ? 24 : 24,
-                  mass: 0.7,
+                  stiffness: isMobile ? 220 : 250,
+                  damping: isMobile ? 26 : 24,
+                  mass: 0.8,
                 }}
                 onHoverStart={() => !isMobile && setHoveredIndex(idx)}
                 onHoverEnd={() => !isMobile && setHoveredIndex(null)}
                 onClick={() => {
+                  if (hasDraggedRef.current) return;
                   if (isSelected) {
                     onSelectRoute(route.id);
                   } else {

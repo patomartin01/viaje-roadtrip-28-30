@@ -16,7 +16,6 @@ import {
   ExternalLink,
   ShieldCheck,
   CheckCircle2,
-  Share2,
   Check,
   AlertTriangle,
   Sun,
@@ -50,7 +49,7 @@ export const DestinationDetailView: React.FC<DestinationDetailViewProps> = ({
   currentIndex,
   totalRoutes,
 }) => {
-  const [activeTab, setActiveTab] = useState<'highlights' | 'lodging' | 'gastronomy' | 'budget' | 'motoCar'>('highlights');
+  const [activeTab, setActiveTab] = useState<'highlights' | 'lodging' | 'gastronomy' | 'budget' | 'motoCar'>('lodging');
 
   // Keyboard navigation
   useEffect(() => {
@@ -103,187 +102,174 @@ export const DestinationDetailView: React.FC<DestinationDetailViewProps> = ({
   const groupTotal = totalPerPerson * 3;
   const recommendedMode = route.motoVsCar.recommendedMode;
 
-  const handleShareWhatsApp = () => {
-    const text = `*PROPUESTA DE EXPEDICIÓN: ${route.destination.toUpperCase()}* (${route.state})
-Fechas: 28 al 30 de Enero 2026 (Patricio, Mich & Diego)
-• Traslado: ${logistics.drivingTime} (${logistics.distanceKm} km desde ${isCocoyoc ? 'Cocoyoc' : 'Interlomas'})
-• Presupuesto estimado: $${totalPerPerson.toLocaleString()} MXN por persona ($${groupTotal.toLocaleString()} total grupo)
-• Conectividad / Wi-Fi: ${route.workFriendlySummary.speedMbps} (${route.workFriendlySummary.hasStarlink ? 'Starlink disponible' : 'Apto para trabajo matutino'})
-• Ver expediente fotográfico y opciones: ${window.location.origin}/#${route.id}`;
-
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(text);
-    }
-    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
-  };
-
   return (
     <div className="min-h-screen bg-[#fbfbfa] text-stone-900 pb-20 animate-in fade-in duration-300">
-      {/* Sub-Navigation Bar docked right below sticky header */}
-      <div className="sticky top-16 z-30 bg-[#fbfbfa]/95 backdrop-blur-md border-b border-stone-200/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-between gap-3">
-          {/* Back Button */}
-          <button
-            onClick={onBack}
-            className="flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-white hover:bg-stone-100 border border-stone-200 text-stone-900 text-xs font-bold transition-all shadow-xs cursor-pointer group"
-          >
-            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
-            <span className="hidden xs:inline">Volver a los</span>
-            <span>5 Destinos</span>
-            <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] bg-stone-100 text-stone-500 rounded border border-stone-200 ml-1">
-              ESC
-            </kbd>
-          </button>
+      {/* Sub-Navigation Bar docked right below sticky header with immediate tabs visible without scrolling */}
+      <div className="sticky top-16 z-30 bg-[#fbfbfa]/95 backdrop-blur-md border-b border-stone-200/90 shadow-2xs">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+          {/* Top Row: Back | Destination Index & Title | Prev & Next */}
+          <div className="h-11 flex items-center justify-between gap-2 border-b border-stone-200/60">
+            {/* Back Button */}
+            <button
+              onClick={onBack}
+              className="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-stone-100 border border-stone-200 text-stone-900 text-xs font-bold transition-all shadow-2xs cursor-pointer group shrink-0"
+            >
+              <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
+              <span className="hidden xs:inline">Volver a</span>
+              <span>5 Destinos</span>
+              <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] bg-stone-100 text-stone-500 rounded border border-stone-200 ml-1">
+                ESC
+              </kbd>
+            </button>
 
-          {/* Destination Index & Title */}
-          <div className="flex items-center space-x-2 text-xs">
-            <span className="font-mono text-stone-400 font-bold hidden md:inline">
-              0{currentIndex + 1} / 0{totalRoutes}
-            </span>
-            <span className="font-extrabold text-stone-950 truncate max-w-[140px] sm:max-w-xs md:max-w-md">
-              {route.destination}
-            </span>
+            {/* Destination Index & Title */}
+            <div className="flex items-center space-x-2 text-xs min-w-0">
+              <span className="font-mono text-stone-400 font-bold text-[11px] shrink-0">
+                0{currentIndex + 1} / 0{totalRoutes}
+              </span>
+              <span className="font-extrabold text-stone-950 truncate max-w-[130px] sm:max-w-xs md:max-w-md">
+                {route.destination}
+              </span>
+            </div>
+
+            {/* Navigation Controls */}
+            <div className="flex items-center space-x-1 shrink-0">
+              <button
+                onClick={onPrevRoute}
+                className="p-1.5 rounded-lg bg-white hover:bg-stone-100 border border-stone-200 text-stone-700 transition-colors cursor-pointer"
+                title="Destino Anterior (Flecha Izquierda)"
+              >
+                <ChevronLeft className="w-3.5 h-3.5" />
+              </button>
+
+              <button
+                onClick={onNextRoute}
+                className="p-1.5 rounded-lg bg-white hover:bg-stone-100 border border-stone-200 text-stone-700 transition-colors cursor-pointer"
+                title="Siguiente Destino (Flecha Derecha)"
+              >
+                <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
 
-          {/* Navigation Controls */}
-          <div className="flex items-center space-x-1.5">
-            <button
-              onClick={onPrevRoute}
-              className="p-2 rounded-xl bg-white hover:bg-stone-100 border border-stone-200 text-stone-700 transition-colors cursor-pointer"
-              title="Destino Anterior (Flecha Izquierda)"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-
-            <button
-              onClick={onNextRoute}
-              className="p-2 rounded-xl bg-white hover:bg-stone-100 border border-stone-200 text-stone-700 transition-colors cursor-pointer"
-              title="Siguiente Destino (Flecha Derecha)"
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
+          {/* Section Tabs - VISIBLE IMMEDIATELY AT THE TOP WITHOUT SCROLLING */}
+          <div className="py-2 flex items-center space-x-1.5 overflow-x-auto no-scrollbar">
+            {[
+              { id: 'lodging', label: 'Dónde Dormir', icon: Home, count: route.options.lodgings.length },
+              { id: 'gastronomy', label: 'Qué Comer', icon: Utensils, count: route.options.gastronomy.length },
+              { id: 'budget', label: 'Presupuesto Real', icon: DollarSign },
+              { id: 'highlights', label: 'Qué Hacer', icon: Compass, count: route.options.mustDoHighlights.length },
+              { id: 'motoCar', label: 'Coche vs Moto', icon: recommendedMode === 'moto' ? Bike : Car },
+            ].map((tab) => {
+              const Icon = tab.icon;
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id as any)}
+                  className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer shrink-0 ${
+                    isActive
+                      ? 'bg-stone-950 text-white shadow-xs font-bold'
+                      : 'bg-white hover:bg-stone-100 text-stone-600 border border-stone-200/80 hover:text-stone-950'
+                  }`}
+                >
+                  <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-emerald-400' : 'text-stone-400'}`} strokeWidth={1.5} />
+                  <span>{tab.label}</span>
+                  {tab.count !== undefined && (
+                    <span className={`text-[10px] font-mono px-1 py-0.2 rounded-sm ${isActive ? 'bg-stone-800 text-emerald-300' : 'bg-stone-100 text-stone-500'}`}>
+                      {tab.count}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
 
-      {/* Destination Hero Banner */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-        <div className="relative rounded-3xl overflow-hidden bg-stone-950 text-white min-h-[360px] sm:min-h-[420px] flex flex-col justify-between p-6 sm:p-10 shadow-2xl border border-stone-800">
+      {/* Destination Hero Banner (Streamlined) */}
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4">
+        <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-stone-950 text-white min-h-[200px] sm:min-h-[250px] flex flex-col justify-between p-4 sm:p-7 shadow-xl border border-stone-800">
           <img
             src={route.heroImage}
             alt={route.destination}
-            className="absolute inset-0 w-full h-full object-cover object-center opacity-40 mix-blend-luminosity"
+            className="absolute inset-0 w-full h-full object-cover object-center opacity-35 mix-blend-luminosity"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/60 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/65 to-transparent" />
 
           {/* Top Pill Badges */}
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center space-x-2">
-              <span className="px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-stone-200 text-xs font-mono font-bold border border-white/15">
+              <span className="px-2.5 py-0.5 rounded-full bg-white/10 backdrop-blur-md text-stone-200 text-xs font-mono font-bold border border-white/15">
                 Ruta 0{route.number}
               </span>
-              <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30">
+              <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30">
                 {route.state}
               </span>
             </div>
 
             {/* Quick Origin & Vehicle Switcher */}
-            <div className="flex items-center space-x-2 bg-stone-900/80 backdrop-blur-md p-1 rounded-xl border border-white/10 text-xs">
+            <div className="flex items-center space-x-1.5 bg-stone-900/80 backdrop-blur-md p-1 rounded-xl border border-white/10 text-xs">
               <button
                 onClick={() => setOrigin(origin === 'interlomas' ? 'cocoyoc' : 'interlomas')}
-                className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold transition-colors cursor-pointer flex items-center space-x-1.5"
+                className="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold transition-colors cursor-pointer flex items-center space-x-1"
               >
-                <MapPin className="w-3.5 h-3.5 text-stone-300" />
+                <MapPin className="w-3 h-3 text-stone-300" />
                 <span>Desde {isCocoyoc ? 'Cocoyoc' : 'Interlomas'}</span>
               </button>
 
               <button
                 onClick={() => setTransportMode(transportMode === 'car' ? 'moto' : 'car')}
-                className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold transition-colors cursor-pointer flex items-center space-x-1.5"
+                className="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold transition-colors cursor-pointer flex items-center space-x-1"
               >
-                {transportMode === 'moto' ? <Bike className="w-3.5 h-3.5" /> : <Car className="w-3.5 h-3.5" />}
+                {transportMode === 'moto' ? <Bike className="w-3 h-3" /> : <Car className="w-3 h-3" />}
                 <span className="capitalize">{transportMode === 'moto' ? 'Moto' : 'Coche'}</span>
               </button>
             </div>
           </div>
 
           {/* Main Hero Content */}
-          <div className="relative z-10 space-y-3 max-w-3xl pt-12">
-            <p className="text-xs sm:text-sm uppercase tracking-widest text-emerald-400 font-bold">
+          <div className="relative z-10 space-y-1.5 max-w-3xl pt-4 sm:pt-6">
+            <p className="text-[11px] sm:text-xs uppercase tracking-widest text-emerald-400 font-bold">
               {route.subtitle}
             </p>
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-serif tracking-tight text-white leading-tight font-normal">
+            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-serif tracking-tight text-white leading-tight font-normal">
               {route.destination}
             </h1>
-            <p className="text-sm sm:text-base text-stone-300 leading-relaxed font-normal">
+            <p className="text-xs sm:text-sm text-stone-300 leading-relaxed font-normal line-clamp-2 sm:line-clamp-none">
               {route.tagline}
             </p>
           </div>
 
           {/* Bottom Stats Grid */}
-          <div className="relative z-10 pt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs border-t border-white/10 mt-6">
-            <div className="p-3 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10">
+          <div className="relative z-10 pt-4 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs border-t border-white/10 mt-4">
+            <div className="p-2 sm:p-2.5 rounded-xl bg-white/5 backdrop-blur-md border border-white/10">
               <span className="text-[10px] uppercase font-bold text-stone-400 block">Tiempo de Traslado</span>
-              <span className="font-extrabold text-white text-sm sm:text-base">{logistics.drivingTime}</span>
-              <span className="text-[10px] text-stone-400 block">{logistics.distanceKm} km por autopista</span>
+              <span className="font-extrabold text-white text-xs sm:text-sm">{logistics.drivingTime}</span>
+              <span className="text-[10px] text-stone-400 block">{logistics.distanceKm} km</span>
             </div>
 
-            <div className="p-3 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10">
+            <div className="p-2 sm:p-2.5 rounded-xl bg-white/5 backdrop-blur-md border border-white/10">
               <span className="text-[10px] uppercase font-bold text-stone-400 block">Casetas + Gasolina I/V</span>
-              <span className="font-extrabold text-white text-sm sm:text-base">${totalTransportation.toLocaleString()} MXN</span>
-              <span className="text-[10px] text-stone-400 block">${transportationPerPerson.toLocaleString()} / persona</span>
+              <span className="font-extrabold text-white text-xs sm:text-sm">${totalTransportation.toLocaleString()} MXN</span>
+              <span className="text-[10px] text-stone-400 block">${transportationPerPerson.toLocaleString()} / pers</span>
             </div>
 
-            <div className="p-3 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10">
+            <div className="p-2 sm:p-2.5 rounded-xl bg-white/5 backdrop-blur-md border border-white/10">
               <span className="text-[10px] uppercase font-bold text-stone-400 block">Wi-Fi Matutino</span>
-              <span className="font-extrabold text-white text-sm sm:text-base">{route.workFriendlySummary.speedMbps}</span>
-              <span className="text-[11px] text-stone-300 flex items-center space-x-1 mt-0.5">
-                <Wifi className="w-3 h-3 text-stone-300" strokeWidth={1.5} />
-                <span>{route.workFriendlySummary.hasStarlink ? 'Starlink 180 Mbps' : 'Apto para trabajo'}</span>
+              <span className="font-extrabold text-white text-xs sm:text-sm">{route.workFriendlySummary.speedMbps}</span>
+              <span className="text-[10px] text-stone-300 flex items-center space-x-1 mt-0.5 truncate">
+                <Wifi className="w-2.5 h-2.5 text-stone-300 shrink-0" strokeWidth={1.5} />
+                <span className="truncate">{route.workFriendlySummary.hasStarlink ? 'Starlink 180 Mbps' : 'Apto para trabajo'}</span>
               </span>
             </div>
 
-            <div className="p-3 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10">
+            <div className="p-2 sm:p-2.5 rounded-xl bg-white/5 backdrop-blur-md border border-white/10">
               <span className="text-[10px] uppercase font-bold text-stone-400 block">Presupuesto Estimado</span>
-              <span className="font-extrabold text-emerald-400 text-sm sm:text-base">${totalPerPerson.toLocaleString()} MXN</span>
-              <span className="text-[10px] text-stone-400 block">Total grupo: ${groupTotal.toLocaleString()}</span>
+              <span className="font-extrabold text-emerald-400 text-xs sm:text-sm">${totalPerPerson.toLocaleString()} MXN</span>
+              <span className="text-[10px] text-stone-400 block">Grupo: ${groupTotal.toLocaleString()}</span>
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* Tabs Navigation */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
-        <div className="flex items-center space-x-1.5 p-1 rounded-2xl bg-stone-100 border border-stone-200/80 overflow-x-auto">
-          {[
-            { id: 'highlights', label: 'Qué Hacer', icon: Compass, count: route.options.mustDoHighlights.length },
-            { id: 'lodging', label: 'Dónde Dormir & Wi-Fi', icon: Home, count: route.options.lodgings.length },
-            { id: 'gastronomy', label: 'Qué Comer', icon: Utensils, count: route.options.gastronomy.length },
-            { id: 'budget', label: 'Cotización Real MXN', icon: DollarSign },
-            { id: 'motoCar', label: 'Coche vs Moto', icon: recommendedMode === 'moto' ? Bike : Car },
-          ].map((tab) => {
-            const Icon = tab.icon;
-            const isActive = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id as any)}
-                className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all cursor-pointer ${
-                  isActive
-                    ? 'bg-white text-stone-950 shadow-xs font-semibold'
-                    : 'text-stone-600 hover:text-stone-950 hover:bg-stone-200/50'
-                }`}
-              >
-                <Icon className={`w-4 h-4 ${isActive ? 'text-stone-950' : 'text-stone-400'}`} strokeWidth={1.5} />
-                <span>{tab.label}</span>
-                {tab.count !== undefined && (
-                  <span className={`text-[10px] font-mono px-1.5 py-0.2 rounded-md ${isActive ? 'bg-stone-100 text-stone-700' : 'bg-stone-200/60 text-stone-500'}`}>
-                    {tab.count}
-                  </span>
-                )}
-              </button>
-            );
-          })}
         </div>
       </div>
 
@@ -690,12 +676,12 @@ Fechas: 28 al 30 de Enero 2026 (Patricio, Mich & Diego)
         </button>
       </div>
 
-      {/* Mobile-Exclusive Floating Action Dock (Apple Style with WhatsApp & Fast Next/Prev) */}
-      <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#fcfbf9]/95 backdrop-blur-xl border-t border-stone-200/90 p-3 pb-safe shadow-[0_-8px_30px_rgba(0,0,0,0.12)] flex items-center justify-between gap-2.5">
+      {/* Mobile-Exclusive Floating Action Dock (Apple Style Clean Navigation) */}
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#fcfbf9]/95 backdrop-blur-xl border-t border-stone-200/90 p-2.5 pb-safe shadow-[0_-8px_30px_rgba(0,0,0,0.12)] flex items-center justify-between gap-2.5">
         {/* Cost & Time Summary */}
         <div className="flex flex-col">
           <span className="text-[10px] uppercase font-bold text-stone-500 tracking-wider">
-            Costo estimado / pers
+            Costo est. / pers
           </span>
           <div className="flex items-baseline space-x-1">
             <span className="text-base font-black text-stone-950 font-mono">
@@ -709,15 +695,15 @@ Fechas: 28 al 30 de Enero 2026 (Patricio, Mich & Diego)
           </span>
         </div>
 
-        {/* Action Buttons: WhatsApp Share & Next/Prev */}
+        {/* Action Buttons: Volver & Next/Prev */}
         <div className="flex items-center space-x-1.5 shrink-0">
           <button
             type="button"
-            onClick={handleShareWhatsApp}
-            className="px-3.5 py-2.5 rounded-xl bg-emerald-600 active:bg-emerald-700 text-white font-bold text-xs flex items-center space-x-1.5 shadow-md active:scale-95 transition-transform"
+            onClick={onBack}
+            className="px-3.5 py-2 rounded-xl bg-stone-900 active:bg-stone-800 text-white font-bold text-xs flex items-center space-x-1.5 shadow-sm active:scale-95 transition-transform cursor-pointer"
           >
-            <Share2 className="w-3.5 h-3.5" />
-            <span>Enviar WhatsApp</span>
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Volver</span>
           </button>
 
           <div className="flex items-center bg-stone-100 p-0.5 rounded-xl border border-stone-200">

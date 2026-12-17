@@ -30,9 +30,6 @@ export const App: React.FC = () => {
   // View Mode for Hub: Fan Deck vs Classic Grid
   const [hubViewMode, setHubViewMode] = useState<'fan' | 'grid'>('fan');
 
-  // Filter Pill for Main Grid
-  const [activeFilter, setActiveFilter] = useState<string>('all');
-
   // Matrix Modal State
   const [isMatrixOpen, setIsMatrixOpen] = useState<boolean>(false);
 
@@ -86,17 +83,8 @@ export const App: React.FC = () => {
     }
   };
 
-  // Filter routes for main grid
-  const filteredRoutes = useMemo(() => {
-    return ROUTES_DATA.filter((route) => {
-      if (activeFilter === 'all') return true;
-      if (activeFilter === 'moto') return route.motoVsCar.recommendedMode === 'moto' || route.motoVsCar.motoScore >= 80;
-      if (activeFilter === 'calor') return route.weatherSummary.dayTemp.includes('26') || route.weatherSummary.dayTemp.includes('28') || route.weatherSummary.dayTemp.includes('30');
-      if (activeFilter === 'turquesa') return route.vibe.toLowerCase().includes('turquesa') || route.vibe.toLowerCase().includes('río') || route.destination.includes('Tolantongo') || route.destination.includes('Jalcomulco') || route.destination.includes('Bucareli');
-      if (activeFilter === 'montana') return route.vibe.toLowerCase().includes('bosque') || route.vibe.toLowerCase().includes('alpina') || route.destination.includes('Cuetzalan') || route.destination.includes('Necaxa');
-      return true;
-    });
-  }, [activeFilter]);
+  // All 5 candidate routes
+  const routes = ROUTES_DATA;
 
   // Current selected route object & index for Next/Prev
   const currentRoute = useMemo(() => {
@@ -163,8 +151,6 @@ export const App: React.FC = () => {
               origin={origin}
               setOrigin={setOrigin}
               transportMode={transportMode}
-              activeFilter={activeFilter}
-              setActiveFilter={setActiveFilter}
               onOpenMatrix={() => setIsMatrixOpen(true)}
             />
 
@@ -232,7 +218,7 @@ export const App: React.FC = () => {
               {hubViewMode === 'fan' ? (
                 <div className="py-1 sm:py-4">
                   <DestinationFanDeck
-                    routes={filteredRoutes}
+                    routes={routes}
                     origin={origin}
                     transportMode={transportMode}
                     onSelectRoute={handleSelectRoute}
@@ -240,7 +226,7 @@ export const App: React.FC = () => {
                 </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                  {filteredRoutes.map((route) => (
+                  {routes.map((route) => (
                     <DestinationCard
                       key={route.id}
                       route={route}

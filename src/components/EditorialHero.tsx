@@ -1,10 +1,6 @@
 import React, { useState } from 'react';
 import {
   ArrowUpDown,
-  Gauge,
-  Sun,
-  Waves,
-  Trees,
   Layers,
   MapPin,
   Clock,
@@ -19,8 +15,6 @@ interface EditorialHeroProps {
   origin: OriginPoint;
   setOrigin: (origin: OriginPoint) => void;
   transportMode: TransportMode;
-  activeFilter: string;
-  setActiveFilter: (filter: string) => void;
   onOpenMatrix: () => void;
 }
 
@@ -28,29 +22,19 @@ export const EditorialHero: React.FC<EditorialHeroProps> = ({
   origin,
   setOrigin,
   transportMode,
-  activeFilter,
-  setActiveFilter,
   onOpenMatrix,
 }) => {
   const [showOriginComparison, setShowOriginComparison] = useState(false);
-
-  const FILTERS = [
-    { id: 'all', label: 'Todos los Destinos', icon: Layers },
-    { id: 'moto', label: 'Asfalto Top Moto', icon: Gauge },
-    { id: 'calor', label: 'Clima Cálido 28°C', icon: Sun },
-    { id: 'turquesa', label: 'Pozas & Cañón', icon: Waves },
-    { id: 'montana', label: 'Bosque & Niebla', icon: Trees },
-  ];
 
   return (
     <section className="pt-3 pb-3 sm:pt-8 sm:pb-8 border-b border-stone-200/70 bg-gradient-to-b from-[#fcfbf9] to-[#f7f6f2]/30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3 sm:space-y-6">
         {/* Mobile-Only Compact Masthead */}
-        <div className="sm:hidden space-y-2">
+        <div className="sm:hidden space-y-1.5 pb-1">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-1.5 text-[10px] font-mono font-bold text-stone-500 uppercase tracking-widest">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Expedición 28·30 Ene 2026</span>
+              <span>28·30 Ene 2026 · Patricio, Mich & Diego</span>
             </div>
             <button
               onClick={onOpenMatrix}
@@ -61,10 +45,13 @@ export const EditorialHero: React.FC<EditorialHeroProps> = ({
             </button>
           </div>
 
-          <h1 className="text-2xl font-black text-stone-950 tracking-[-0.02em] leading-tight">
+          <h1 className="text-2xl font-black text-stone-950 tracking-tight leading-tight">
             Cinco rutas.{' '}
             <span className="font-serif font-normal italic text-stone-600">Tres días.</span>
           </h1>
+          <p className="text-[11px] text-stone-500 leading-snug">
+            Tarifas oficiales CAPUFE, combustible $24.80/L y conectividad matutina para trabajar.
+          </p>
         </div>
 
         {/* Desktop-Only Expansive Heading */}
@@ -221,28 +208,6 @@ export const EditorialHero: React.FC<EditorialHeroProps> = ({
             </div>
           </div>
         )}
-
-        {/* Filter Pills with crisp SVG Icons (Zero Emojis, smooth horizontal swipe on mobile) */}
-        <div className="flex items-center space-x-2 overflow-x-auto no-scrollbar pb-1.5 pt-1 -mx-4 px-4 sm:mx-0 sm:px-0">
-          {FILTERS.map((f) => {
-            const Icon = f.icon;
-            const isSelected = activeFilter === f.id;
-            return (
-              <button
-                key={f.id}
-                onClick={() => setActiveFilter(f.id)}
-                className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-transform active:scale-95 cursor-pointer shrink-0 ${
-                  isSelected
-                    ? 'bg-stone-950 text-white shadow-2xs font-bold'
-                    : 'bg-white hover:bg-stone-100 text-stone-600 border border-stone-200/80'
-                }`}
-              >
-                <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-emerald-400' : 'text-stone-400'}`} />
-                <span>{f.label}</span>
-              </button>
-            );
-          })}
-        </div>
       </div>
     </section>
   );
