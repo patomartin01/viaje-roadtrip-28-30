@@ -9,18 +9,18 @@ export const ROUTES_DATA: RouteOption[] = [
     destination: 'Cuetzalan del Progreso',
     state: 'Puebla',
     tagline: 'Niebla mística, cascadas selváticas y pozas cristalinas',
-    heroImage: 'https://commons.wikimedia.org/wiki/Special:FilePath/Centro_de_Cuetzalan_de_noche.jpg?width=1200',
+    heroImage: '/images/assets/Centro_de_Cuetzalan_de_noche.jpg',
     gallery: [
       {
-        url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ciudad_de_Cuetzalan_-_Centro.jpg?width=1000',
+        url: '/images/assets/Ciudad_de_Cuetzalan_-_Centro.jpg',
         caption: 'Calles empedradas y arquitectura colonial envuelta en bruma'
       },
       {
-        url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Cascada_coraz%C3%B3n_del_bosque,_Cuetzalan,_Puebla.jpg?width=1000',
+        url: '/images/assets/Cascada_coraz_n_del_bosque__Cuetzalan__Puebla.jpg',
         caption: 'Cascadas selváticas y pozas de agua cristalina'
       },
       {
-        url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Camino_a_la_Iglesia_de_los_jarritos.jpg?width=1000',
+        url: '/images/assets/Camino_a_la_Iglesia_de_los_jarritos.jpg',
         caption: 'Camino empedrado hacia la Iglesia de los Jarritos'
       }
     ],
@@ -111,10 +111,10 @@ export const ROUTES_DATA: RouteOption[] = [
       ]
     },
     costBaseline: {
-      hotel2NightsAvgPerPerson: 850,
-      camping2NightsAvgPerPerson: 400,
-      food3DaysPerPerson: 750,
-      activitiesAvgPerPerson: 450
+      hotel2NightsAvgPerPerson: 1750,
+      camping2NightsAvgPerPerson: 750,
+      food3DaysPerPerson: 2100,
+      activitiesAvgPerPerson: 850
     },
     options: {
       mustDoHighlights: [
@@ -123,11 +123,11 @@ export const ROUTES_DATA: RouteOption[] = [
           title: 'Cascada El Salto y Gruta Chichicazapan',
           category: 'Naturaleza',
           description: 'Caída de agua de 35 metros con poza cristalina subterránea. Se nada dentro de la gruta con chaleco salvavidas y lámparas de carburo.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Cascada_coraz%C3%B3n_del_bosque,_Cuetzalan,_Puebla.jpg?width=1000',
+          image: '/images/assets/Cascada_coraz_n_del_bosque__Cuetzalan__Puebla.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Cascada_coraz%C3%B3n_del_bosque,_Cuetzalan,_Puebla.jpg?width=1000',
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Cuetzalan_y_sus_profundidades.jpg?width=1000',
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Cuetzalan_Puebla_with_moon.jpg?width=1000'
+            '/images/assets/Cascada_coraz_n_del_bosque__Cuetzalan__Puebla.jpg',
+            '/images/assets/Cuetzalan_y_sus_profundidades.jpg',
+            '/images/assets/Cuetzalan_Puebla_with_moon.jpg'
           ],
           duration: '3h 30m',
           costEstimate: 180,
@@ -142,10 +142,10 @@ export const ROUTES_DATA: RouteOption[] = [
           title: 'Pozas de Las Hamacas y Cañón del Río',
           category: 'Aguas Termales',
           description: 'Serie de pozas naturales escalonadas de agua verde esmeralda rodeadas de roca caliza y vegetación de selva de niebla.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Cuetzalan%2C_Puebla.jpg?width=1000',
+          image: '/images/assets/Cuetzalan__Puebla.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Cuetzalan%2C_Puebla.jpg?width=1000',
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Cuetzalan_y_sus_profundidades.jpg?width=1000'
+            '/images/assets/Cuetzalan__Puebla.jpg',
+            '/images/assets/Cuetzalan_y_sus_profundidades.jpg'
           ],
           duration: '3h 00m',
           costEstimate: 120,
@@ -160,11 +160,11 @@ export const ROUTES_DATA: RouteOption[] = [
           title: 'Zona Arqueológica de Yohualichan',
           category: 'Cultura / Pueblo',
           description: 'Vestigios totonacas hermanos de El Tajín, famosos por sus templos piramidales con nichos ceremoniales únicos en Puebla.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Vista_de_la_zona_arqueol%C3%B3gica_de_Yohualichan_Cuetzalan,_Puebla,_2021.jpg?width=1000',
+          image: '/images/assets/Vista_de_la_zona_arqueol_gica_de_Yohualichan_Cuetzalan__Puebla__2021.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Vista_de_la_zona_arqueol%C3%B3gica_de_Yohualichan_Cuetzalan,_Puebla,_2021.jpg?width=1000',
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Yohualichan_zona_arqueol%C3%B3gica_02.jpg?width=1000',
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Zona_Arqueol%C3%B3gica_de_Yohualichan.JPG?width=1000'
+            '/images/assets/Vista_de_la_zona_arqueol_gica_de_Yohualichan_Cuetzalan__Puebla__2021.jpg',
+            '/images/assets/Yohualichan_zona_arqueol_gica_02.jpg',
+            '/images/assets/Zona_Arqueol_gica_de_Yohualichan.JPG'
           ],
           duration: '2h 00m',
           costEstimate: 95,
@@ -179,11 +179,11 @@ export const ROUTES_DATA: RouteOption[] = [
           title: 'Centro Histórico, Calzada de Guadalupe y Mercado de Artesanías',
           category: 'Cultura / Pueblo',
           description: 'Calles empedradas con pendientes pronunciadas, arquitectura vernácula con techos de teja y textiles bordados tradicionales.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Calle_de_Cuetzal%C3%A1n,_Puebla.jpg?width=1000',
+          image: '/images/assets/Calle_de_Cuetzal_n__Puebla.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Calle_de_Cuetzal%C3%A1n,_Puebla.jpg?width=1000',
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Ciudad_de_Cuetzalan_v2.jpg?width=1000',
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Camino_a_la_Iglesia_de_los_jarritos.jpg?width=1000'
+            '/images/assets/Calle_de_Cuetzal_n__Puebla.jpg',
+            '/images/assets/Ciudad_de_Cuetzalan_v2.jpg',
+            '/images/assets/Camino_a_la_Iglesia_de_los_jarritos.jpg'
           ],
           duration: '2h 30m',
           costEstimate: 0,
@@ -199,12 +199,12 @@ export const ROUTES_DATA: RouteOption[] = [
           id: 'posada-cuetzalan',
           name: 'Posada Cuetzalan Colonial',
           type: 'Hotel Boutique',
-          pricePerNightTotal: 1250,
-          pricePerPersonTotal: 833,
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Casa_antigua_en_Cuetzalan,_Puebla.jpg?width=1000',
+          pricePerNightTotal: 2550,
+          pricePerPersonTotal: 1700,
+          image: '/images/assets/Casa_antigua_en_Cuetzalan__Puebla.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Casa_antigua_en_Cuetzalan,_Puebla.jpg?width=1000',
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Nighttime_Scene_-_Cuetzalan_del_Progreso_-_Puebla_-_Mexico_-_December_2024.jpg?width=1000'
+            '/images/assets/Casa_antigua_en_Cuetzalan__Puebla.jpg',
+            '/images/assets/Nighttime_Scene_-_Cuetzalan_del_Progreso_-_Puebla_-_Mexico_-_December_2024.jpg'
           ],
           wifiSpeed: '120 Mbps (Fibra óptica Telmex)',
           hasStarlink: true,
@@ -219,12 +219,12 @@ export const ROUTES_DATA: RouteOption[] = [
           id: 'cabanas-tosepan',
           name: 'Cabañas Ecoturísticas Tosepan Kali',
           type: 'Cabaña Alpina',
-          pricePerNightTotal: 1400,
-          pricePerPersonTotal: 933,
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/CafeteriaTosepanCuetzalan20221230_ohs01.jpg?width=1000',
+          pricePerNightTotal: 2850,
+          pricePerPersonTotal: 1900,
+          image: '/images/assets/CafeteriaTosepanCuetzalan20221230_ohs01.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/CafeteriaTosepanCuetzalan20221230_ohs01.jpg?width=1000',
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Sierra_Norte_de_Puebla_Tecoltemi.png?width=1000'
+            '/images/assets/CafeteriaTosepanCuetzalan20221230_ohs01.jpg',
+            '/images/assets/Sierra_Norte_de_Puebla_Tecoltemi.png'
           ],
           wifiSpeed: '80 Mbps (Starlink Satelital)',
           hasStarlink: true,
@@ -239,12 +239,12 @@ export const ROUTES_DATA: RouteOption[] = [
           id: 'hotel-la-casa-de-piedra',
           name: 'Hotel La Casa de Piedra',
           type: 'Hotel Boutique',
-          pricePerNightTotal: 1100,
-          pricePerPersonTotal: 733,
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ciudad_de_Cuetzalan_-_Centro.jpg?width=1000',
+          pricePerNightTotal: 2400,
+          pricePerPersonTotal: 1600,
+          image: '/images/assets/Ciudad_de_Cuetzalan_-_Centro.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Ciudad_de_Cuetzalan_-_Centro.jpg?width=1000',
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Casa_antigua_en_Cuetzalan,_Puebla.jpg?width=1000'
+            '/images/assets/Ciudad_de_Cuetzalan_-_Centro.jpg',
+            '/images/assets/Casa_antigua_en_Cuetzalan__Puebla.jpg'
           ],
           wifiSpeed: '60 Mbps',
           hasStarlink: false,
@@ -259,11 +259,11 @@ export const ROUTES_DATA: RouteOption[] = [
           id: 'glamping-aldea-campestre',
           name: 'Glamping & Eco-Domes La Ceiba',
           type: 'Glamping',
-          pricePerNightTotal: 950,
-          pricePerPersonTotal: 633,
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Caba%C3%B1as_del_%C3%A1rbol%2C_Acaxochitl%C3%A1n%2C_Hidalgo.jpg?width=1000',
+          pricePerNightTotal: 2250,
+          pricePerPersonTotal: 1500,
+          image: '/images/assets/Caba_as_del__rbol__Acaxochitl_n__Hidalgo.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Caba%C3%B1as_del_%C3%A1rbol%2C_Acaxochitl%C3%A1n%2C_Hidalgo.jpg?width=1000'
+            '/images/assets/Caba_as_del__rbol__Acaxochitl_n__Hidalgo.jpg'
           ],
           wifiSpeed: '50 Mbps (Starlink)',
           hasStarlink: true,
@@ -280,9 +280,9 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Tlayoyos de Alberjón con Pipián y Queso Añejo',
           spot: 'Restaurante La Peña Real (Zócalo)',
           description: 'Masa de maíz azul rellena de alberjón sazonado con hoja de aguacate, fritos ligeramente en comal y bañados en pipián verde de pepita.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mercado_de_Xochimilco_-_Tlacoyos.jpg?width=800',
+          image: '/images/assets/Mercado_de_Xochimilco_-_Tlacoyos.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Mercado_de_Xochimilco_-_Tlacoyos.jpg?width=800'
+            '/images/assets/Mercado_de_Xochimilco_-_Tlacoyos.jpg'
           ],
           avgPriceMXN: 65,
           specialties: ['Tlayoyos de alberjón', 'Pipián verde de pepita', 'Queso fresco de rancho']
@@ -291,10 +291,10 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Mole Serrano de Hongos y Chiltepín',
           spot: 'Fonda Tradicional Doña Lupita',
           description: 'Receta prehispánica nahua cocinada en cazuela de barro con hongos de recolección local, chile chiltepín seco y tortillas de maíz nixtamalizado al comal.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mole_poblano.jpg?width=800',
+          image: '/images/assets/Mole_poblano.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Mole_poblano.jpg?width=800',
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Mole_poblano_de_guajolote.jpg?width=800'
+            '/images/assets/Mole_poblano.jpg',
+            '/images/assets/Mole_poblano_de_guajolote.jpg'
           ],
           avgPriceMXN: 140,
           specialties: ['Mole de hongos de lluvia', 'Pollo de rancho al chiltepín', 'Tortillas hechas a mano']
@@ -303,9 +303,9 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Café de Altura Tosepan & Pan de Canela en Horno de Leña',
           spot: 'Cafetería de Especialidad Tosepan Titataniske',
           description: 'Extracción de café arábica lavado cultivado bajo sombra de niebla a 1,100 msnm, acompañado de pan de rosca espolvoreado con azúcar y canela recién horneado.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/CafeteriaTosepanCuetzalan20221230_ohs01.jpg?width=800',
+          image: '/images/assets/CafeteriaTosepanCuetzalan20221230_ohs01.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/CafeteriaTosepanCuetzalan20221230_ohs01.jpg?width=800'
+            '/images/assets/CafeteriaTosepanCuetzalan20221230_ohs01.jpg'
           ],
           avgPriceMXN: 55,
           specialties: ['Espresso arábica lavado', 'Pan de canela en leña', 'Degustación de yolixpa']
@@ -314,9 +314,9 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Cecina Ahumada con Enchiladas Verdes y Frijoles Criollos',
           spot: 'Restaurante El Patio Serrano',
           description: 'Carne de res tasajeada y ahumada con leña de encino, servida con enchiladas dobladitas en salsa de tomatillo y frijoles negros de olla.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Enchiladas_verdes_caseras.jpg?width=800',
+          image: '/images/assets/Enchiladas_verdes_caseras.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Enchiladas_verdes_caseras.jpg?width=800'
+            '/images/assets/Enchiladas_verdes_caseras.jpg'
           ],
           avgPriceMXN: 165,
           specialties: ['Cecina tasajeada ahumada', 'Enchiladas en salsa de tomatillo', 'Frijoles negros de olla']
@@ -343,18 +343,18 @@ export const ROUTES_DATA: RouteOption[] = [
     destination: 'Xicotepec de Juárez & Presa de Necaxa',
     state: 'Puebla',
     tagline: 'Gargantas de río, aroma a café tostado y curvas perfectas',
-    heroImage: 'https://commons.wikimedia.org/wiki/Special:FilePath/NecaxaDam08.JPG?width=1200',
+    heroImage: '/images/assets/NecaxaDam08.JPG',
     gallery: [
       {
-        url: 'https://commons.wikimedia.org/wiki/Special:FilePath/NecaxaDam03.JPG?width=1000',
+        url: '/images/assets/NecaxaDam03.JPG',
         caption: 'Embalse de la presa de Necaxa rodeado de cañones y vegetación'
       },
       {
-        url: 'https://commons.wikimedia.org/wiki/Special:FilePath/20260209_161105_Centro_del_pueblo_m%C3%A1gico_de_Xicotepec_de_Ju%C3%A1rez._Puebla_M%C3%A9xico.jpg?width=1000',
+        url: '/images/assets/20260209_161105_Centro_del_pueblo_m_gico_de_Xicotepec_de_Ju_rez._Puebla_M_xico.jpg',
         caption: 'Centro histórico colonial de Xicotepec de Juárez'
       },
       {
-        url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Hidroel%C3%A9ctrica_Necaxa_-_panoramio_(1).jpg?width=1000',
+        url: '/images/assets/Hidroel_ctrica_Necaxa_-_panoramio__1_.jpg',
         caption: 'Cantiles y saltos de agua del complejo hidroeléctrico de Necaxa'
       }
     ],
@@ -445,10 +445,10 @@ export const ROUTES_DATA: RouteOption[] = [
       ]
     },
     costBaseline: {
-      hotel2NightsAvgPerPerson: 750,
-      camping2NightsAvgPerPerson: 350,
-      food3DaysPerPerson: 650,
-      activitiesAvgPerPerson: 380
+      hotel2NightsAvgPerPerson: 1600,
+      camping2NightsAvgPerPerson: 700,
+      food3DaysPerPerson: 1950,
+      activitiesAvgPerPerson: 780
     },
     options: {
       mustDoHighlights: [
@@ -457,11 +457,11 @@ export const ROUTES_DATA: RouteOption[] = [
           title: 'Presa de Necaxa & Mirador El Salto',
           category: 'Mirador',
           description: 'El primer gran complejo hidroeléctrico de México de 1905, rodeado de cañones boscosos, agua azul y paseos en lancha.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/NecaxaDam08.JPG?width=1000',
+          image: '/images/assets/NecaxaDam08.JPG',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/NecaxaDam08.JPG?width=1000',
-            'https://commons.wikimedia.org/wiki/Special:FilePath/NecaxaDam03.JPG?width=1000',
-            'https://commons.wikimedia.org/wiki/Special:FilePath/NECAXA.JPG?width=1000'
+            '/images/assets/NecaxaDam08.JPG',
+            '/images/assets/NecaxaDam03.JPG',
+            '/images/assets/NECAXA.JPG'
           ],
           duration: '3h 00m',
           costEstimate: 150,
@@ -476,10 +476,10 @@ export const ROUTES_DATA: RouteOption[] = [
           title: 'Centro Ceremonial La Xochipila',
           category: 'Cultura / Pueblo',
           description: 'Santuario indígena prehispánico de piedra volcánica donde se celebran rituales milenarios dedicados a Juan Techachalco.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/20260209_161105_Centro_del_pueblo_m%C3%A1gico_de_Xicotepec_de_Ju%C3%A1rez._Puebla_M%C3%A9xico.jpg?width=1000',
+          image: '/images/assets/20260209_161105_Centro_del_pueblo_m_gico_de_Xicotepec_de_Ju_rez._Puebla_M_xico.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/20260209_161105_Centro_del_pueblo_m%C3%A1gico_de_Xicotepec_de_Ju%C3%A1rez._Puebla_M%C3%A9xico.jpg?width=1000',
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Palacio_Municipal_Xicotepec.JPG?width=1000'
+            '/images/assets/20260209_161105_Centro_del_pueblo_m_gico_de_Xicotepec_de_Ju_rez._Puebla_M_xico.jpg',
+            '/images/assets/Palacio_Municipal_Xicotepec.JPG'
           ],
           duration: '1h 30m',
           costEstimate: 0,
@@ -494,10 +494,10 @@ export const ROUTES_DATA: RouteOption[] = [
           title: 'Monumento a la Virgen de Guadalupe en Cerro El Tabacal',
           category: 'Mirador',
           description: 'Estatua monumental de 30 metros de altura con mirador panorámico de 360° sobre todo el valle y las montañas cafetaleras.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Virgen_de_Guadalupe_en_Xicotepec,_Puebla_-_panoramio.jpg?width=1000',
+          image: '/images/assets/Virgen_de_Guadalupe_en_Xicotepec__Puebla_-_panoramio.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Virgen_de_Guadalupe_en_Xicotepec,_Puebla_-_panoramio.jpg?width=1000',
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Xicotepec_de_Juarez,_Puebla_-_panoramio.jpg?width=1000'
+            '/images/assets/Virgen_de_Guadalupe_en_Xicotepec__Puebla_-_panoramio.jpg',
+            '/images/assets/Xicotepec_de_Juarez__Puebla_-_panoramio.jpg'
           ],
           duration: '1h 30m',
           costEstimate: 0,
@@ -512,10 +512,10 @@ export const ROUTES_DATA: RouteOption[] = [
           title: 'Ruta del Café y Finca Cafetalera La Cabaña',
           category: 'Cultura / Pueblo',
           description: 'Recorrido entre matas de café bajo sombra, proceso de despulpe y cata guiada de café de especialidad con baristas locales.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Xicotepec_Puebla,_M%C3%A9xico.jpg?width=1000',
+          image: '/images/assets/Vista_de_Xicotepec_de_Ju_rez.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Xicotepec_Puebla,_M%C3%A9xico.jpg?width=1000',
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Xicotepec_banner.jpg?width=1000'
+            '/images/assets/Vista_de_Xicotepec_de_Ju_rez.jpg',
+            '/images/assets/Xicotepec_banner.jpg'
           ],
           duration: '2h 30m',
           costEstimate: 120,
@@ -533,9 +533,9 @@ export const ROUTES_DATA: RouteOption[] = [
           type: 'Hotel Boutique',
           pricePerNightTotal: 1150,
           pricePerPersonTotal: 766,
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Vista_de_Xicotepec_de_Ju%C3%A1rez.jpg?width=1000',
+          image: '/images/assets/Vista_de_Xicotepec_de_Ju_rez.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Vista_de_Xicotepec_de_Ju%C3%A1rez.jpg?width=1000'
+            '/images/assets/Vista_de_Xicotepec_de_Ju_rez.jpg'
           ],
           wifiSpeed: '100 Mbps (Fibra óptica simétrica)',
           hasStarlink: true,
@@ -552,9 +552,9 @@ export const ROUTES_DATA: RouteOption[] = [
           type: 'Cabaña Alpina',
           pricePerNightTotal: 1300,
           pricePerPersonTotal: 866,
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Caba%C3%B1as_los_Jilgueros.JPG?width=1000',
+          image: '/images/assets/Caba_as_los_Jilgueros.JPG',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Caba%C3%B1as_los_Jilgueros.JPG?width=1000'
+            '/images/assets/Caba_as_los_Jilgueros.JPG'
           ],
           wifiSpeed: '150 Mbps (Starlink Satelital)',
           hasStarlink: true,
@@ -571,9 +571,9 @@ export const ROUTES_DATA: RouteOption[] = [
           type: 'Hotel Boutique',
           pricePerNightTotal: 900,
           pricePerPersonTotal: 600,
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/20260209_161105_Centro_del_pueblo_m%C3%A1gico_de_Xicotepec_de_Ju%C3%A1rez._Puebla_M%C3%A9xico.jpg?width=1000',
+          image: '/images/assets/20260209_161105_Centro_del_pueblo_m_gico_de_Xicotepec_de_Ju_rez._Puebla_M_xico.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/20260209_161105_Centro_del_pueblo_m%C3%A1gico_de_Xicotepec_de_Ju%C3%A1rez._Puebla_M%C3%A9xico.jpg?width=1000'
+            '/images/assets/20260209_161105_Centro_del_pueblo_m_gico_de_Xicotepec_de_Ju_rez._Puebla_M_xico.jpg'
           ],
           wifiSpeed: '80 Mbps',
           hasStarlink: false,
@@ -588,11 +588,11 @@ export const ROUTES_DATA: RouteOption[] = [
           id: 'glamping-cerro-verde',
           name: 'Glamping Cerro Verde Coffee Estate',
           type: 'Glamping',
-          pricePerNightTotal: 1100,
-          pricePerPersonTotal: 733,
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/NecaxaDam03.JPG?width=1000',
+          pricePerNightTotal: 2400,
+          pricePerPersonTotal: 1600,
+          image: '/images/assets/NecaxaDam03.JPG',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/NecaxaDam03.JPG?width=1000'
+            '/images/assets/NecaxaDam03.JPG'
           ],
           wifiSpeed: '70 Mbps (Starlink)',
           hasStarlink: true,
@@ -609,9 +609,9 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Acamayas de Río al Mojo de Ajo y Chile Guajillo',
           spot: 'Restaurante Las Acamayas de Necaxa',
           description: 'Langostinos de agua dulce frescos del río Necaxa cocinados a fuego lento con mantequilla de rancho, ajo dorado y tiras de chile guajillo.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Camarones_de_rio.jpg?width=800',
+          image: '/images/assets/Camarones_de_rio.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Camarones_de_rio.jpg?width=800'
+            '/images/assets/Camarones_de_rio.jpg'
           ],
           avgPriceMXN: 190,
           specialties: ['Acamayas de río al mojo de ajo', 'Arroz a la jardinera', 'Tortillas hechas a mano']
@@ -620,9 +620,9 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Molotes Serranos con Salsa Verde Martajada',
           spot: 'Antojitos Tradicionales El Kiosko',
           description: 'Empanaditas alargadas de masa de maíz frita rellenas de tinga de res con papa, coronadas con crema fresca, queso canasto y salsa verde cocida.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Casa_Oaxaca_Sopes.jpg?width=800',
+          image: '/images/assets/Casa_Oaxaca_Sopes.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Casa_Oaxaca_Sopes.jpg?width=800'
+            '/images/assets/Casa_Oaxaca_Sopes.jpg'
           ],
           avgPriceMXN: 60,
           specialties: ['Molotes de tinga de res', 'Salsa martajada de molcajete', 'Agua fresca de maracuyá']
@@ -631,9 +631,9 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Espresso Doble de Grano Typica & Galletas de Piloncillo',
           spot: 'Café Bunte de Especialidad',
           description: 'Café de micro-lote tostado artesanalmente en tostador de tambor con notas a chocolate amargo y frutos rojos, servido con galletas de piloncillo de trapiche.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Caf%C3%A9_de_olla_en_un_negocio_poblano.jpg?width=800',
+          image: '/images/assets/Caf__de_olla_en_un_negocio_poblano.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Caf%C3%A9_de_olla_en_un_negocio_poblano.jpg?width=800'
+            '/images/assets/Caf__de_olla_en_un_negocio_poblano.jpg'
           ],
           avgPriceMXN: 50,
           specialties: ['Espresso de micro-lote', 'Galletas de piloncillo de trapiche', 'Cold brew macerado 16 horas']
@@ -642,9 +642,9 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Chicarrón en Salsa de Chilmextle con Tortillas Bajadas del Comal',
           spot: 'Fonda Mi Tierra Serrana',
           description: 'Guiso tradicional de chicharrón prensado de cerdo en salsa espesa de chiles secos con epazote, frijoles negros y aguacate criollo.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Gorditas_de_chicharr%C3%B3n.jpg?width=800',
+          image: '/images/assets/Gorditas_de_chicharr_n.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Gorditas_de_chicharr%C3%B3n.jpg?width=800'
+            '/images/assets/Gorditas_de_chicharr_n.jpg'
           ],
           avgPriceMXN: 130,
           specialties: ['Chicharrón en salsa chilmextle', 'Frijol negro con epazote', 'Aguacate criollo']
@@ -671,18 +671,18 @@ export const ROUTES_DATA: RouteOption[] = [
     destination: 'Jalcomulco & Río de los Pescados',
     state: 'Veracruz',
     tagline: 'Rápidos clase III/IV, cañones de selva y fogatas bajo las estrellas',
-    heroImage: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bridge_over_Rio_de_los_Pescados_(R%C3%ADo_Antigua),_Jalcomulco.jpg?width=1200',
+    heroImage: '/images/assets/Bridge_over_Rio_de_los_Pescados__R_o_Antigua___Jalcomulco.jpg',
     gallery: [
       {
-        url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Rafting_PescadosRiverClassIV_VeracruzMexico.jpg?width=1000',
+        url: '/images/assets/Rafting_PescadosRiverClassIV_VeracruzMexico.jpg',
         caption: 'Descenso en balsa por los rápidos del Río de los Pescados'
       },
       {
-        url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Rio_pescados_en_Jalcomulco.jpg?width=1000',
+        url: '/images/assets/Rio_pescados_en_Jalcomulco.jpg',
         caption: 'Paisaje tropical y cañones del río La Antigua'
       },
       {
-        url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Puente_sobre_el_rio_pescados.jpg?width=1000',
+        url: '/images/assets/Puente_sobre_el_rio_pescados.jpg',
         caption: 'Puente colgante histórico sobre el río en Jalcomulco'
       }
     ],
@@ -772,10 +772,10 @@ export const ROUTES_DATA: RouteOption[] = [
       ]
     },
     costBaseline: {
-      hotel2NightsAvgPerPerson: 900,
-      camping2NightsAvgPerPerson: 420,
-      food3DaysPerPerson: 700,
-      activitiesAvgPerPerson: 650
+      hotel2NightsAvgPerPerson: 1950,
+      camping2NightsAvgPerPerson: 850,
+      food3DaysPerPerson: 2250,
+      activitiesAvgPerPerson: 1450
     },
     options: {
       mustDoHighlights: [
@@ -784,11 +784,11 @@ export const ROUTES_DATA: RouteOption[] = [
           title: 'Descenso en Rafting Río de los Pescados (Rápidos Clase III y IV)',
           category: 'Aventura',
           description: 'Emocionante descenso en balsa inflable guiada por profesionales en cañones de selva con rápidos emblemáticos como La Bruja y El Chueco.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Rafting_PescadosRiverClassIV_VeracruzMexico.jpg?width=1000',
+          image: '/images/assets/Rafting_PescadosRiverClassIV_VeracruzMexico.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Rafting_PescadosRiverClassIV_VeracruzMexico.jpg?width=1000',
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Rio_Salvaje_Jalcomulco.jpeg?width=1000',
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Bridge_over_Rio_de_los_Pescados_(R%C3%ADo_Antigua),_Jalcomulco.jpg?width=1000'
+            '/images/assets/Rafting_PescadosRiverClassIV_VeracruzMexico.jpg',
+            '/images/assets/Rio_Salvaje_Jalcomulco.jpeg',
+            '/images/assets/Bridge_over_Rio_de_los_Pescados__R_o_Antigua___Jalcomulco.jpg'
           ],
           duration: '3h 30m',
           costEstimate: 450,
@@ -803,10 +803,10 @@ export const ROUTES_DATA: RouteOption[] = [
           title: 'Barranca de Tuzamapan y Tirolesa Sobre el Río',
           category: 'Aventura',
           description: 'Circuito de tirolesas de hasta 450 metros de longitud volando a 90 metros sobre el cauce del río con vistas hacia los mangales.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Puente_en_Jalcomulco.jpg?width=1000',
+          image: '/images/assets/Puente_en_Jalcomulco.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Puente_en_Jalcomulco.jpg?width=1000',
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Arboles_al_lado_del_rio.jpg?width=1000'
+            '/images/assets/Puente_en_Jalcomulco.jpg',
+            '/images/assets/Arboles_al_lado_del_rio.jpg'
           ],
           duration: '2h 00m',
           costEstimate: 220,
@@ -821,9 +821,9 @@ export const ROUTES_DATA: RouteOption[] = [
           title: 'Aguas Termales y Pozas Naturales de Carrizal',
           category: 'Aguas Termales',
           description: 'Balneario natural de aguas termales sulfurosas a 39°C rodeadas de palmeras tropicales a orillas del río.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Rio_pescados_en_Jalcomulco.jpg?width=1000',
+          image: '/images/assets/Rio_pescados_en_Jalcomulco.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Rio_pescados_en_Jalcomulco.jpg?width=1000'
+            '/images/assets/Rio_pescados_en_Jalcomulco.jpg'
           ],
           duration: '2h 30m',
           costEstimate: 140,
@@ -838,9 +838,9 @@ export const ROUTES_DATA: RouteOption[] = [
           title: 'Rappel en Pared de Roca y Cañonismo en Apazapan',
           category: 'Aventura',
           description: 'Descenso vertical de 45 metros asistido con cuerdas en cantil de roca caliza junto a una cascada de manantial.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bridge_over_Rio_de_los_Pescados_(R%C3%ADo_Antigua),_Jalcomulco.jpg?width=1000',
+          image: '/images/assets/Bridge_over_Rio_de_los_Pescados__R_o_Antigua___Jalcomulco.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Bridge_over_Rio_de_los_Pescados_(R%C3%ADo_Antigua),_Jalcomulco.jpg?width=1000'
+            '/images/assets/Bridge_over_Rio_de_los_Pescados__R_o_Antigua___Jalcomulco.jpg'
           ],
           duration: '3h 00m',
           costEstimate: 280,
@@ -858,9 +858,9 @@ export const ROUTES_DATA: RouteOption[] = [
           type: 'Hotel Boutique',
           pricePerNightTotal: 1350,
           pricePerPersonTotal: 900,
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/View_over_Jalcomulco%2C_Veracruz.jpg?width=1000',
+          image: '/images/assets/View_over_Jalcomulco__Veracruz.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/View_over_Jalcomulco%2C_Veracruz.jpg?width=1000'
+            '/images/assets/View_over_Jalcomulco__Veracruz.jpg'
           ],
           wifiSpeed: '120 Mbps (Starlink Satelital)',
           hasStarlink: true,
@@ -877,9 +877,9 @@ export const ROUTES_DATA: RouteOption[] = [
           type: 'Glamping',
           pricePerNightTotal: 1050,
           pricePerPersonTotal: 700,
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Abajo_del_puente_de_Jalcomulco.jpg?width=1000',
+          image: '/images/assets/Abajo_del_puente_de_Jalcomulco.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Abajo_del_puente_de_Jalcomulco.jpg?width=1000'
+            '/images/assets/Abajo_del_puente_de_Jalcomulco.jpg'
           ],
           wifiSpeed: '80 Mbps',
           hasStarlink: true,
@@ -896,9 +896,9 @@ export const ROUTES_DATA: RouteOption[] = [
           type: 'Hotel Boutique',
           pricePerNightTotal: 850,
           pricePerPersonTotal: 566,
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Igles%C3%ADa_en_Jalcomulco%2C_Veracruz.jpg?width=1000',
+          image: '/images/assets/Igles_a_en_Jalcomulco__Veracruz.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Igles%C3%ADa_en_Jalcomulco%2C_Veracruz.jpg?width=1000'
+            '/images/assets/Igles_a_en_Jalcomulco__Veracruz.jpg'
           ],
           wifiSpeed: '50 Mbps',
           hasStarlink: false,
@@ -913,11 +913,11 @@ export const ROUTES_DATA: RouteOption[] = [
           id: 'glamping-eco-safari-jalcomulco',
           name: 'Glamping Safari Los Pescados',
           type: 'Glamping',
-          pricePerNightTotal: 950,
-          pricePerPersonTotal: 633,
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Santo_fin_de_semana_en_Jalcomulco_Veracruz_(3486459337).jpg?width=1000',
+          pricePerNightTotal: 2250,
+          pricePerPersonTotal: 1500,
+          image: '/images/assets/Santo_fin_de_semana_en_Jalcomulco_Veracruz__3486459337_.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Santo_fin_de_semana_en_Jalcomulco_Veracruz_(3486459337).jpg?width=1000'
+            '/images/assets/Santo_fin_de_semana_en_Jalcomulco_Veracruz__3486459337_.jpg'
           ],
           wifiSpeed: '70 Mbps (Starlink)',
           hasStarlink: true,
@@ -934,9 +934,9 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Acamayas Enchipotladas al Estilo Río Pescados',
           spot: 'Restaurante Tío Yeyo a la Orilla del Río',
           description: 'Platillo estrella de Jalcomulco: langostinos de río bañados en salsa espesa de chipotle dulce, ajo tierno y epazote silvestre.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Macrobrachium_carcinus.jpg?width=800',
+          image: '/images/assets/Macrobrachium_carcinus.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Macrobrachium_carcinus.jpg?width=800'
+            '/images/assets/Macrobrachium_carcinus.jpg'
           ],
           avgPriceMXN: 210,
           specialties: ['Acamayas en salsa de chipotle dulce', 'Arroz blanco con plátano macho frito', 'Tortillas al comal']
@@ -945,9 +945,9 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Mojarra Frita al Ajo con Plátanos Machos y Ensalada',
           spot: 'Palapa Familiar La Ceiba',
           description: 'Pescado fresco frito al punto crujiente bañado en ajos confitados, servido con plátanos machos fritos y arroz costeño.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pescado_frito.JPG?width=800',
+          image: '/images/assets/Pescado_frito.JPG',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Pescado_frito.JPG?width=800'
+            '/images/assets/Pescado_frito.JPG'
           ],
           avgPriceMXN: 150,
           specialties: ['Mojarra frita al mojo de ajo', 'Plátano macho con crema', 'Frijol negro refrito']
@@ -956,9 +956,9 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Nieve Artesanal de Coco y Maracuyá de la Huasteca',
           spot: 'Nevería Artesanal Los Portales',
           description: 'Nieve de garrafa elaborada al momento con pulpa natural de maracuyá y coco tostado de la costa veracruzana.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pl%C3%A1tano_macho_frito.jpg?width=800',
+          image: '/images/assets/Pl_tano_macho_frito.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Pl%C3%A1tano_macho_frito.jpg?width=800'
+            '/images/assets/Pl_tano_macho_frito.jpg'
           ],
           avgPriceMXN: 40,
           specialties: ['Nieve de garrafa de maracuyá', 'Nieve de coco con ralladura', 'Torito de cacahuate']
@@ -967,9 +967,9 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Picaditas Jarochas con Salsa de Chiltpaya y Queso Fresco',
           spot: 'Antojitos Doña Mary',
           description: 'Tortillas gruesas con orilla pellizcada a mano sobre comal de barro, manteca ligera de cerdo, salsa verde de chile chiltpaya y cebolla picada.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Casa_Oaxaca_Sopes.jpg?width=800',
+          image: '/images/assets/Casa_Oaxaca_Sopes.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Casa_Oaxaca_Sopes.jpg?width=800'
+            '/images/assets/Casa_Oaxaca_Sopes.jpg'
           ],
           avgPriceMXN: 55,
           specialties: ['Picaditas con salsa de chile chiltpaya', 'Empanadas de minilla de pescado', 'Café lechero']
@@ -996,18 +996,18 @@ export const ROUTES_DATA: RouteOption[] = [
     destination: 'San Joaquín & Misión de Bucareli',
     state: 'Querétaro',
     tagline: 'Mirador Cuatro Palos, cañones rojizos y el silencio de la sierra',
-    heroImage: 'https://commons.wikimedia.org/wiki/Special:FilePath/Misi%C3%B3n_de_Bucareli,_Sierra_Gorda,_Quer%C3%A9taro_(24460317111).jpg?width=1200',
+    heroImage: '/images/assets/Misi_n_de_Bucareli__Sierra_Gorda__Quer_taro__24460317111_.jpg',
     gallery: [
       {
-        url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Paisaje_de_San_Joaqu%C3%ADn,_Quer%C3%A9taro.jpg?width=1000',
+        url: '/images/assets/Paisaje_de_San_Joaqu_n__Quer_taro.jpg',
         caption: 'Bosques de pino y cañadas en San Joaquín'
       },
       {
-        url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mirador_Pinal_de_Amoles.jpg?width=1000',
+        url: '/images/assets/Mirador_Pinal_de_Amoles.jpg',
         caption: 'Mar de nubes al amanecer sobre la Sierra Gorda'
       },
       {
-        url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Highway120PinalAmoles.JPG?width=1000',
+        url: '/images/assets/Highway120PinalAmoles.JPG',
         caption: 'Carretera panorámica MEX-120 cruzando las cumbres serranas'
       }
     ],
@@ -1099,10 +1099,10 @@ export const ROUTES_DATA: RouteOption[] = [
       ]
     },
     costBaseline: {
-      hotel2NightsAvgPerPerson: 800,
-      camping2NightsAvgPerPerson: 380,
-      food3DaysPerPerson: 650,
-      activitiesAvgPerPerson: 480
+      hotel2NightsAvgPerPerson: 1700,
+      camping2NightsAvgPerPerson: 780,
+      food3DaysPerPerson: 2100,
+      activitiesAvgPerPerson: 920
     },
     options: {
       mustDoHighlights: [
@@ -1111,11 +1111,11 @@ export const ROUTES_DATA: RouteOption[] = [
           title: 'Campamento Ecoturístico Bucareli & Cañón del Río Extoraz',
           category: 'Aventura',
           description: 'Misión franciscana inconclusa de 1897 en el fondo de una garganta semidesértica con río cristalino y circuito de 8 tirolesas sobre el abismo.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Misi%C3%B3n_de_Bucareli,_Sierra_Gorda,_Quer%C3%A9taro_(24460317111).jpg?width=1000',
+          image: '/images/assets/Misi_n_de_Bucareli__Sierra_Gorda__Quer_taro__24460317111_.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Misi%C3%B3n_de_Bucareli,_Sierra_Gorda,_Quer%C3%A9taro_(24460317111).jpg?width=1000',
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Ex-convento_Franciscano_de_Bucareli_en_Pinal_de_Amoles.jpg?width=1000',
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Las_campanas_de_Bucareli.jpg?width=1000'
+            '/images/assets/Misi_n_de_Bucareli__Sierra_Gorda__Quer_taro__24460317111_.jpg',
+            '/images/assets/Ex-convento_Franciscano_de_Bucareli_en_Pinal_de_Amoles.jpg',
+            '/images/assets/Las_campanas_de_Bucareli.jpg'
           ],
           duration: '4h 00m',
           costEstimate: 280,
@@ -1130,10 +1130,10 @@ export const ROUTES_DATA: RouteOption[] = [
           title: 'Mirador de Cuatro Palos y Mar de Nubes',
           category: 'Mirador',
           description: 'Cresta de montaña a 2,700 msnm con vista hacia la Peña de Bernal y el abismo de la sierra; amaneceres con mar de niebla bajo tus pies.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mirador_Pinal_de_Amoles.jpg?width=1000',
+          image: '/images/assets/Mirador_Pinal_de_Amoles.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Mirador_Pinal_de_Amoles.jpg?width=1000',
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Highway120PinalAmoles.JPG?width=1000'
+            '/images/assets/Mirador_Pinal_de_Amoles.jpg',
+            '/images/assets/Highway120PinalAmoles.JPG'
           ],
           duration: '2h 30m',
           costEstimate: 80,
@@ -1148,10 +1148,10 @@ export const ROUTES_DATA: RouteOption[] = [
           title: 'Zona Arqueológica de Ranas & Bosque de Niebla',
           category: 'Cultura / Pueblo',
           description: 'Antigua ciudadela minera prehispánica chichimeca y serrana sobre una colina boscosa con tres canchas de juego de pelota.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Paisaje_de_San_Joaqu%C3%ADn,_Quer%C3%A9taro.jpg?width=1000',
+          image: '/images/assets/Paisaje_de_San_Joaqu_n__Quer_taro.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Paisaje_de_San_Joaqu%C3%ADn,_Quer%C3%A9taro.jpg?width=1000',
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Pueblo_San_Joaqu%C3%ADn.jpg?width=1000'
+            '/images/assets/Paisaje_de_San_Joaqu_n__Quer_taro.jpg',
+            '/images/assets/Pueblo_San_Joaqu_n.jpg'
           ],
           duration: '2h 00m',
           costEstimate: 75,
@@ -1166,10 +1166,10 @@ export const ROUTES_DATA: RouteOption[] = [
           title: 'Gruta de Los Herrera y Formaciones Calcáreas',
           category: 'Naturaleza',
           description: 'Caverna profunda descubierta en los años 70 con estalactitas y estalagmitas que asemejan figuras de catedrales y animales.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Atardecer_en_San_Joaqu%C3%ADn.jpg?width=1000',
+          image: '/images/assets/Atardecer_en_San_Joaqu_n.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Atardecer_en_San_Joaqu%C3%ADn.jpg?width=1000',
-            'https://commons.wikimedia.org/wiki/Special:FilePath/San_Joaquin_al_anocheser.jpg?width=1000'
+            '/images/assets/Atardecer_en_San_Joaqu_n.jpg',
+            '/images/assets/San_Joaquin_al_anocheser.jpg'
           ],
           duration: '1h 30m',
           costEstimate: 60,
@@ -1187,9 +1187,9 @@ export const ROUTES_DATA: RouteOption[] = [
           type: 'Cabaña Alpina',
           pricePerNightTotal: 1200,
           pricePerPersonTotal: 800,
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Vista_de_Pinal_de_Amoles%2C_Quer%C3%A9taro.jpg?width=1000',
+          image: '/images/assets/Vista_de_Pinal_de_Amoles__Quer_taro.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Vista_de_Pinal_de_Amoles%2C_Quer%C3%A9taro.jpg?width=1000'
+            '/images/assets/Vista_de_Pinal_de_Amoles__Quer_taro.jpg'
           ],
           wifiSpeed: '100 Mbps (Starlink Satelital)',
           hasStarlink: true,
@@ -1204,11 +1204,11 @@ export const ROUTES_DATA: RouteOption[] = [
           id: 'cabanas-bucareli-extoraz',
           name: 'Cabañas y Campamento Río Extoraz Bucareli',
           type: 'Glamping',
-          pricePerNightTotal: 1100,
-          pricePerPersonTotal: 733,
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sierra_Gorda_de_Quer%C3%A9taro.jpg?width=1000',
+          pricePerNightTotal: 2400,
+          pricePerPersonTotal: 1600,
+          image: '/images/assets/Sierra_Gorda_de_Quer_taro.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Sierra_Gorda_de_Quer%C3%A9taro.jpg?width=1000'
+            '/images/assets/Sierra_Gorda_de_Quer_taro.jpg'
           ],
           wifiSpeed: '150 Mbps (Starlink V2 Satelital)',
           hasStarlink: true,
@@ -1225,9 +1225,9 @@ export const ROUTES_DATA: RouteOption[] = [
           type: 'Hotel Boutique',
           pricePerNightTotal: 900,
           pricePerPersonTotal: 600,
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Calles_de_Pinal_de_Amoles%2C_Quer%C3%A9taro.jpg?width=1000',
+          image: '/images/assets/Calles_de_Pinal_de_Amoles__Quer_taro.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Calles_de_Pinal_de_Amoles%2C_Quer%C3%A9taro.jpg?width=1000'
+            '/images/assets/Calles_de_Pinal_de_Amoles__Quer_taro.jpg'
           ],
           wifiSpeed: '50 Mbps',
           hasStarlink: false,
@@ -1244,9 +1244,9 @@ export const ROUTES_DATA: RouteOption[] = [
           type: 'Glamping',
           pricePerNightTotal: 1000,
           pricePerPersonTotal: 666,
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Atardecer_en_la_Sierra_Gorda_de_Quer%C3%A9taro%2C_MX.jpg?width=1000',
+          image: '/images/assets/Atardecer_en_la_Sierra_Gorda_de_Quer_taro__MX.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Atardecer_en_la_Sierra_Gorda_de_Quer%C3%A9taro%2C_MX.jpg?width=1000'
+            '/images/assets/Atardecer_en_la_Sierra_Gorda_de_Quer_taro__MX.jpg'
           ],
           wifiSpeed: '60 Mbps (Starlink)',
           hasStarlink: true,
@@ -1263,9 +1263,9 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Cecina Serrana con Enchiladas Queretanas y Queso de Aro',
           spot: 'Restaurante La Casona Huasteca',
           description: 'Cecina deshidratada al sol y asada a las brasas, acompañada de enchiladas en salsa roja de chile guajillo espolvoreadas con queso fresco serrano.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Enchiladas_verdes_con_pollo.jpg?width=800',
+          image: '/images/assets/Enchiladas_verdes_con_pollo.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Enchiladas_verdes_con_pollo.jpg?width=800'
+            '/images/assets/Enchiladas_verdes_con_pollo.jpg'
           ],
           avgPriceMXN: 170,
           specialties: ['Cecina serrana asada a las brasas', 'Enchiladas queretanas al guajillo', 'Frijoles refritos con manteca']
@@ -1274,9 +1274,9 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Gorditas de Maíz Quebrado con Chicharrón y Migajas',
           spot: 'Gorditas Tradicionales Doña Chela',
           description: 'Masa de maíz criollo quebrado cocida al comal de barro rellena de migajas de carnitas crujientes, queso ranchero y nopales salteados.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Gorditas_de_chicharr%C3%B3n.jpg?width=800',
+          image: '/images/assets/Gorditas_de_chicharr_n.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Gorditas_de_chicharr%C3%B3n.jpg?width=800'
+            '/images/assets/Gorditas_de_chicharr_n.jpg'
           ],
           avgPriceMXN: 50,
           specialties: ['Gorditas de migajas de carnitas', 'Queso enchilado serrano', 'Salsa martajada en molcajete']
@@ -1285,9 +1285,9 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Licor Artesanal de Manzana Criolla de San Joaquín & Nieve',
           spot: 'Cava Tradicional El Manzanar',
           description: 'Destilado tradicional de manzana perón cultivada en los huertos de altura de San Joaquín, con sabor suave y aromático.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Calles_de_Pinal_de_Amoles%2C_Quer%C3%A9taro.jpg?width=1000',
+          image: '/images/assets/Calles_de_Pinal_de_Amoles__Quer_taro.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Calles_de_Pinal_de_Amoles%2C_Quer%C3%A9taro.jpg?width=1000'
+            '/images/assets/Calles_de_Pinal_de_Amoles__Quer_taro.jpg'
           ],
           avgPriceMXN: 45,
           specialties: ['Licor de manzana criolla', 'Ate de membrillo con queso', 'Nieve de garrafa de manzana']
@@ -1296,9 +1296,9 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Trucha al Horno con Hierbas Silvestres del Río Extoraz',
           spot: 'Comedor Campestre Bucareli',
           description: 'Trucha fresca criada en agua de manantial, cocinada con mantequilla, romero de monte y ajo confitado en cazuela de barro.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sierra_Gorda_de_Quer%C3%A9taro.jpg?width=1000',
+          image: '/images/assets/Sierra_Gorda_de_Quer_taro.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Sierra_Gorda_de_Quer%C3%A9taro.jpg?width=1000'
+            '/images/assets/Sierra_Gorda_de_Quer_taro.jpg'
           ],
           avgPriceMXN: 160,
           specialties: ['Trucha a las hierbas de monte', 'Arroz blanco campestre', 'Ensalada de aguacate']
@@ -1325,18 +1325,18 @@ export const ROUTES_DATA: RouteOption[] = [
     destination: 'Manantiales Kinjua & Diego Mateo (Mineral del Chico)',
     state: 'Hidalgo',
     tagline: 'El mayor contraste: oasis termal azul turquesa y bosque alpino',
-    heroImage: 'https://commons.wikimedia.org/wiki/Special:FilePath/Parque_nacional_El_Chico_(Mineral_del_chico_valley).jpg?width=1200',
+    heroImage: '/images/assets/Parque_nacional_El_Chico__Mineral_del_chico_valley_.jpg',
     gallery: [
       {
-        url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mineral_del_Chico_1749.jpg?width=1000',
+        url: '/images/assets/Mineral_del_Chico_1749.jpg',
         caption: 'Pueblo Mágico de Mineral del Chico rodeado de bosque de oyameles'
       },
       {
-        url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Calle_Principal_Mineral_del_Chico.JPG?width=1000',
+        url: '/images/assets/Calle_Principal_Mineral_del_Chico.JPG',
         caption: 'Arquitectura minera y calles empedradas de la sierra hidalguense'
       },
       {
-        url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Vista_desde_%22Las_Ventanas%22,_Parque_Nacional_%22El_Chico%22.jpg?width=1000',
+        url: '/images/assets/Vista_desde__Las_Ventanas___Parque_Nacional__El_Chico_.jpg',
         caption: 'Valle alpino y torres de roca en Centro Ecoturístico Diego Mateo'
       }
     ],
@@ -1427,10 +1427,10 @@ export const ROUTES_DATA: RouteOption[] = [
       ]
     },
     costBaseline: {
-      hotel2NightsAvgPerPerson: 750,
-      camping2NightsAvgPerPerson: 320,
-      food3DaysPerPerson: 650,
-      activitiesAvgPerPerson: 420
+      hotel2NightsAvgPerPerson: 1800,
+      camping2NightsAvgPerPerson: 850,
+      food3DaysPerPerson: 2100,
+      activitiesAvgPerPerson: 1150
     },
     options: {
       mustDoHighlights: [
@@ -1439,10 +1439,10 @@ export const ROUTES_DATA: RouteOption[] = [
           title: 'Manantiales Termales Kinjua (Pozas Turquesa)',
           category: 'Aguas Termales',
           description: 'Pozas naturales de agua termal azul turquesa a 32°C que brotan de la roca caliza en el fondo de una garganta semidesértica virgen.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Tolantongo%2C_Hidalgo%2C_Mexico.jpg?width=1000',
+          image: '/images/assets/Tolantongo__Hidalgo__Mexico.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Tolantongo%2C_Hidalgo%2C_Mexico.jpg?width=1000',
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Cascada_Grutas_de_Tolantongo%2C_Hidalgo.jpg?width=1000'
+            '/images/assets/Tolantongo__Hidalgo__Mexico.jpg',
+            '/images/assets/Cascada_Grutas_de_Tolantongo__Hidalgo.jpg'
           ],
           duration: '4h 00m',
           costEstimate: 150,
@@ -1457,11 +1457,11 @@ export const ROUTES_DATA: RouteOption[] = [
           title: 'Centro Ecoturístico Diego Mateo & Las Ventanas',
           category: 'Naturaleza',
           description: 'Valle alpino a 2,850 msnm custodiado por monumentales torres de roca volcánica (Las Ventanas y La Muela), lago alpino, senderismo entre pinares y tirolesa panorámica.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Vista_desde_%22Las_Ventanas%22,_Parque_Nacional_%22El_Chico%22.jpg?width=1000',
+          image: '/images/assets/Vista_desde__Las_Ventanas___Parque_Nacional__El_Chico_.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Vista_desde_%22Las_Ventanas%22,_Parque_Nacional_%22El_Chico%22.jpg?width=1000',
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Parque_nacional_El_Chico_(Mineral_del_chico_valley).jpg?width=1000',
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Mineral_del_chico_1.jpg?width=1000'
+            '/images/assets/Vista_desde__Las_Ventanas___Parque_Nacional__El_Chico_.jpg',
+            '/images/assets/Parque_nacional_El_Chico__Mineral_del_chico_valley_.jpg',
+            '/images/assets/Mineral_del_chico_1.jpg'
           ],
           duration: '3h 30m',
           costEstimate: 120,
@@ -1476,10 +1476,10 @@ export const ROUTES_DATA: RouteOption[] = [
           title: 'Mirador Peña del Cuervo & Formaciones Los Monjes',
           category: 'Mirador',
           description: 'Mirador circular de cantera en la cima de una peña de 2,770 msnm con vista de 360° al bosque y las rocas monolíticas.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mineral_del_chico_2.jpg?width=1000',
+          image: '/images/assets/Mineral_del_chico_2.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Mineral_del_chico_2.jpg?width=1000',
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Mineral_del_Chico_1749.jpg?width=1000'
+            '/images/assets/Mineral_del_chico_2.jpg',
+            '/images/assets/Mineral_del_Chico_1749.jpg'
           ],
           duration: '2h 00m',
           costEstimate: 50,
@@ -1494,9 +1494,9 @@ export const ROUTES_DATA: RouteOption[] = [
           title: 'Vía Ferrata y Cañonismo en La Tanda',
           category: 'Aventura',
           description: 'Ruta de escalada asistida con peldaños de acero y puentes tibetanos suspendidos a 200 metros de altura sobre el valle.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Parque_nacional_El_Chico_(Mineral_del_chico_valley).jpg?width=1000',
+          image: '/images/assets/Parque_nacional_El_Chico__Mineral_del_chico_valley_.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Parque_nacional_El_Chico_(Mineral_del_chico_valley).jpg?width=1000'
+            '/images/assets/Parque_nacional_El_Chico__Mineral_del_chico_valley_.jpg'
           ],
           duration: '3h 30m',
           costEstimate: 480,
@@ -1512,12 +1512,12 @@ export const ROUTES_DATA: RouteOption[] = [
           id: 'hotel-el-chico',
           name: 'Cabañas Ecoturísticas Diego Mateo / Mineral del Chico',
           type: 'Cabaña Alpina',
-          pricePerNightTotal: 1100,
-          pricePerPersonTotal: 733,
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Calle_Principal_Mineral_del_Chico.JPG?width=1000',
+          pricePerNightTotal: 2400,
+          pricePerPersonTotal: 1600,
+          image: '/images/assets/Calle_Principal_Mineral_del_Chico.JPG',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Calle_Principal_Mineral_del_Chico.JPG?width=1000',
-            'https://commons.wikimedia.org/wiki/Special:FilePath/El_Bosque_de_las_Truchas%2C_Huasca_de_Ocampo%2C_Hidalgo%2C_M%C3%A9xico_(4).jpg?width=1000'
+            '/images/assets/Calle_Principal_Mineral_del_Chico.JPG',
+            '/images/assets/El_Bosque_de_las_Truchas__Huasca_de_Ocampo__Hidalgo__M_xico__4_.jpg'
           ],
           wifiSpeed: '40 Mbps (Fibra óptica en centro / Starlink en cabañas)',
           hasStarlink: true,
@@ -1534,9 +1534,9 @@ export const ROUTES_DATA: RouteOption[] = [
           type: 'Cabaña Alpina',
           pricePerNightTotal: 1350,
           pricePerPersonTotal: 900,
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/El_Bosque_de_las_Truchas%2C_Huasca_de_Ocampo%2C_Hidalgo%2C_M%C3%A9xico_(8).jpg?width=1000',
+          image: '/images/assets/El_Bosque_de_las_Truchas__Huasca_de_Ocampo__Hidalgo__M_xico__8_.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/El_Bosque_de_las_Truchas%2C_Huasca_de_Ocampo%2C_Hidalgo%2C_M%C3%A9xico_(8).jpg?width=1000'
+            '/images/assets/El_Bosque_de_las_Truchas__Huasca_de_Ocampo__Hidalgo__M_xico__8_.jpg'
           ],
           wifiSpeed: '160 Mbps (Starlink V2 Satelital)',
           hasStarlink: true,
@@ -1553,9 +1553,9 @@ export const ROUTES_DATA: RouteOption[] = [
           type: 'Hotel Boutique',
           pricePerNightTotal: 1200,
           pricePerPersonTotal: 800,
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Calle_Principal_Mineral_del_Chico.JPG?width=1000',
+          image: '/images/assets/Calle_Principal_Mineral_del_Chico.JPG',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Calle_Principal_Mineral_del_Chico.JPG?width=1000'
+            '/images/assets/Calle_Principal_Mineral_del_Chico.JPG'
           ],
           wifiSpeed: '50 Mbps Fibra Óptica',
           hasStarlink: false,
@@ -1570,11 +1570,11 @@ export const ROUTES_DATA: RouteOption[] = [
           id: 'glamping-nomada-del-chico',
           name: 'Glamping Nómada del Chico Eco-Domes',
           type: 'Glamping',
-          pricePerNightTotal: 1250,
-          pricePerPersonTotal: 833,
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Parque_nacional_El_Chico_(Mineral_del_chico_valley).jpg?width=1000',
+          pricePerNightTotal: 2550,
+          pricePerPersonTotal: 1700,
+          image: '/images/assets/Parque_nacional_El_Chico__Mineral_del_chico_valley_.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Parque_nacional_El_Chico_(Mineral_del_chico_valley).jpg?width=1000'
+            '/images/assets/Parque_nacional_El_Chico__Mineral_del_chico_valley_.jpg'
           ],
           wifiSpeed: '100 Mbps (Starlink Satelital)',
           hasStarlink: true,
@@ -1591,9 +1591,9 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Pastes Mineros Tradicionales de Papa con Carne y Frijol',
           spot: 'Pastes El Billar (Real del Monte / Mineral del Chico)',
           description: 'Empanadas de herencia córnico-inglesa con orilla trenzada gruesa, horneadas al momento con papa criolla, cebolla picada y pimienta negra.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Museo_de_Paste_en_Mineral_del_Monte%2C_M%C3%A9xico._01.jpg?width=800',
+          image: '/images/assets/Museo_de_Paste_en_Mineral_del_Monte__M_xico._01.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Museo_de_Paste_en_Mineral_del_Monte%2C_M%C3%A9xico._01.jpg?width=800'
+            '/images/assets/Museo_de_Paste_en_Mineral_del_Monte__M_xico._01.jpg'
           ],
           avgPriceMXN: 50,
           specialties: ['Paste de papa con carne de res', 'Paste de frijol con chorizo', 'Paste dulce de manzana con canela']
@@ -1602,10 +1602,10 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Barbacoa de Actopan en Horno de Leña con Consomé',
           spot: 'El Famoso Carnero de Actopan',
           description: 'Borrego tierno marinado en pencas de maguey y cocinado bajo tierra durante 12 horas; servido con salsa borracha de pulque.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Barbacoa_(en_Hidalgo).JPG?width=800',
+          image: '/images/assets/Barbacoa__en_Hidalgo_.JPG',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Barbacoa_(en_Hidalgo).JPG?width=800',
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Barbacoa_tacos_from_Actopan_in_Mexico_City.jpg?width=800'
+            '/images/assets/Barbacoa__en_Hidalgo_.JPG',
+            '/images/assets/Barbacoa_tacos_from_Actopan_in_Mexico_City.jpg'
           ],
           avgPriceMXN: 180,
           specialties: ['Borrego en penca de maguey', 'Consomé caliente con garbanzo', 'Salsa borracha con pulque']
@@ -1614,9 +1614,9 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Trucha Fresca Empapelada a las Hierbas de Oyamel',
           spot: 'Restaurante Campestre Diego Mateo',
           description: 'Trucha arcoíris pescada al momento en las aguas frías de Diego Mateo, cocinada en papel con epazote, mantequilla y chile serrano.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pescado_frito.JPG?width=800',
+          image: '/images/assets/Pescado_frito.JPG',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Pescado_frito.JPG?width=800'
+            '/images/assets/Pescado_frito.JPG'
           ],
           avgPriceMXN: 160,
           specialties: ['Trucha empapelada al epazote', 'Trucha al mojo de ajo', 'Sopa de hongos silvestres']
@@ -1625,9 +1625,9 @@ export const ROUTES_DATA: RouteOption[] = [
           name: 'Café de Olla con Piloncillo & Pan de Pulque Caliente',
           spot: 'Cafetería La Fonda de la Montaña',
           description: 'Café infusionado en olla de barro con canela en raja y piloncillo negro, acompañado de pan artesanal fermentado con aguamiel de maguey.',
-          image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Caf%C3%A9_de_olla_en_un_negocio_poblano.jpg?width=800',
+          image: '/images/assets/Caf__de_olla_en_un_negocio_poblano.jpg',
           gallery: [
-            'https://commons.wikimedia.org/wiki/Special:FilePath/Caf%C3%A9_de_olla_en_un_negocio_poblano.jpg?width=800'
+            '/images/assets/Caf__de_olla_en_un_negocio_poblano.jpg'
           ],
           avgPriceMXN: 60,
           specialties: ['Café de olla en barro con piloncillo', 'Pan de pulque de anís', 'Atole de zarzamora silvestre']
