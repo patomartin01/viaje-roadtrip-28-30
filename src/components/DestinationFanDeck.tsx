@@ -50,8 +50,19 @@ export const DestinationFanDeck: React.FC<DestinationFanDeckProps> = ({
     }
   }, [routes.length, selectedIndex]);
 
-  // The focused card is hovered (desktop) or actively selected
-  const activeIndex = hoveredIndex !== null && !isMobile ? hoveredIndex : selectedIndex;
+  // Keyboard navigation for desktop (Arrow keys)
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (e.key === 'ArrowLeft') {
+        handlePrev();
+      } else if (e.key === 'ArrowRight') {
+        handleNext();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [routes.length]);
 
   const triggerStep = (direction: 'next' | 'prev') => {
     if (isTransitioningRef.current) return;
@@ -104,8 +115,9 @@ export const DestinationFanDeck: React.FC<DestinationFanDeckProps> = ({
         {/* 3D Dynamic Cards Deck */}
         <div className="relative w-full max-w-4xl h-full flex items-center justify-center">
           {routes.map((route, idx) => {
-            const isSelected = activeIndex === idx;
-            const distance = idx - activeIndex;
+            const isSelected = selectedIndex === idx;
+            const isHovered = hoveredIndex === idx;
+            const distance = idx - selectedIndex;
 
             // Mathematical relative positioning
             let targetX = 0;
@@ -147,19 +159,13 @@ export const DestinationFanDeck: React.FC<DestinationFanDeckProps> = ({
                 targetOpacity = 0;
               }
             } else {
-              // Desktop Arc Fan Deck
-              targetX = distance * 170;
-              targetRotate = distance * 6;
-              targetY = Math.abs(distance) * 12 + (isSelected ? -22 : 0);
-              targetScale = isSelected ? 1.05 : 0.94;
-              targetZ = isSelected ? 40 : 20 - Math.abs(distance) * 2;
-              targetOpacity = 1;
-
-              // Expand flank cards when card is lifted
-              if (!isSelected && hoveredIndex !== null) {
-                if (idx < hoveredIndex) targetX -= 25;
-                if (idx > hoveredIndex) targetX += 25;
-              }
+              // Desktop Arc Fan Deck - STABLY ANCHORED to selectedIndex
+              targetX = distance * 175;
+              targetRotate = distance * 5;
+              targetY = Math.abs(distance) * 14 + (isSelected ? -16 : 0) + (isHovered && !isSelected ? -14 : 0);
+              targetScale = isSelected ? (isHovered ? 1.05 : 1.03) : (isHovered ? 0.96 : 0.92);
+              targetZ = isSelected ? 40 : 25 - Math.abs(distance) * 2 + (isHovered ? 10 : 0);
+              targetOpacity = Math.abs(distance) > 2 ? 0.35 : 1;
             }
 
             // Quick live values from selected origin
@@ -368,7 +374,7 @@ export const DestinationFanDeck: React.FC<DestinationFanDeckProps> = ({
                 setHoveredIndex(null);
               }}
               className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                i === activeIndex
+                i === selectedIndex
                   ? 'w-7 bg-stone-950'
                   : 'w-2 bg-stone-300 hover:bg-stone-400'
               }`}
@@ -379,10 +385,10 @@ export const DestinationFanDeck: React.FC<DestinationFanDeckProps> = ({
 
         <div className="flex items-center space-x-1.5 text-[11px] text-stone-500 font-medium">
           <span className="text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded font-mono text-[10px] font-bold">
-            0{activeIndex + 1} / 0{routes.length}
+            0{selectedIndex + 1} / 0{routes.length}
           </span>
           <span className="text-stone-900 font-bold truncate max-w-[240px]">
-            {routes[activeIndex]?.destination}
+            {routes[selectedIndex]?.destination}
           </span>
         </div>
       </div>
