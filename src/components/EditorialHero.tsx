@@ -43,10 +43,32 @@ export const EditorialHero: React.FC<EditorialHeroProps> = ({
   ];
 
   return (
-    <section className="pt-8 pb-8 border-b border-stone-200/70 bg-gradient-to-b from-[#fcfbf9] to-[#f7f6f2]/30">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        {/* Editorial Heading */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <section className="pt-3 pb-3 sm:pt-8 sm:pb-8 border-b border-stone-200/70 bg-gradient-to-b from-[#fcfbf9] to-[#f7f6f2]/30">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3 sm:space-y-6">
+        {/* Mobile-Only Compact Masthead */}
+        <div className="sm:hidden space-y-2">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-1.5 text-[10px] font-mono font-bold text-stone-500 uppercase tracking-widest">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span>Expedición 28·30 Ene 2026</span>
+            </div>
+            <button
+              onClick={onOpenMatrix}
+              className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-stone-900 text-stone-100 text-[10px] font-bold shadow-xs active:scale-95 transition-transform cursor-pointer"
+            >
+              <Layers className="w-3 h-3 text-emerald-400" />
+              <span>Matriz</span>
+            </button>
+          </div>
+
+          <h1 className="text-2xl font-black text-stone-950 tracking-[-0.02em] leading-tight">
+            Cinco rutas.{' '}
+            <span className="font-serif font-normal italic text-stone-600">Tres días.</span>
+          </h1>
+        </div>
+
+        {/* Desktop-Only Expansive Heading */}
+        <div className="hidden sm:flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-3 max-w-2xl">
             <div className="flex items-center space-x-2 text-[11px] font-mono font-bold text-stone-500 uppercase tracking-widest">
               <span>Expedición 2026</span>
@@ -89,8 +111,8 @@ export const EditorialHero: React.FC<EditorialHeroProps> = ({
           </div>
         </div>
 
-        {/* Dynamic Context Bar */}
-        <div className="p-3.5 rounded-xl bg-white border border-stone-200/80 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+        {/* Dynamic Context Bar (Desktop only, mobile has sticky dock in header) */}
+        <div className="hidden sm:flex p-3.5 rounded-xl bg-white border border-stone-200/80 shadow-2xs flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
           <div className="flex items-center space-x-3">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
             <span className="text-stone-600">

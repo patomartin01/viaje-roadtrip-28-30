@@ -169,56 +169,68 @@ export const App: React.FC = () => {
             />
 
             {/* The 5 Destinations Showcase Section */}
-            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-stone-200/80 pb-4">
+            <section className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-10 space-y-3 sm:space-y-8">
+              <div className="flex items-end justify-between gap-3 border-b border-stone-200/80 pb-3 sm:pb-4">
                 <div>
-                  <div className="flex items-center space-x-2 text-xs font-bold text-emerald-700 uppercase tracking-wider mb-1">
+                  <div className="hidden sm:flex items-center space-x-2 text-xs font-bold text-emerald-700 uppercase tracking-wider mb-1">
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>Catálogo de Expedición</span>
                   </div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-stone-950 tracking-tight">
-                    Los 5 Destinos Candidatos
-                  </h2>
-                  <p className="text-xs sm:text-sm text-stone-500 mt-1">
-                    {hubViewMode === 'fan'
-                      ? 'Pasa el cursor sobre cada tarjeta flotante para desplegar detalles en tiempo real o haz clic para entrar al expediente completo.'
-                      : 'Opciones directas con cálculo de ruta, opciones de hospedaje y lugares verificados para trabajar.'}
+                  <div className="flex items-center space-x-2">
+                    <h2 className="text-xl sm:text-3xl font-black text-stone-950 tracking-tight">
+                      Destinos Candidatos
+                    </h2>
+                    <span className="sm:hidden text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200/60">
+                      5 rutas
+                    </span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-stone-500 mt-0.5">
+                    {hubViewMode === 'fan' ? (
+                      <>
+                        <span className="hidden sm:inline">Pasa el cursor sobre cada tarjeta flotante para desplegar detalles en tiempo real o haz clic para entrar.</span>
+                        <span className="sm:hidden">Desliza las tarjetas para explorar o toca para ver la ficha completa.</span>
+                      </>
+                    ) : (
+                      'Opciones directas con cálculo de ruta, hospedaje y conectividad para trabajar.'
+                    )}
                   </p>
                 </div>
 
                 {/* Switcher: 3D Fan Deck vs Grid */}
-                <div className="flex items-center space-x-2 bg-stone-100 p-1 rounded-xl border border-stone-200 shrink-0">
+                <div className="flex items-center space-x-1.5 bg-stone-100 p-1 rounded-xl border border-stone-200 shrink-0">
                   <button
                     type="button"
                     onClick={() => setHubViewMode('fan')}
-                    className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                    className={`flex items-center space-x-1 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                       hubViewMode === 'fan'
                         ? 'bg-white text-stone-950 shadow-xs'
                         : 'text-stone-500 hover:text-stone-900'
                     }`}
                   >
                     <Disc3 className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>Abanico 3D</span>
+                    <span className="hidden sm:inline">Abanico 3D</span>
+                    <span className="sm:hidden">3D</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => setHubViewMode('grid')}
-                    className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                    className={`flex items-center space-x-1 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                       hubViewMode === 'grid'
                         ? 'bg-white text-stone-950 shadow-xs'
                         : 'text-stone-500 hover:text-stone-900'
                     }`}
                   >
                     <LayoutGrid className="w-3.5 h-3.5 text-stone-600" />
-                    <span>Cuadrícula</span>
+                    <span className="hidden sm:inline">Cuadrícula</span>
+                    <span className="sm:hidden">Lista</span>
                   </button>
                 </div>
               </div>
 
               {/* Conditional Display: 3D Fan Deck or Classic Grid */}
               {hubViewMode === 'fan' ? (
-                <div className="py-4">
+                <div className="py-1 sm:py-4">
                   <DestinationFanDeck
                     routes={filteredRoutes}
                     origin={origin}
@@ -242,13 +254,14 @@ export const App: React.FC = () => {
             </section>
 
             {/* Floating Quick Action: Open Executive Matrix */}
-            <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-30">
+            <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-30">
               <button
                 onClick={() => setIsMatrixOpen(true)}
-                className="flex items-center space-x-2 px-5 py-3 rounded-full bg-stone-950 hover:bg-stone-800 text-stone-50 text-xs sm:text-sm font-bold shadow-2xl border border-stone-800 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer group"
+                className="flex items-center space-x-1.5 px-4 py-2 sm:px-5 sm:py-3 rounded-full bg-stone-950/95 hover:bg-stone-900 text-stone-50 text-xs sm:text-sm font-bold shadow-2xl border border-stone-800/80 backdrop-blur-md active:scale-95 transition-all cursor-pointer group"
               >
-                <Layers className="w-4 h-4 text-emerald-400 group-hover:rotate-6 transition-transform" />
-                <span>Ver Matriz Comparativa (5 Rutas)</span>
+                <Layers className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-400 group-hover:rotate-6 transition-transform" />
+                <span>Matriz Comparativa</span>
+                <span className="hidden sm:inline">(5 Rutas)</span>
               </button>
             </div>
           </main>
